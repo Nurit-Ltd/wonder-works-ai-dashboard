@@ -60,7 +60,7 @@ export default {
         inter: ["Inter", "sans-serif"],
       },
       padding: {
-        4.5: "18.5px",
+        3.2: "13.5px",
       },
     },
   },
