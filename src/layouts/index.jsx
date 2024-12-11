@@ -1,14 +1,20 @@
 import { Outlet } from "react-router-dom";
+import Navbar from "./navbar";
+import Sidebar from "./sidebar";
 
 const RootLayout = () => {
   return (
-    <main>
-      <aside>sidebar</aside>
-      <div>
-        <header>header</header>
-        <Outlet />
+    <>
+      <header className="fixed top-0 w-full z-50">
+        <Navbar />
+      </header>
+      <div className="xl:flex">
+        <Sidebar />
+        <section className="xl:flex-1 container_fluid pt-9 bg-alabaster xl:ml-[236px] xl:mt-[62px] min-h-screen">
+          <Outlet />
+        </section>
       </div>
-    </main>
+    </>
   );
 };
 
