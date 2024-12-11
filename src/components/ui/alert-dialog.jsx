@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { forwardRef, useEffect } from "react";
+import { CloseIcon } from "./svgs";
 
 const AlertDialog = ({ isOpen, onClose, children }) => {
   useEffect(() => {
@@ -38,7 +39,7 @@ const AlertDialogContent = forwardRef(
     <div
       ref={ref}
       className={cn(
-        "relative z-50 w-full max-w-[445px] rounded-lg bg-white p-6 shadow-lg dark:bg-neutral-950",
+        "relative z-50 w-full max-w-[445px] rounded-2xl bg-white p-6 ",
         "duration-200 animate-zoom-in",
         className
       )}
@@ -75,7 +76,7 @@ AlertDialogFooter.displayName = "AlertDialogFooter";
 const AlertDialogTitle = forwardRef(({ className, ...props }, ref) => (
   <h2
     ref={ref}
-    className={cn("text-lg font-semibold", className)}
+    className={cn("text-2xl font-medium leading-7 text-dark mb-6 text-center pt-3", className)}
     {...props}
   />
 ));
@@ -111,12 +112,13 @@ const AlertDialogCancel = forwardRef(
     <button
       ref={ref}
       className={cn(
-        "px-4 py-2 font-semibold text-gray-700 bg-gray-200 rounded hover:bg-gray-300 focus:outline-none",
+        "rounded-complete border absolute top-6 right-6 border-border-bon-jour text-black bg-alabaster p-3",
         className
       )}
       {...props}
     >
       {children}
+      <CloseIcon />
     </button>
   )
 );

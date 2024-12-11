@@ -1,7 +1,6 @@
 import { useState } from "react";
 import {
   AlertDialog,
-  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -17,18 +16,13 @@ const DashboardMain = () => {
   const openDialog = () => setIsDialogOpen(true);
   const closeDialog = () => setIsDialogOpen(false);
 
-  const handleDelete = () => {
-    alert("Item has been deleted.");
-    closeDialog();
-  };
   return (
     <div>
-      DashboardMain
       <Button
         onClick={openDialog}
         className="bg-secondary-gradient hover:bg-hover-secondary-gradient "
       >
-        Hello world
+        Modal Here
       </Button>
       <AlertDialog
         isOpen={isDialogOpen}
@@ -43,8 +37,7 @@ const DashboardMain = () => {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel onClick={closeDialog}>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete}>Delete</AlertDialogAction>
+            <AlertDialogCancel onClick={closeDialog} />
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
