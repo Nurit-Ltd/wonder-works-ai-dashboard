@@ -12,6 +12,7 @@ export default {
       colors: {
         primary: "#FC7B24",
         "primary-light": "#FFF3EB",
+
         border: {
           DEFAULT: "#E5E5E5",
           "bon-jour": "#E6E2E2",
@@ -19,6 +20,7 @@ export default {
           iron: "#CECECE",
           "wild-sand": "#F3F3F3",
         },
+
         danger: "#F04438",
         seashell: "#F1F1F1",
         alabaster: "#FAFAFA",
@@ -35,6 +37,11 @@ export default {
           "linear-gradient(162deg, #FFA060 6.75%, #FF6903 87.65%)",
         "secondary-gradient":
           "linear-gradient(0deg, #121212 -1.52%, #646464 98.48%)",
+
+        "hover-primary-gradient":
+          "linear-gradient(-162deg, #FFA060 6.75%, #FF6903 87.65%)",
+        "hover-secondary-gradient":
+          "linear-gradient(180deg, #121212 -1.52%, #646464 98.48%)",
       },
       boxShadow: {
         "primary-shadow": "0px 2px 4px 0px rgba(255, 255, 255, 0.25) inset",
@@ -51,6 +58,9 @@ export default {
           "FoundersGrotesk-Bold",
         ],
         inter: ["Inter", "sans-serif"],
+      },
+      padding: {
+        4.5: "18.5px",
       },
     },
   },

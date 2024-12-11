@@ -1,8 +1,10 @@
 const Navbar = () => {
   return (
-    <div className="bg-white border-primary border-b">
-      <div>WonderWorksAI</div>
-      <div className="w-20 h-20 gradient-bg border-2">Hello world</div>
+    <div className="bg-white py-4.5 border-b border-border-bon-jour">
+      <div className="container_fluid !px-8 flex items-center justify-between">
+        <div>WonderWorksAI</div>
+        <div>Hello world</div>
+      </div>
     </div>
   );
 };
