@@ -1,3 +1,65 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@font-face {
+  font-family: "FoundersGrotesk-Regular";
+  src: url("../assets/fonts/FoundersGrotesk-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "FoundersGrotesk-Light";
+  src: url("../assets/fonts/FoundersGrotesk-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "FoundersGrotesk-Medium";
+  src: url("../assets/fonts/FoundersGrotesk-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "FoundersGrotesk-Semibold";
+  src: url("../assets/fonts/FoundersGrotesk-Semibold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "FoundersGrotesk-Bold";
+  src: url("../assets/fonts/FoundersGrotesk-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  max-width: 1920px;
+  margin: 0 auto;
+  position: relative;
+  box-sizing: border-box;
+  font-size: 1rem;
+  @apply font-FoundersGrotesk font-normal;
+}
+
+.container_fluid {
+  @apply w-full px-6;
+}
+
+.gradient-bg {
+  background: url("/gradient.svg") lightgray 50% / cover no-repeat;
+}
