@@ -1,6 +1,8 @@
 import { createBrowserRouter } from "react-router-dom";
 import RootLayout from "../layouts";
 import DashboardMain from "../pages/dashboard";
+import LoginPage from "../pages/login";
+import SingUpPage from "../pages/sign-up";
 
 export const router = createBrowserRouter([
   {
@@ -12,6 +14,14 @@ export const router = createBrowserRouter([
         element: <DashboardMain />,
       },
     ],
+  },
+  {
+    path: "/sign-up",
+    element: <SingUpPage />,
+  },
+  {
+    path: "/login",
+    element: <LoginPage />,
   },
   {
     path: "*",

@@ -41,7 +41,7 @@ export default {
         "hover-primary-gradient":
           "linear-gradient(-162deg, #FFA060 6.75%, #FF6903 87.65%)",
         "hover-secondary-gradient":
-          "linear-gradient(180deg, #121212 -1.52%, #646464 98.48%)",
+          "linear-gradient(45deg, #121212 -1.52%, #646464 98.48%)",
       },
       boxShadow: {
         "primary-shadow": "0px 2px 4px 0px rgba(255, 255, 255, 0.25) inset",
