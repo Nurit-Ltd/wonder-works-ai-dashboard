@@ -63,3 +63,13 @@ body {
 .gradient-bg {
   background: url("/gradient.svg") lightgray 50% / cover no-repeat;
 }
+
+/* Add this to your Tailwind config or use inline classes */
+.scrollbar-hide {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, and Edge */
+}

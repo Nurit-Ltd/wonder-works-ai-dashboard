@@ -5,7 +5,7 @@ import Sidebar from "./sidebar";
 const RootLayout = () => {
   return (
     <>
-      <header className="fixed top-0 w-full z-50">
+      <header className="fixed top-0 max-w-[1920px] w-full z-50">
         <Navbar />
       </header>
       <div className="xl:flex">
