@@ -1,3 +1,4 @@
+import { Settings, UserCheckIcon } from "lucide-react";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "../components/ui/button";
@@ -24,7 +25,9 @@ const SidebarItem = ({ to, icon: Icon, label, badge }) => {
         }`}
       >
         <div className="inline-flex gap-2.5 items-center">
-          <Icon className={`${isActive ? "text-white" : "text-black"}`} />
+          <Icon
+            className={`w-4 h-4 ${isActive ? "text-white" : "text-black"}`}
+          />
           <span
             className={`text-xs font-medium ${
               isActive ? "text-white" : "text-dark"
@@ -65,8 +68,8 @@ const Sidebar = () => {
   const handleDropdownToggle = () => setOpenDropdown((prev) => !prev);
 
   const dropdownItems = [
-    { to: "/profile", icon: HomeIcon, label: "User Profile" },
-    { to: "/profile/settings", icon: HomeIcon, label: "Settings" },
+    { to: "/profile", icon: UserCheckIcon, label: "User Profile" },
+    { to: "/profile/settings", icon: Settings, label: "Settings" },
   ];
 
   const sidebarItems = [
