@@ -13,7 +13,7 @@ const menuItems = [
   { label: "Profile", path: "/profile" },
   { label: "Billing", path: "/billing" },
   { label: "Team", path: "/team" },
-  { label: "Subscription", path: "/subscription" },
+  { label: "Logout", path: "/sign-up" },
 ];
 
 const user = { name: "James Harden" };

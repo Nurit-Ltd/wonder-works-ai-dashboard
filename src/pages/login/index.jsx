@@ -1,0 +1,143 @@
+import { useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import sign_up_img from "../../assets/images/auth/login.svg";
+import { Button } from "../../components/ui/button";
+import { Input } from "../../components/ui/input";
+import { LeftArrow } from "../../components/ui/svgs";
+import { cn } from "../../lib/utils";
+const LoginPage = () => {
+  const [isActive, setIsActive] = useState("/login");
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  if (location.pathname !== isActive) {
+    setIsActive(location.pathname);
+  }
+
+  return (
+    <div className="h-full w-full bg-alabaster">
+      <div className="p-16">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+          <div className="border rounded-2xl p-3 relative flex items-center justify-center bg-white">
+            <Link
+              to={"/"}
+              className="p-3 absolute top-3 left-3 rounded-complete bg-alabaster border inline-block border-border-bon-jour"
+            >
+              <LeftArrow />
+            </Link>
+
+            <div className="flex flex-col items-center gap-[51px] w-full xl:w-[438px]">
+              <div className="text-center">
+                <h2 className="text-black  text-2xl font-semibold">
+                  WonderWorksAI
+                </h2>
+                <p className="text-boulder font-inter text-base">
+                  At WonderWorksAI, we provide simple and effective AI services
+                  to help you in your professional journey.
+                </p>
+              </div>
+              <div className="w-full p-2 rounded-xl border border-border-wild-sand bg-wild-sand flex items-center">
+                <Button
+                  onClick={() => navigate("/sign-up")}
+                  className={cn(
+                    "w-full bg-transparent hover:bg-transparent py-3 px-4 text-dark",
+                    isActive === "/sign-up" &&
+                      "bg-alabaster rounded-lg border border-border-iron"
+                  )}
+                >
+                  Sign up
+                </Button>
+                <Button
+                  onClick={() => navigate("/login")}
+                  className={cn(
+                    "w-full bg-transparent hover:bg-transparent py-3 px-4 text-dark",
+                    isActive === "/login" &&
+                      "bg-alabaster rounded-lg border border-border-iron"
+                  )}
+                >
+                  Login
+                </Button>
+              </div>
+              <form
+                action="#"
+                className="w-full space-y-6"
+              >
+                <Input
+                  placeholder="Company"
+                  type="text"
+                  className="bg-alabaster border border-alto rounded-lg"
+                />
+                <div>
+                  <Input
+                    placeholder="Password"
+                    type="password"
+                    className="bg-alabaster border border-alto rounded-lg"
+                  />
+                </div>
+                <div className="text-end">
+                  <Link
+                    to="/forgot-password"
+                    className="text-cod-gray font-medium text-sm font-inter leading-4 inline-block hover:text-primary duration-300 transition-all ease-in-out"
+                  >
+                    Forgot Password?
+                  </Link>
+                </div>
+                <Button
+                  type="submit"
+                  className="w-full bg-secondary-gradient hover:bg-hover-secondary-gradient text-white py-3 px-8 rounded-lg"
+                >
+                  Login
+                </Button>
+              </form>
+              <div className="flex items-center justify-between w-full gap-3">
+                <div className="w-[165px] h-[1px] rounded-[20px] bg-[#E7E7E7]" />
+                <p className="text-[#A1A1A1] w-[84px] font-inter text-sm leading-4">
+                  Or login with
+                </p>
+                <div className="w-[165px] h-[1px] rounded-[20px] bg-[#E7E7E7]" />
+              </div>
+              <div className="flex items-center justify-center gap-4 w-full">
+                <Link
+                  to={"/"}
+                  className="w-full py-4 px-3 bg-alabaster border border-alto rounded-lg inline-flex items-center justify-center"
+                >
+                  <img
+                    src="/google.svg"
+                    alt="google"
+                  />
+                </Link>{" "}
+                <Link
+                  to={"/"}
+                  className="w-full py-4 px-3 bg-alabaster border border-alto rounded-lg inline-flex items-center justify-center"
+                >
+                  <img
+                    src="/facebook.svg"
+                    alt="google"
+                  />
+                </Link>{" "}
+                <Link
+                  to={"/"}
+                  className="w-full py-4 px-3 bg-alabaster border border-alto rounded-lg inline-flex items-center justify-center"
+                >
+                  <img
+                    src="/linkedin.svg"
+                    alt="google"
+                  />
+                </Link>
+              </div>
+            </div>
+          </div>
+          <div className="h-[896px] rounded-2xl border hidden xl:block">
+            <img
+              className="w-full h-full object-cover rounded-2xl"
+              src={sign_up_img}
+              alt="sign-up"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default LoginPage;
