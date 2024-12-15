@@ -17,16 +17,16 @@ const LoginPage = () => {
   return (
     <div className="h-full w-full bg-alabaster">
       <div className="p-16">
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 ">
           <div className="border rounded-2xl p-3 relative flex items-center justify-center bg-white">
-            <Link
-              to={"/"}
+            <button
+              onClick={() => navigate(-1)}
               className="p-3 absolute top-3 left-3 rounded-complete bg-alabaster border inline-block border-border-bon-jour"
             >
               <LeftArrow />
-            </Link>
+            </button>
 
-            <div className="flex flex-col items-center gap-[51px] w-full xl:w-[438px]">
+            <div className="flex flex-col items-center gap-[51px] w-full xl:w-[438px] mt-12 lg:mt-0">
               <div className="text-center">
                 <h2 className="text-black  text-2xl font-semibold">
                   WonderWorksAI
@@ -76,7 +76,7 @@ const LoginPage = () => {
                 </div>
                 <div className="text-end">
                   <Link
-                    to="/forgot-password"
+                    to="/role-selection"
                     className="text-cod-gray font-medium text-sm font-inter leading-4 inline-block hover:text-primary duration-300 transition-all ease-in-out"
                   >
                     Forgot Password?

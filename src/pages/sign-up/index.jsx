@@ -19,14 +19,14 @@ const SingUpPage = () => {
       <div className="p-16">
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
           <div className="border rounded-2xl p-3 relative flex items-center justify-center bg-white">
-            <Link
-              to={"/"}
+            <button
+              onClick={() => navigate(-1)}
               className="p-3 absolute top-3 left-3 rounded-complete bg-alabaster border inline-block border-border-bon-jour"
             >
               <LeftArrow />
-            </Link>
+            </button>
 
-            <div className="flex flex-col items-center gap-[51px] w-full xl:w-[438px]">
+            <div className="flex flex-col items-center gap-[51px] w-full xl:w-[438px] mt-12 lg:mt-0">
               <div className="text-center">
                 <h2 className="text-black  text-2xl font-semibold">
                   WonderWorksAI
