@@ -1,0 +1,73 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import role_selection_img from "../../assets/images/auth/select-role.svg";
+import { Button } from "../../components/ui/button";
+import Select from "../../components/ui/select";
+import { LeftArrow } from "../../components/ui/svgs";
+
+const options = [
+  { id: 1, name: "Developer" },
+  { id: 2, name: "Designer" },
+  { id: 3, name: "Product Manager" },
+  { id: 4, name: "QA Engineer" },
+];
+
+const RoleSelectionPage = () => {
+  const [selectedOption, setSelectedOption] = useState("");
+
+  return (
+    <div className="h-full w-full bg-alabaster">
+      <div className="p-16">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+          <div className="border rounded-2xl p-3 relative flex items-center justify-center bg-white">
+            <Link
+              to={"/"}
+              className="p-3 absolute top-3 left-3 rounded-complete bg-alabaster border inline-block border-border-bon-jour"
+            >
+              <LeftArrow />
+            </Link>
+
+            <div className="flex flex-col items-center gap-[51px] w-full xl:w-[438px]">
+              <div className="text-center">
+                <h2 className="text-black  text-2xl font-semibold">
+                  Select Your Role
+                </h2>
+                <p className="text-boulder font-inter text-base">
+                  At WonderWorksAI, we provide simple and effective AI services
+                  to help you in your professional journey.
+                </p>
+              </div>
+
+              <form
+                action="#"
+                className="w-full space-y-6"
+              >
+                <Select
+                  options={options}
+                  value={selectedOption}
+                  onChange={setSelectedOption}
+                />
+
+                <Button
+                  type="submit"
+                  className="w-full bg-secondary-gradient hover:bg-hover-secondary-gradient text-white py-3 px-8 rounded-lg"
+                >
+                  Next
+                </Button>
+              </form>
+            </div>
+          </div>
+          <div className="h-[896px] rounded-2xl border hidden xl:block">
+            <img
+              className="w-full h-full object-cover rounded-2xl"
+              src={role_selection_img}
+              alt="sign-up"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default RoleSelectionPage;
