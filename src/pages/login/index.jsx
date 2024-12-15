@@ -1,3 +1,4 @@
+import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import sign_up_img from "../../assets/images/auth/login.svg";
@@ -5,8 +6,10 @@ import { Button } from "../../components/ui/button";
 import { Input } from "../../components/ui/input";
 import { LeftArrow } from "../../components/ui/svgs";
 import { cn } from "../../lib/utils";
+
 const LoginPage = () => {
   const [isActive, setIsActive] = useState("/login");
+  const [showPassword, setShowPassword] = useState(false); // State to toggle password visibility
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -17,7 +20,7 @@ const LoginPage = () => {
   return (
     <div className="h-full w-full bg-alabaster">
       <div className="p-16">
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 ">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
           <div className="border rounded-2xl p-3 relative flex items-center justify-center bg-white">
             <button
               onClick={() => navigate(-1)}
@@ -28,7 +31,7 @@ const LoginPage = () => {
 
             <div className="flex flex-col items-center gap-[51px] w-full xl:w-[438px] mt-12 lg:mt-0">
               <div className="text-center">
-                <h2 className="text-black  text-2xl font-semibold">
+                <h2 className="text-black text-2xl font-semibold">
                   WonderWorksAI
                 </h2>
                 <p className="text-boulder font-inter text-base">
@@ -67,12 +70,24 @@ const LoginPage = () => {
                   type="text"
                   className="bg-alabaster border border-alto rounded-lg"
                 />
-                <div>
+                <div className="relative w-full">
                   <Input
                     placeholder="Password"
-                    type="password"
-                    className="bg-alabaster border border-alto rounded-lg"
+                    type={showPassword ? "text" : "password"} // Toggle input type
+                    className="bg-alabaster border border-alto rounded-lg pr-10"
                   />
+                  {/* Toggle icon */}
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)} // Toggle state
+                    className="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  >
+                    {showPassword ? (
+                      <EyeOff className="text-base" />
+                    ) : (
+                      <Eye className="text-base" />
+                    )}
+                  </button>
                 </div>
                 <div className="text-end">
                   <Link
@@ -105,7 +120,7 @@ const LoginPage = () => {
                     src="/google.svg"
                     alt="google"
                   />
-                </Link>{" "}
+                </Link>
                 <Link
                   to={"/"}
                   className="w-full py-4 px-3 bg-alabaster border border-alto rounded-lg inline-flex items-center justify-center"
@@ -114,7 +129,7 @@ const LoginPage = () => {
                     src="/facebook.svg"
                     alt="google"
                   />
-                </Link>{" "}
+                </Link>
                 <Link
                   to={"/"}
                   className="w-full py-4 px-3 bg-alabaster border border-alto rounded-lg inline-flex items-center justify-center"

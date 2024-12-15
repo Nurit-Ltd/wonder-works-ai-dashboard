@@ -1,3 +1,4 @@
+import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import sign_up_img from "../../assets/images/auth/login.svg";
@@ -7,6 +8,7 @@ import { LeftArrow } from "../../components/ui/svgs";
 import { cn } from "../../lib/utils";
 const SingUpPage = () => {
   const [isActive, setIsActive] = useState("/sign-up");
+  const [showPassword, setShowPassword] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -72,12 +74,23 @@ const SingUpPage = () => {
                   type="text"
                   className="bg-alabaster border border-alto rounded-lg"
                 />
-                <div>
+                <div className="relative">
                   <Input
                     placeholder="Password"
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     className="bg-alabaster border border-alto rounded-lg"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)} // Toggle state
+                    className="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  >
+                    {showPassword ? (
+                      <EyeOff className="text-base" />
+                    ) : (
+                      <Eye className="text-base" />
+                    )}
+                  </button>
                 </div>
                 <div className="text-end">
                   <Link
