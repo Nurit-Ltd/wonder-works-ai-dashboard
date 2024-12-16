@@ -27,7 +27,7 @@ const Heading = () => {
             </span>
             <DownArrow />
           </DropdownMenuTrigger>
-          <DropdownMenuContent className="right-0 w-[305px] p-2 rounded-lg border border-[#D7D7D7] shadow-primary-shadow space-y-2">
+          <DropdownMenuContent className="!right-0 w-[305px] p-2 rounded-lg border border-[#D7D7D7] shadow-primary-shadow space-y-2">
             <Button
               className="w-full border-none text-dark text-xs flex items-center justify-between"
               variant="outline"
