@@ -82,7 +82,8 @@ body {
 }
 
 .interview-swiper-text .swiper-pagination {
-  width: 6%;
+  text-align: left;
+  left: 16px;
 }
 .interview-swiper-text .swiper-pagination .swiper-pagination-bullet {
   background-color: #121212;
