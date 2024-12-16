@@ -1,21 +1,11 @@
-import { Button } from "@/components/ui/button";
-import { DownArrow } from "../../components/ui/svgs";
+import Heading from "../../components/screen/dashboard/heading";
 
 const DashboardMain = () => {
-  const user = { name: "James Harden" };
   return (
-    <div>
+    <>
       {/* dashboard header part */}
-      <div className=" flex items-center justify-between gap-4">
-        <h2 className="text-dark text-[28px] font-medium leading-[120%]">
-          Hello, {user?.name || "Guest"}
-        </h2>
-        <Button className="bg-primary-gradient hover:bg-hover-primary-gradient">
-          <span>Smart Services</span>
-          <DownArrow className="-mt-1" />
-        </Button>
-      </div>
-    </div>
+      <Heading />
+    </>
   );
 };
 

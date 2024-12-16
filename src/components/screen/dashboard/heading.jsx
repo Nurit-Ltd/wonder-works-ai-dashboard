@@ -1,0 +1,64 @@
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from "../../../components/ui/dropdown-menu";
+import {
+  ChatIcon,
+  CrownIcon,
+  DownArrow,
+  MeetingSystemIcon,
+} from "../../../components/ui/svgs";
+
+const Heading = () => {
+  const user = { name: "James Harden" };
+  return (
+    <div className=" flex items-center justify-between gap-4">
+      <h2 className="text-dark text-[28px] font-medium leading-[120%]">
+        Hello, {user?.name || "Guest"}
+      </h2>
+
+      <div className="relative">
+        <DropdownMenu>
+          <DropdownMenuTrigger className="bg-primary-gradient hover:bg-hover-primary-gradient text-white inline-flex gap-2.5 items-center px-6 py-3 rounded-lg border border-primary shadow-primary-shadow">
+            <span className="text-sm font-medium font-inter leading-4">
+              Smart Services
+            </span>
+            <DownArrow />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className="right-0 w-[305px] p-2 rounded-lg border border-[#D7D7D7] shadow-primary-shadow space-y-2">
+            <Button
+              className="w-full border-none text-dark text-xs flex items-center justify-between"
+              variant="outline"
+            >
+              <span className="inline-flex items-center gap-2">
+                <MeetingSystemIcon className="-mt-1" />
+                AI-Powered Meeting Support
+              </span>
+              <span className="rounded-md border border-primary inline-flex gap-1 items-center justify-between shadow-primary-shadow px-2 py-1 gradient-bg text-xs">
+                <CrownIcon />
+                Pro
+              </span>
+            </Button>{" "}
+            <Button
+              className="w-full border-none text-dark text-xs flex items-center justify-between"
+              variant="outline"
+            >
+              <span className="inline-flex items-center gap-2">
+                <ChatIcon className="-mt-1" />
+                Smart Interview Helper
+              </span>
+              <span className="rounded-md border border-primary inline-flex gap-1 items-center justify-between shadow-primary-shadow px-2 py-1 gradient-bg text-xs">
+                <CrownIcon />
+                Pro
+              </span>
+            </Button>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+    </div>
+  );
+};
+
+export default Heading;
