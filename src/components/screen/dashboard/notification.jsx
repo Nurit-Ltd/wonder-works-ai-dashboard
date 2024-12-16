@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { NotificationIcon } from "../../ui/svgs";
 
 // Generate Fake Data (with unique IDs)
@@ -47,12 +46,9 @@ const Notification = () => {
                 <h4 className="text-cod-gray text-sm font-inter leading-4 font-medium text-ellipsis line-clamp-1">
                   {notification.title}
                 </h4>
-                <Link
-                  to={`/notifications/${notification.id}`}
-                  className="text-mountain-mist font-inter text-xs leading-4 underline underline-offset-2"
-                >
+                <button className="text-mountain-mist font-inter text-xs leading-4 underline underline-offset-2">
                   Details
-                </Link>
+                </button>
               </div>
             </div>
           ))}
