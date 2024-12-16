@@ -30,7 +30,7 @@ const Notification = () => {
         </button>
       </div>
       <div
-        className={`h-[296px] overflow-y-scroll scrollbar-hide space-y-2 2xl:space-y-0.5 2xl:h-auto`}
+        className={`h-[296px] overflow-y-scroll scrollbar-hide space-y-2 2xl:space-y-0.5 2xl:h-[275px]`}
       >
         {notifications
           .slice(0, showAll ? notifications.length : 4) // Show all when showAll is true, else only the latest one
