@@ -131,7 +131,7 @@ const Sidebar = () => {
           />
         ))}
       </ul>
-      <div className="fixed bottom-6 right-6 left-6 4xl:left-16 max-w-[1920px] mx-auto">
+      <div className="fixed bottom-6 right-6 left-6 4xl:left-16 4xl:max-w-[1920px] mx-auto">
         <div className="max-w-[188px] max-h-[341px] h-full  space-y-4 flex flex-col justify-between">
           <div className="p-4 border rounded-xl bg-white space-y-3 h-[210px]">
             <div className="flex items-center justify-between gap-1">

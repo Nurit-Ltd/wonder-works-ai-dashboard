@@ -20,7 +20,7 @@ const DashboardMain = () => {
         </div>
       </section>
       {/* interview meetings */}
-      <section className="py-6">
+      <section className="py-6 mb-96">
         <InterviewMeetings />
       </section>
     </>
