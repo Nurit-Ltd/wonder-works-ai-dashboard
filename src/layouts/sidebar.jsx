@@ -131,52 +131,54 @@ const Sidebar = () => {
           />
         ))}
       </ul>
-      <div className="max-w-[188px] max-h-[341px] h-full fixed bottom-6 right-6 left-6 space-y-4 flex flex-col justify-between">
-        <div className="p-4 border rounded-xl bg-white space-y-3 h-[210px]">
-          <div className="flex items-center justify-between gap-1">
-            <div className="p-2 rounded-complete border border-border-bon-jour inline-block">
-              <UserIcon className="text-black" />
-            </div>
-            <p className="text-xs font-medium leading-3 text-cod-gray">
-              Setup profile
-            </p>
-            <p className="text-[10px] text-mountain-mist leading-3 font-medium">
-              2/4
-            </p>
-          </div>
-          {/* progress bar */}
-          <div className="relative bg-seashell h-2 w-full">
-            <div className="absolute top-0 left-0 w-1/2 h-full bg-primary-linear rounded-full" />
-          </div>
-          {/* details  */}
-          <p className="text-xs font-FoundersGrotesk font-normal leading-none text-boulder">
-            At WonderWorksAI, we provide simple and effective AI services to
-            help you in your professional journey.
-          </p>
-          <Button
-            variant="outline"
-            className="w-full text-cod-gray text-xs leading-3 !px-8 !py-2 rounded-lg border border-border-shark shadow-primary-shadow"
-          >
-            Setup Now
-          </Button>
-        </div>
-        <div className="p-4 rounded-xl gradient-bg bg-white h-[115px] space-y-5">
-          <div className="flex items-center gap-2">
-            <div className="bg-white border-primary p-2 rounded border inline-block">
-              <CrownIcon />
-            </div>
-            <div className="space-y-0.5">
-              <p className="text-cod-gray text-sm font-semibold leading-4">
-                Pro Plan
+      <div className="fixed bottom-6 right-6 left-6 4xl:left-16 max-w-[1920px] mx-auto">
+        <div className="max-w-[188px] max-h-[341px] h-full  space-y-4 flex flex-col justify-between">
+          <div className="p-4 border rounded-xl bg-white space-y-3 h-[210px]">
+            <div className="flex items-center justify-between gap-1">
+              <div className="p-2 rounded-complete border border-border-bon-jour inline-block">
+                <UserIcon className="text-black" />
+              </div>
+              <p className="text-xs font-medium leading-3 text-cod-gray">
+                Setup profile
               </p>
-              <p className="text-[10px] leading-3 text-[#717171]">
-                Renew on Nov, 19, 2024
+              <p className="text-[10px] text-mountain-mist leading-3 font-medium">
+                2/4
               </p>
             </div>
+            {/* progress bar */}
+            <div className="relative bg-seashell h-2 w-full">
+              <div className="absolute top-0 left-0 w-1/2 h-full bg-primary-linear rounded-full" />
+            </div>
+            {/* details  */}
+            <p className="text-xs font-FoundersGrotesk font-normal leading-none text-boulder">
+              At WonderWorksAI, we provide simple and effective AI services to
+              help you in your professional journey.
+            </p>
+            <Button
+              variant="outline"
+              className="w-full text-cod-gray text-xs leading-3 !px-8 !py-2 rounded-lg border border-border-shark shadow-primary-shadow"
+            >
+              Setup Now
+            </Button>
           </div>
-          <Button className="w-full text-white text-xs leading-3 !px-8 !py-2 rounded-lg border border-border-shark shadow-primary-shadow bg-secondary-gradient hover:bg-hover-secondary-gradient">
-            Upgrade Plan
-          </Button>
+          <div className="p-4 rounded-xl gradient-bg bg-white h-[115px] space-y-5">
+            <div className="flex items-center gap-2">
+              <div className="bg-white border-primary p-2 rounded border inline-block">
+                <CrownIcon />
+              </div>
+              <div className="space-y-0.5">
+                <p className="text-cod-gray text-sm font-semibold leading-4">
+                  Pro Plan
+                </p>
+                <p className="text-[10px] leading-3 text-[#717171]">
+                  Renew on Nov, 19, 2024
+                </p>
+              </div>
+            </div>
+            <Button className="w-full text-white text-xs leading-3 !px-8 !py-2 rounded-lg border border-border-shark shadow-primary-shadow bg-secondary-gradient hover:bg-hover-secondary-gradient">
+              Upgrade Plan
+            </Button>
+          </div>
         </div>
       </div>
     </aside>

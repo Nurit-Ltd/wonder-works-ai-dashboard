@@ -8,6 +8,7 @@ export default {
     extend: {
       screens: {
         xxl: "1440px",
+        "4xl": "2133px",
       },
       colors: {
         primary: "#FC7B24",
