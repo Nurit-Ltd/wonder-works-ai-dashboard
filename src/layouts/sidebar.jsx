@@ -1,4 +1,4 @@
-import { Settings, UserCheckIcon } from "lucide-react";
+import { FileUser, Settings, UserCheckIcon } from "lucide-react";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "../components/ui/button";
@@ -68,7 +68,8 @@ const Sidebar = () => {
   const handleDropdownToggle = () => setOpenDropdown((prev) => !prev);
 
   const dropdownItems = [
-    { to: "/profile", icon: UserCheckIcon, label: "User Profile" },
+    { to: "/profile/role", icon: UserCheckIcon, label: "Your Role" },
+    { to: "/profile/resume", icon: FileUser, label: "Your Resume" },
     { to: "/profile/settings", icon: Settings, label: "Settings" },
   ];
 
@@ -91,7 +92,7 @@ const Sidebar = () => {
 
   return (
     <aside className="fixed top-0 w-[236px] px-6 pb-6 pt-24 border-r h-screen overflow-hidden hidden xl:block font-inter">
-      <ul className="space-y-3  h-[45%] overflow-y-scroll scrollbar-hide">
+      <ul className="space-y-3  h-[45%] 2xl:h-[55%] overflow-y-scroll scrollbar-hide">
         {sidebarItems.slice(0, 3).map((item, index) => (
           <SidebarItem
             key={index}
@@ -130,7 +131,8 @@ const Sidebar = () => {
           />
         ))}
       </ul>
-      <div className="max-w-[188px] max-h-[341px] h-full fixed bottom-6 right-6 left-6 space-y-4 flex flex-col justify-between">
+
+      <div className="max-w-[188px] max-h-[341px] h-full  space-y-4 flex flex-col justify-between fixed bottom-6 right-6 left-6 4xl:left-16 4xl:max-w-[1920px] 4xl:mx-auto">
         <div className="p-4 border rounded-xl bg-white space-y-3 h-[210px]">
           <div className="flex items-center justify-between gap-1">
             <div className="p-2 rounded-complete border border-border-bon-jour inline-block">

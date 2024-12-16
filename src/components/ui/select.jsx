@@ -52,7 +52,7 @@ const Select = ({ options = [], onChange, value }) => {
           onChange={(e) => setSearch(e.target.value)} // Update search state while typing
           onFocus={handleFocus}
           placeholder="Select your role..."
-          className="w-full border border-gray-300 rounded-md p-4 focus:outline-none "
+          className="w-full border border-gray-300 rounded-md p-4 focus:outline-none font-inter "
         />
         {/* Lucide ChevronDown icon */}
         <ChevronDown
@@ -65,7 +65,7 @@ const Select = ({ options = [], onChange, value }) => {
 
       {/* Dropdown */}
       {isOpen && (
-        <div className="absolute left-0 w-full mt-1 border border-gray-200 rounded-md bg-white shadow-lg z-20">
+        <div className="absolute left-0 w-full mt-1 border border-gray-200 rounded-md bg-white shadow-lg z-20 font-inter">
           <div className="max-h-60 overflow-auto">
             {/* Filtered options */}
             {filteredOptions.length > 0 ? (

@@ -63,6 +63,9 @@ body {
 .gradient-bg {
   background: url("/gradient.svg") lightgray 50% / cover no-repeat;
 }
+.bg-slider {
+  background: url("/slider-bg.svg") lightgray 50% / cover no-repeat;
+}
 
 /* Add this to your Tailwind config or use inline classes */
 .scrollbar-hide {
@@ -72,4 +75,16 @@ body {
 
 .scrollbar-hide::-webkit-scrollbar {
   display: none; /* Chrome, Safari, and Edge */
+}
+
+.interview-swiper-text .swiper-wrapper {
+  max-width: 722px !important;
+}
+
+.interview-swiper-text .swiper-pagination {
+  text-align: left;
+  left: 16px;
+}
+.interview-swiper-text .swiper-pagination .swiper-pagination-bullet {
+  background-color: #121212;
 }

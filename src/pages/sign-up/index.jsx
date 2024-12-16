@@ -1,3 +1,4 @@
+import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import sign_up_img from "../../assets/images/auth/login.svg";
@@ -7,6 +8,7 @@ import { LeftArrow } from "../../components/ui/svgs";
 import { cn } from "../../lib/utils";
 const SingUpPage = () => {
   const [isActive, setIsActive] = useState("/sign-up");
+  const [showPassword, setShowPassword] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -19,14 +21,14 @@ const SingUpPage = () => {
       <div className="p-16">
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
           <div className="border rounded-2xl p-3 relative flex items-center justify-center bg-white">
-            <Link
-              to={"/"}
+            <button
+              onClick={() => navigate(-1)}
               className="p-3 absolute top-3 left-3 rounded-complete bg-alabaster border inline-block border-border-bon-jour"
             >
               <LeftArrow />
-            </Link>
+            </button>
 
-            <div className="flex flex-col items-center gap-[51px] w-full xl:w-[438px]">
+            <div className="flex flex-col items-center gap-[51px] w-full xl:w-[438px] mt-12 lg:mt-0">
               <div className="text-center">
                 <h2 className="text-black  text-2xl font-semibold">
                   WonderWorksAI
@@ -72,12 +74,23 @@ const SingUpPage = () => {
                   type="text"
                   className="bg-alabaster border border-alto rounded-lg"
                 />
-                <div>
+                <div className="relative">
                   <Input
                     placeholder="Password"
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     className="bg-alabaster border border-alto rounded-lg"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)} // Toggle state
+                    className="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  >
+                    {showPassword ? (
+                      <EyeOff className="text-base" />
+                    ) : (
+                      <Eye className="text-base" />
+                    )}
+                  </button>
                 </div>
                 <div className="text-end">
                   <Link

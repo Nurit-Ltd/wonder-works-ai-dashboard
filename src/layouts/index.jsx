@@ -10,7 +10,7 @@ const RootLayout = () => {
       </header>
       <div className="xl:flex">
         <Sidebar />
-        <section className="xl:flex-1 container_fluid pt-9 bg-alabaster xl:ml-[236px] xl:mt-[62px] min-h-screen">
+        <section className="xl:flex-1 container_fluid pt-24 lg:pt-[100px] bg-alabaster xl:ml-[236px] min-h-screen">
           <Outlet />
         </section>
       </div>
