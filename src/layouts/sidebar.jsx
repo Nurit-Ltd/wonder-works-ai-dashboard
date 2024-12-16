@@ -1,4 +1,4 @@
-import { Settings, UserCheckIcon } from "lucide-react";
+import { FileUser, Settings, UserCheckIcon } from "lucide-react";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "../components/ui/button";
@@ -68,7 +68,8 @@ const Sidebar = () => {
   const handleDropdownToggle = () => setOpenDropdown((prev) => !prev);
 
   const dropdownItems = [
-    { to: "/profile", icon: UserCheckIcon, label: "User Profile" },
+    { to: "/profile/role", icon: UserCheckIcon, label: "Your Role" },
+    { to: "/profile/resume", icon: FileUser, label: "Your Resume" },
     { to: "/profile/settings", icon: Settings, label: "Settings" },
   ];
 
@@ -91,7 +92,7 @@ const Sidebar = () => {
 
   return (
     <aside className="fixed top-0 w-[236px] px-6 pb-6 pt-24 border-r h-screen overflow-hidden hidden xl:block font-inter">
-      <ul className="space-y-3  h-[45%] overflow-y-scroll scrollbar-hide">
+      <ul className="space-y-3  h-[45%] xl:h-[55%] overflow-y-scroll scrollbar-hide">
         {sidebarItems.slice(0, 3).map((item, index) => (
           <SidebarItem
             key={index}
