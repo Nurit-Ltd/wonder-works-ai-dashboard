@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "../components/ui/button";
-import { CrownIcon, DownArrow, UserIcon } from "../components/ui/svgs";
+import {
+  CrownIcon,
+  DownArrow,
+  HomeIcon,
+  UserIcon,
+} from "../components/ui/svgs";
 import { profileItems, sidebarItems } from "../data/sidebar.data";
 import { useModalDialog } from "../hooks/use-modal-dialog";
 
@@ -58,18 +63,41 @@ const DropdownMenu = ({ isOpen, items }) => (
 const Sidebar = () => {
   const [openDropdown, setOpenDropdown] = useState(false);
   const { openDialog } = useModalDialog();
+  const location = useLocation();
+  const pathname = location.pathname;
 
   const handleDropdownToggle = () => setOpenDropdown((prev) => !prev);
 
   return (
     <aside className="fixed top-0 w-[236px] px-6 pb-6 pt-24 border-r h-screen overflow-hidden hidden xl:block font-inter">
       <ul className="space-y-3  h-[62%] 2xl:h-[37%] 3xl:h-[55%] overflow-y-scroll scrollbar-hide">
-        {sidebarItems.slice(0, 3).map((item, index) => (
-          <SidebarItem
-            key={index}
-            {...item}
-          />
-        ))}
+        {pathname === "/pro" && (
+          <li>
+            <Link
+              to="/pro"
+              className={`inline-flex gap-1 items-center justify-between p-3 border rounded-lg w-full bg-secondary-gradient text-white
+            }`}
+            >
+              <div className="inline-flex gap-2.5 items-center">
+                <HomeIcon className={`w-4 h-4 text-white`} />
+                <span
+                  className={`text-xs font-medium text-white
+                }`}
+                >
+                  Home
+                </span>
+              </div>
+            </Link>
+          </li>
+        )}
+        {sidebarItems
+          .slice(pathname === "/pro" ? 1 : 0, 3)
+          .map((item, index) => (
+            <SidebarItem
+              key={index}
+              {...item}
+            />
+          ))}
 
         <li className="border rounded-lg w-full flex flex-col gap-1.5">
           <Button
