@@ -1,4 +1,3 @@
-import { FileUser, Settings, UserCheckIcon } from "lucide-react";
 import {
   ChatIcon,
   HomeIcon,
@@ -8,9 +7,9 @@ import {
 import { routes } from "../config/pathnames.config";
 
 export const profileItems = [
-  { to: routes.role, icon: UserCheckIcon, label: "Your Role" },
-  { to: routes.resume, icon: FileUser, label: "Your Resume" },
-  { to: routes.settings, icon: Settings, label: "Settings" },
+  { to: routes.role, label: "Your Role" },
+  { to: routes.resume, label: "Your Resume" },
+  { to: routes.settings, label: "Settings" },
 ];
 
 export const sidebarItems = [

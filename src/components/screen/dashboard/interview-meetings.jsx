@@ -1,23 +1,39 @@
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "../../../components/ui/dropdown-menu";
 import { ChatIcon, DownArrow } from "../../../components/ui/svgs";
+import { useModalDialog } from "../../../hooks/use-modal-dialog";
+import { cn } from "../../../lib/utils";
 import { Button } from "../../ui/button";
+import InterviewMeetingsTable from "../pro/interview-meeting-table";
 
-const InterviewMeetings = ({ openDialog }) => {
+const InterviewMeetings = () => {
   const [selectedStatus, setSelectedStatus] = useState("Status");
+  const { openDialog } = useModalDialog();
+  const pathname = useLocation().pathname;
 
   const handleStatusChange = (status) => {
     setSelectedStatus(status);
   };
 
   return (
-    <div className="bg-white rounded-2xl border space-y-[84px] pb-[83px]">
+    <div
+      className={cn(
+        "bg-white rounded-2xl border space-y-[84px] pb-[83px]",
+        pathname === "/pro" && "space-y-0 pb-0"
+      )}
+    >
       {/* heading */}
-      <div className="flex items-center justify-between gap-4 py-4 px-6">
+      <div
+        className={cn(
+          "flex items-center justify-between gap-4 py-4 px-6",
+          pathname === "/pro" && "border-b"
+        )}
+      >
         <h2 className="text-cod-gray text-base font-semibold leading-[120%] font-inter">
           Interviews
         </h2>
@@ -48,13 +64,13 @@ const InterviewMeetings = ({ openDialog }) => {
                 className="w-full bg-transparent hover:bg-gray-50 text-mountain-mist justify-normal"
                 onClick={() => handleStatusChange("Completed")}
               >
-                Completed
+                Ready to Start
               </Button>
               <Button
                 className="w-full bg-transparent hover:bg-gray-50 text-mountain-mist justify-normal"
                 onClick={() => handleStatusChange("Cancelled")}
               >
-                Cancelled
+                In Progress
               </Button>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -62,19 +78,27 @@ const InterviewMeetings = ({ openDialog }) => {
       </div>
 
       {/* pre upgrade plan showing this button */}
-      <div className="space-y-5 max-w-[262px] mx-auto">
-        <div className="w-[70px] h-[70px] rounded-complete bg-primary-light flex items-center justify-center mx-auto">
-          <ChatIcon className="text-primary" />
+      {pathname !== "/pro" && (
+        <div className="space-y-5 max-w-[262px] mx-auto">
+          <div className="w-[70px] h-[70px] rounded-complete bg-primary-light flex items-center justify-center mx-auto">
+            <ChatIcon className="text-primary" />
+          </div>
+          <p className="text-center text-boulder text-sm font-inter">
+            At WonderWorksAI, we provide simple and effective
+          </p>
+          <div className="text-center">
+            <Button
+              onClick={openDialog}
+              className="border border-primary bg-primary-gradient text-white hover:bg-hover-primary-gradient !px-6 h-[30px] font-inter rounded-lg text-xs"
+            >
+              Upgrade Now
+            </Button>
+          </div>
         </div>
-        <p className="text-center text-boulder text-sm font-inter">
-          At WonderWorksAI, we provide simple and effective
-        </p>
-        <div className="text-center">
-          <Button onClick={openDialog} className="border border-primary bg-primary-gradient text-white hover:bg-hover-primary-gradient !px-6 h-[30px] font-inter rounded-lg text-xs">
-            Upgrade Now
-          </Button>
-        </div>
-      </div>
+      )}
+
+      {/* interviews meetings lists */}
+      {pathname === "/pro" && <InterviewMeetingsTable />}
     </div>
   );
 };
