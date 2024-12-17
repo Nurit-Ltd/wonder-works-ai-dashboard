@@ -23,9 +23,11 @@ const SidebarItem = ({ to, icon: Icon, label, badge }) => {
         }`}
       >
         <div className="inline-flex gap-2.5 items-center">
-          <Icon
-            className={`w-4 h-4 ${isActive ? "text-white" : "text-black"}`}
-          />
+          {Icon && (
+            <Icon
+              className={`w-4 h-4 ${isActive ? "text-white" : "text-black"}`}
+            />
+          )}
           <span
             className={`text-xs font-medium ${
               isActive ? "text-white" : "text-dark"
