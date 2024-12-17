@@ -20,6 +20,11 @@ const SubscriptionModal = () => {
   const [isYearly, setIsYearly] = useState(false);
   const navigate = useNavigate();
 
+  const handleSubscribe = () => {
+    closeDialog();
+    navigate(routes.subscriptions);
+  };
+
   return (
     <AlertDialog
       isOpen={isDialogOpen}
@@ -98,7 +103,7 @@ const SubscriptionModal = () => {
                     </div>
                     <div className="h-[1px] bg-[#e6e6e6] w-full" />
                     <button
-                      onClick={() => navigate(routes.subscriptions)}
+                      onClick={handleSubscribe}
                       className={`w-full text-sm font-inter leading-[120%] !px-8 !py-3 shadow-primary-shadow border border-[#cdcdcd] rounded-lg group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all duration-300 ease-in-out ${
                         plan.name === "Pro"
                           ? "bg-primary text-white"
