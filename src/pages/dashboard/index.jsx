@@ -1,23 +1,13 @@
-import { useState } from "react";
 import Heading from "../../components/screen/dashboard/heading";
 import InterviewMeetings from "../../components/screen/dashboard/interview-meetings";
 import InterViewProcessSliderText from "../../components/screen/dashboard/interview-slider-text";
 import Notification from "../../components/screen/dashboard/notification";
-import {
-  AlertDialog,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "../../components/ui/alert-dialog";
+import SubscriptionModal from "../../components/shared/subscription-modal";
+import { useModalDialog } from "../../hooks/use-modal-dialog";
 
 const DashboardMain = () => {
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
-
-  const openDialog = () => setIsDialogOpen(true);
-  const closeDialog = () => setIsDialogOpen(false);
+  const { openDialog } = useModalDialog();
+  console.log(openDialog);
   return (
     <>
       {/* dashboard header part */}
@@ -35,27 +25,10 @@ const DashboardMain = () => {
       </section>
       {/* interview meetings */}
       <section className="py-6">
-        <InterviewMeetings openDialog={openDialog} />
+        <InterviewMeetings />
 
-        <AlertDialog
-          isOpen={isDialogOpen}
-          onClose={closeDialog}
-        >
-          <AlertDialogContent className="max-w-[912px]">
-            <AlertDialogHeader>
-              <AlertDialogTitle>Subscription plan</AlertDialogTitle>
-              <AlertDialogDescription>
-                <p className="text-4xl text-dark">
-                  {" "}
-                  Upgrade your plan Coming soon.
-                </p>
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel onClick={closeDialog} />
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+        {/* modal subscription plan */}
+        <SubscriptionModal />
       </section>
     </>
   );

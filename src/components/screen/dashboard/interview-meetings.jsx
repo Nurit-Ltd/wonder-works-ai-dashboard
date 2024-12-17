@@ -5,10 +5,12 @@ import {
   DropdownMenuTrigger,
 } from "../../../components/ui/dropdown-menu";
 import { ChatIcon, DownArrow } from "../../../components/ui/svgs";
+import { useModalDialog } from "../../../hooks/use-modal-dialog";
 import { Button } from "../../ui/button";
 
-const InterviewMeetings = ({ openDialog }) => {
+const InterviewMeetings = () => {
   const [selectedStatus, setSelectedStatus] = useState("Status");
+  const { openDialog } = useModalDialog();
 
   const handleStatusChange = (status) => {
     setSelectedStatus(status);
@@ -70,7 +72,10 @@ const InterviewMeetings = ({ openDialog }) => {
           At WonderWorksAI, we provide simple and effective
         </p>
         <div className="text-center">
-          <Button onClick={openDialog} className="border border-primary bg-primary-gradient text-white hover:bg-hover-primary-gradient !px-6 h-[30px] font-inter rounded-lg text-xs">
+          <Button
+            onClick={openDialog}
+            className="border border-primary bg-primary-gradient text-white hover:bg-hover-primary-gradient !px-6 h-[30px] font-inter rounded-lg text-xs"
+          >
             Upgrade Now
           </Button>
         </div>

@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Button } from "../components/ui/button";
 import { CrownIcon, DownArrow, UserIcon } from "../components/ui/svgs";
 import { profileItems, sidebarItems } from "../data/sidebar.data";
+import { useModalDialog } from "../hooks/use-modal-dialog";
 
 const SidebarItem = ({ to, icon: Icon, label, badge }) => {
   const location = useLocation();
@@ -56,6 +57,7 @@ const DropdownMenu = ({ isOpen, items }) => (
 
 const Sidebar = () => {
   const [openDropdown, setOpenDropdown] = useState(false);
+  const { openDialog } = useModalDialog();
 
   const handleDropdownToggle = () => setOpenDropdown((prev) => !prev);
 
@@ -145,7 +147,10 @@ const Sidebar = () => {
                 </p>
               </div>
             </div>
-            <Button className="w-full text-white text-xs leading-3 !px-8 !py-2 rounded-lg border border-border-shark shadow-primary-shadow bg-secondary-gradient hover:bg-hover-secondary-gradient">
+            <Button
+              onClick={openDialog}
+              className="w-full text-white text-xs leading-3 !px-8 !py-2 rounded-lg border border-border-shark shadow-primary-shadow bg-secondary-gradient hover:bg-hover-secondary-gradient"
+            >
               Upgrade Plan
             </Button>
           </div>
