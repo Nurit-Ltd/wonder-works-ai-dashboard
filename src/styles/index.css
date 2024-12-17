@@ -78,7 +78,7 @@ body {
 }
 
 .interview-swiper-text .swiper-wrapper {
-  max-width: 722px !important;
+  @apply lg:!max-w-[600px]  xxl:!max-w-[722px]
 }
 
 .interview-swiper-text .swiper-pagination {
