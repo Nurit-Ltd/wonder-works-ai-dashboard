@@ -3,11 +3,8 @@ import InterviewMeetings from "../../components/screen/dashboard/interview-meeti
 import InterViewProcessSliderText from "../../components/screen/dashboard/interview-slider-text";
 import Notification from "../../components/screen/dashboard/notification";
 import SubscriptionModal from "../../components/shared/subscription-modal";
-import { useModalDialog } from "../../hooks/use-modal-dialog";
 
 const DashboardMain = () => {
-  const { openDialog } = useModalDialog();
-  console.log(openDialog);
   return (
     <>
       {/* dashboard header part */}

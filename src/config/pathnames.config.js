@@ -15,4 +15,6 @@ export const routes = {
   role: "/profile/role",
   resume: "/profile/resume",
   settings: "/profile/settings",
+  // pro
+  subscriptions: "/pro",
 };

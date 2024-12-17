@@ -1,12 +1,13 @@
 import { createBrowserRouter } from "react-router-dom";
+import { routes } from "../config/pathnames.config";
 import RootLayout from "../layouts";
+import DashboardMainPro from "../pages/(pro-plan)/home";
 import DashboardMain from "../pages/dashboard";
 import FillManuallyPage from "../pages/fill-manually";
 import LoginPage from "../pages/login";
 import RoleSelectionPage from "../pages/role-selection";
 import SingUpPage from "../pages/sign-up";
 import UploadResumePage from "../pages/upload-resume";
-import { routes } from "../config/pathnames.config";
 
 export const router = createBrowserRouter([
   {
@@ -16,6 +17,10 @@ export const router = createBrowserRouter([
       {
         path: routes.dashboard,
         element: <DashboardMain />,
+      },
+      {
+        path: routes.subscriptions,
+        element: <DashboardMainPro />,
       },
     ],
   },

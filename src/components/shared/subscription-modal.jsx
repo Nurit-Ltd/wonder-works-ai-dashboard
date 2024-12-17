@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -8,6 +9,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "../../components/ui/alert-dialog";
+import { routes } from "../../config/pathnames.config";
 import { subscriptions } from "../../data/subscriptions.data";
 import { useModalDialog } from "../../hooks/use-modal-dialog";
 import { CheckIcon } from "../ui/svgs";
@@ -16,6 +18,7 @@ import { Switch } from "../ui/switch";
 const SubscriptionModal = () => {
   const { isDialogOpen, closeDialog } = useModalDialog();
   const [isYearly, setIsYearly] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <AlertDialog
@@ -95,6 +98,7 @@ const SubscriptionModal = () => {
                     </div>
                     <div className="h-[1px] bg-[#e6e6e6] w-full" />
                     <button
+                      onClick={() => navigate(routes.subscriptions)}
                       className={`w-full text-sm font-inter leading-[120%] !px-8 !py-3 shadow-primary-shadow border border-[#cdcdcd] rounded-lg group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all duration-300 ease-in-out ${
                         plan.name === "Pro"
                           ? "bg-primary text-white"
