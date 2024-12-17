@@ -1,0 +1,18 @@
+export const routes = {
+  login: "/login",
+  signup: "/sign-up",
+  roleSelection: "/role-selection",
+  home: "/",
+  dashboard: "/",
+  uploadResume: "/upload-resume",
+  fillManually: "/fill-manually",
+  support: "/support",
+  meetingAssistant: "/meeting-assistant",
+  interviewHelper: "/interview-helper",
+  profile: "/profile",
+  billing: "/billing",
+  team: "/team",
+  role: "/profile/role",
+  resume: "/profile/resume",
+  settings: "/profile/settings",
+};

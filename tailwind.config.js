@@ -9,6 +9,7 @@ export default {
       screens: {
         xxl: "1440px",
         "4xl": "2133px",
+        "3xl": "1920px",
       },
       colors: {
         primary: "#FC7B24",

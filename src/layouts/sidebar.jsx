@@ -1,16 +1,8 @@
-import { FileUser, Settings, UserCheckIcon } from "lucide-react";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "../components/ui/button";
-import {
-  ChatIcon,
-  CrownIcon,
-  DownArrow,
-  HomeIcon,
-  MeetingIcon,
-  SupportIcon,
-  UserIcon,
-} from "../components/ui/svgs";
+import { CrownIcon, DownArrow, UserIcon } from "../components/ui/svgs";
+import { profileItems, sidebarItems } from "../data/sidebar.data";
 
 const SidebarItem = ({ to, icon: Icon, label, badge }) => {
   const location = useLocation();
@@ -67,32 +59,9 @@ const Sidebar = () => {
 
   const handleDropdownToggle = () => setOpenDropdown((prev) => !prev);
 
-  const dropdownItems = [
-    { to: "/profile/role", icon: UserCheckIcon, label: "Your Role" },
-    { to: "/profile/resume", icon: FileUser, label: "Your Resume" },
-    { to: "/profile/settings", icon: Settings, label: "Settings" },
-  ];
-
-  const sidebarItems = [
-    { to: "/", icon: HomeIcon, label: "Home" },
-    {
-      to: "/meeting-assistant",
-      icon: MeetingIcon,
-      label: "Meeting Assistant",
-      badge: "/crown.svg",
-    },
-    {
-      to: "/interview-helper",
-      icon: ChatIcon,
-      label: "Interview Helper",
-      badge: "/crown.svg",
-    },
-    { to: "/support", icon: SupportIcon, label: "Support" },
-  ];
-
   return (
     <aside className="fixed top-0 w-[236px] px-6 pb-6 pt-24 border-r h-screen overflow-hidden hidden xl:block font-inter">
-      <ul className="space-y-3  h-[45%] 2xl:h-[55%] overflow-y-scroll scrollbar-hide">
+      <ul className="space-y-3  h-[62%] 2xl:h-[37%] 3xl:h-[55%] overflow-y-scroll scrollbar-hide">
         {sidebarItems.slice(0, 3).map((item, index) => (
           <SidebarItem
             key={index}
@@ -119,7 +88,7 @@ const Sidebar = () => {
           {openDropdown && (
             <DropdownMenu
               isOpen={openDropdown}
-              items={dropdownItems}
+              items={profileItems}
             />
           )}
         </li>
@@ -134,7 +103,7 @@ const Sidebar = () => {
 
       <div className="absolute bottom-6 right-6 left-6">
         <div className="max-w-[188px] max-h-[341px] h-full  space-y-4 flex flex-col justify-between  ">
-          <div className="p-4 border rounded-xl bg-white space-y-3 h-[210px]">
+          <div className=" hidden xxl:block p-4 border rounded-xl bg-white space-y-3 h-[210px]">
             <div className="flex items-center justify-between gap-1">
               <div className="p-2 rounded-complete border border-border-bon-jour inline-block">
                 <UserIcon className="text-black" />

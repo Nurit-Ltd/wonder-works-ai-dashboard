@@ -6,36 +6,37 @@ import LoginPage from "../pages/login";
 import RoleSelectionPage from "../pages/role-selection";
 import SingUpPage from "../pages/sign-up";
 import UploadResumePage from "../pages/upload-resume";
+import { routes } from "../config/pathnames.config";
 
 export const router = createBrowserRouter([
   {
-    path: "/",
+    path: routes.home,
     element: <RootLayout />,
     children: [
       {
-        path: "/",
+        path: routes.dashboard,
         element: <DashboardMain />,
       },
     ],
   },
   {
-    path: "/sign-up",
+    path: routes.signup,
     element: <SingUpPage />,
   },
   {
-    path: "/login",
+    path: routes.login,
     element: <LoginPage />,
   },
   {
-    path: "/role-selection",
+    path: routes.roleSelection,
     element: <RoleSelectionPage />,
   },
   {
-    path: "/upload-resume",
+    path: routes.uploadResume,
     element: <UploadResumePage />,
   },
   {
-    path: "/fill-manually",
+    path: routes.fillManually,
     element: <FillManuallyPage />,
   },
   {
