@@ -1,5 +1,11 @@
+import HeadingAssistant from "../../../components/screen/pro/heading-assistant";
+
 const MeetingAssistantPage = () => {
-  return <div>MeetingAssistantPage</div>;
+  return (
+    <div>
+      <HeadingAssistant />
+    </div>
+  );
 };
 
 export default MeetingAssistantPage;
