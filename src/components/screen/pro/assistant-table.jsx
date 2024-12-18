@@ -1,7 +1,14 @@
 import { useState } from "react";
 import { assistantmeeting } from "../../../data/assistant-meeting.data";
 import { parseCustomDate } from "../../../lib/parse-custom-date";
-import { AscendingIcon, PencilIcon, TrashIcon } from "../../ui/svgs";
+import {
+  AscendingIcon,
+  PencilIcon,
+  PhoneSlashIcon,
+  RocketIcon,
+  SignInIcon,
+  TrashIcon,
+} from "../../ui/svgs";
 import {
   Table,
   TableBody,
@@ -32,12 +39,10 @@ const StatusBadge = ({ status }) => {
   );
 };
 
-// Function to parse the date from your custom date format
 
 function AssistantTable() {
-  const [isAsc, setIsAsc] = useState(true); // State to toggle between asc and desc
+  const [isAsc, setIsAsc] = useState(true); 
 
-  // Function to handle sorting of schedule
   const handleSort = () => {
     setIsAsc(!isAsc);
   };
@@ -48,6 +53,36 @@ function AssistantTable() {
     const dateB = parseCustomDate(b.schedule);
     return isAsc ? dateA - dateB : dateB - dateA;
   });
+
+  // Define the dynamic actions based on the index or other conditions
+  const getActions = (index) => {
+    const actionsByIndex = {
+      0: [
+        { icon: <RocketIcon />, borderColor: "border-alto" },
+        { icon: <PencilIcon />, borderColor: "border-alto" },
+        { icon: <TrashIcon />, borderColor: "border-alto" },
+      ],
+      1: [
+        { icon: <RocketIcon />, borderColor: "border-alto" },
+        { icon: <PencilIcon />, borderColor: "border-alto" },
+        { icon: <TrashIcon />, borderColor: "border-alto" },
+      ],
+      2: [
+        { icon: <SignInIcon />, borderColor: "border-alto" },
+        { icon: <PhoneSlashIcon />, borderColor: "border-danger" },
+      ],
+      3: [
+        { icon: <SignInIcon />, borderColor: "border-alto" },
+        { icon: <PhoneSlashIcon />, borderColor: "border-danger" },
+      ],
+      4: [
+        { icon: <SignInIcon />, borderColor: "border-alto" },
+        { icon: <PhoneSlashIcon />, borderColor: "border-danger" },
+      ],
+    };
+
+    return actionsByIndex[index] || []; 
+  };
 
   return (
     <div className="p-4">
@@ -66,11 +101,11 @@ function AssistantTable() {
                 Schedule <AscendingIcon />
               </button>
             </TableHead>
-            <TableHead className="text-right">Action</TableHead>
+            <TableHead className="text-left">Action</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
-          {sortedMeetings.map((meeting) => (
+          {sortedMeetings.map((meeting, index) => (
             <TableRow key={meeting.id} className="even:bg-[#FBFBFB] border-0">
               <TableCell className="font-medium">{meeting.role}</TableCell>
               <TableCell>
@@ -83,19 +118,16 @@ function AssistantTable() {
                 </div>
               </TableCell>
               <TableCell>{meeting.schedule}</TableCell>
-              <TableCell className="text-right flex justify-end gap-2.5">
-                <button
-                  title="Edit"
-                  className="w-8 h-8 rounded-complete flex items-center justify-center border border-[#D7D7D7] bg-alabaster cursor-pointer"
-                >
-                  <PencilIcon />
-                </button>
-                <button
-                  title="Delete"
-                  className="w-8 h-8 rounded-complete flex items-center justify-center border border-[#D7D7D7] bg-alabaster cursor-pointer"
-                >
-                  <TrashIcon />
-                </button>
+              <TableCell className="text-left flex gap-2.5">
+                {getActions(index).map((action, idx) => (
+                  <button
+                    key={idx}
+                    title="Action"
+                    className={`w-8 h-8 rounded-complete flex items-center justify-center bg-alabaster cursor-pointer border ${action.borderColor}`}
+                  >
+                    {action.icon}
+                  </button>
+                ))}
               </TableCell>
             </TableRow>
           ))}
