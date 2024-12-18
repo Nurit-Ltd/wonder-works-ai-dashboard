@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  AlertDialog,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -11,12 +10,13 @@ import {
 } from "../../components/ui/alert-dialog";
 import { routes } from "../../config/pathnames.config";
 import { subscriptions } from "../../data/subscriptions.data";
-import { useModalDialog } from "../../hooks/use-modal-dialog";
+import { useSubscriptionModal } from "../../hooks/use-subscription-modal";
 import { CheckIcon } from "../ui/svgs";
 import { Switch } from "../ui/switch";
+import Modal from "./modal";
 
 const SubscriptionModal = () => {
-  const { isDialogOpen, closeDialog } = useModalDialog();
+  const { isDialogOpen, closeDialog } = useSubscriptionModal();
   const [isYearly, setIsYearly] = useState(false);
   const navigate = useNavigate();
 
@@ -26,9 +26,9 @@ const SubscriptionModal = () => {
   };
 
   return (
-    <AlertDialog
-      isOpen={isDialogOpen}
-      onClose={closeDialog}
+    <Modal
+      isDialogOpen={isDialogOpen}
+      closeDialog={closeDialog}
     >
       <AlertDialogContent className="max-w-[912px]">
         <AlertDialogHeader>
@@ -122,7 +122,7 @@ const SubscriptionModal = () => {
           <AlertDialogCancel onClick={closeDialog} />
         </AlertDialogFooter>
       </AlertDialogContent>
-    </AlertDialog>
+    </Modal>
   );
 };
 

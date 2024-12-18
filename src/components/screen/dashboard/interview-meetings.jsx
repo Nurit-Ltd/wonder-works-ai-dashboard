@@ -6,14 +6,14 @@ import {
   DropdownMenuTrigger,
 } from "../../../components/ui/dropdown-menu";
 import { ChatIcon, DownArrow } from "../../../components/ui/svgs";
-import { useModalDialog } from "../../../hooks/use-modal-dialog";
+import { useSubscriptionModal } from "../../../hooks/use-subscription-modal";
 import { cn } from "../../../lib/utils";
 import { Button } from "../../ui/button";
 import InterviewMeetingsTable from "../pro/interview-meeting-table";
 
 const InterviewMeetings = () => {
   const [selectedStatus, setSelectedStatus] = useState("Status");
-  const { openDialog } = useModalDialog();
+  const { openDialog } = useSubscriptionModal();
   const pathname = useLocation().pathname;
 
   const handleStatusChange = (status) => {

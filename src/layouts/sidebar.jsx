@@ -8,7 +8,7 @@ import {
   UserIcon,
 } from "../components/ui/svgs";
 import { profileItems, sidebarItems } from "../data/sidebar.data";
-import { useModalDialog } from "../hooks/use-modal-dialog";
+import { useSubscriptionModal } from "../hooks/use-subscription-modal";
 
 const SidebarItem = ({ to, icon: Icon, label, badge }) => {
   const location = useLocation();
@@ -64,7 +64,7 @@ const DropdownMenu = ({ isOpen, items }) => (
 
 const Sidebar = () => {
   const [openDropdown, setOpenDropdown] = useState(false);
-  const { openDialog } = useModalDialog();
+  const { openDialog } = useSubscriptionModal();
   const location = useLocation();
   const pathname = location.pathname;
 
