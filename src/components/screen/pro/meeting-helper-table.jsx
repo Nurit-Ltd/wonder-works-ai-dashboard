@@ -7,6 +7,7 @@ import {
 import { DownArrow } from "../../../components/ui/svgs";
 import { Button } from "../../ui/button";
 import HelperTable from "./helper-table";
+import HelperTableUpcoming from "./helper-table-upcoming";
 
 const MeetingHelperTable = () => {
   const [selectedStatus, setSelectedStatus] = useState("Status");
@@ -82,8 +83,8 @@ const MeetingHelperTable = () => {
       </div>
       {/* Tab Content  */}
       <div>
-        {activeTab === "upcoming" && <div>KAj chole</div>}
-        {activeTab === "completed" && <HelperTable />}
+        {activeTab === "upcoming" && (<HelperTableUpcoming /> )}
+        {activeTab === "completed" && (<HelperTable />)}
       </div>
     </div>
   );
