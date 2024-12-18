@@ -1,0 +1,140 @@
+import { useState } from "react";
+import { assistantmeeting } from "../../../data/assistant-meeting.data";
+import { parseCustomDate } from "../../../lib/parse-custom-date";
+import {
+  AscendingIcon,
+  PencilIcon,
+  PhoneSlashIcon,
+  RocketIcon,
+  SignInIcon,
+  TrashIcon,
+} from "../../ui/svgs";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "../../ui/table";
+
+// Status Badge Component
+const StatusBadge = ({ status }) => {
+  const statusColors = {
+    "Ready to Start":
+      "bg-[#F3FFF1] border border-[#48B534] rounded-full px-3 py-1.5 text-[#48B534] font-inter text-xs",
+    "In Progress":
+      "bg-[#FFFBF0] border border-[#E7B43B] rounded-full px-3 py-1.5 text-[#E7B43B] font-inter text-xs",
+  };
+
+  return (
+    <span
+      className={`px-3 py-1 rounded-full text-xs font-semibold ${
+        statusColors[status] ||
+        "bg-[#FFFBF0] border border-[#E7B43B] rounded-full px-3 py-1.5 text-[#E7B43B] font-inter text-xs"
+      }`}
+    >
+      {status}
+    </span>
+  );
+};
+
+
+function AssistantTable() {
+  const [isAsc, setIsAsc] = useState(true); 
+
+  const handleSort = () => {
+    setIsAsc(!isAsc);
+  };
+
+  // Create a sorted copy of the meetings array
+  const sortedMeetings = [...assistantmeeting].sort((a, b) => {
+    const dateA = parseCustomDate(a.schedule);
+    const dateB = parseCustomDate(b.schedule);
+    return isAsc ? dateA - dateB : dateB - dateA;
+  });
+
+  // Define the dynamic actions based on the index or other conditions
+  const getActions = (index) => {
+    const actionsByIndex = {
+      0: [
+        { icon: <RocketIcon />, borderColor: "border-alto" },
+        { icon: <PencilIcon />, borderColor: "border-alto" },
+        { icon: <TrashIcon />, borderColor: "border-alto" },
+      ],
+      1: [
+        { icon: <RocketIcon />, borderColor: "border-alto" },
+        { icon: <PencilIcon />, borderColor: "border-alto" },
+        { icon: <TrashIcon />, borderColor: "border-alto" },
+      ],
+      2: [
+        { icon: <SignInIcon />, borderColor: "border-alto" },
+        { icon: <PhoneSlashIcon />, borderColor: "border-danger" },
+      ],
+      3: [
+        { icon: <SignInIcon />, borderColor: "border-alto" },
+        { icon: <PhoneSlashIcon />, borderColor: "border-danger" },
+      ],
+      4: [
+        { icon: <SignInIcon />, borderColor: "border-alto" },
+        { icon: <PhoneSlashIcon />, borderColor: "border-danger" },
+      ],
+    };
+
+    return actionsByIndex[index] || []; 
+  };
+
+  return (
+    <div className="p-4">
+      <Table>
+        <TableHeader className="bg-alabaster border border-alabaster">
+          <TableRow className="!border-b-0">
+            <TableHead>Meeting Title</TableHead>
+            <TableHead>Status</TableHead>
+            <TableHead>Conference type</TableHead>
+            <TableHead>
+              <button
+                type="button"
+                onClick={handleSort}
+                className="inline-flex items-center gap-1 cursor-pointer"
+              >
+                Schedule <AscendingIcon />
+              </button>
+            </TableHead>
+            <TableHead className="text-left">Action</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {sortedMeetings.map((meeting, index) => (
+            <TableRow key={meeting.id} className="even:bg-[#FBFBFB] border-0">
+              <TableCell className="font-medium">{meeting.role}</TableCell>
+              <TableCell>
+                <StatusBadge status={meeting.status} />
+              </TableCell>
+              <TableCell>
+                <div className="flex items-center gap-2">
+                  <img src={meeting.meet_src} alt="meet-src" />{" "}
+                  {meeting.conference}
+                </div>
+              </TableCell>
+              <TableCell>{meeting.schedule}</TableCell>
+              <TableCell className="text-left flex gap-2.5">
+                {getActions(index).map((action, idx) => (
+                  <button
+                    key={idx}
+                    title="Action"
+                    className={`w-8 h-8 rounded-complete flex items-center justify-center bg-alabaster cursor-pointer border ${action.borderColor}`}
+                  >
+                    {action.icon}
+                  </button>
+                ))}
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
+  );
+}
+
+export default AssistantTable;
