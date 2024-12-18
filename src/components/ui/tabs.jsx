@@ -9,7 +9,7 @@ const TabsList = React.forwardRef(({ className, ...props }, ref) => (
   <TabsPrimitive.List
     ref={ref}
     className={cn(
-      "inline-flex h-10 items-center justify-center rounded-md bg-neutral-100 p-1 text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400",
+      "inline-flex h-[54px] items-center justify-center rounded-xl bg-wild-sand p-2 text-xs dark:bg-neutral-800 dark:text-neutral-400",
       className
     )}
     {...props}
@@ -21,7 +21,7 @@ const TabsTrigger = React.forwardRef(({ className, ...props }, ref) => (
   <TabsPrimitive.Trigger
     ref={ref}
     className={cn(
-      "whitespace-nowrap rounded-lg h-[30px] text-center text-xs font-medium  transition-all text-[#878787]  data-[state=active]:bg-[#FAFAFA] data-[state=active]:border data-[state=active]:border-[#CECECE] data-[state=active]:text-[#111111] pt-1 tracking-normal",
+      "inline-flex items-center font-inter justify-center whitespace-nowrap rounded-lg  px-3 py-2.5 text-sm font-medium ring-offset-white transition-all text-[#878787] data-[state=active]:text-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-white data-[state=active]:shadow-primary-shadow  dark:ring-offset-neutral-950 dark:focus-visible:ring-neutral-300 dark:data-[state=active]:bg-alabaster data-[state=active]:border data-[state=active]:border-border-iron dark:data-[state=active]:text-neutral-50",
       className
     )}
     {...props}
@@ -40,17 +40,5 @@ const TabsContent = React.forwardRef(({ className, ...props }, ref) => (
   />
 ));
 TabsContent.displayName = TabsPrimitive.Content.displayName;
-const TabsCompleted = React.forwardRef(({ className, ...props }, ref) => (
-  <TabsPrimitive.Content
-    ref={ref}
-    className={cn(
-      "mt-2 ring-offset-red-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2  ",
-      className
-    )}
-    {...props}
-  />
-));
-TabsCompleted.displayName = TabsPrimitive.Content.displayName;
 
-export { Tabs, TabsCompleted, TabsContent, TabsList, TabsTrigger };
-
+export { Tabs, TabsContent, TabsList, TabsTrigger };
