@@ -6,6 +6,7 @@ import {
 } from "../../../components/ui/dropdown-menu";
 import { DownArrow } from "../../../components/ui/svgs";
 
+import { TableTabs } from "../../shared/heading-tab";
 import { Button } from "../../ui/button";
 import AssistantTable from "./assistant-table";
 
@@ -20,9 +21,7 @@ const MeetingAssistantTable = () => {
     <div className="bg-white rounded-2xl border">
       {/* heading */}
       <div className="flex items-center justify-between gap-4 py-4 px-6 border-b">
-        <h2 className="text-cod-gray text-base font-semibold leading-[120%] font-inter">
-          Button Complete
-        </h2>
+        <TableTabs />
         <div className="relative">
           <DropdownMenu>
             <DropdownMenuTrigger className="bg-transparent hover:bg-transparent text-cod-gray inline-flex gap-2.5 items-center px-4 py-2 rounded-lg border">
