@@ -1,6 +1,7 @@
 // import { useNavigate } from "react-router-dom";
 import { X } from "lucide-react";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   AlertDialogCancel,
   AlertDialogContent,
@@ -9,6 +10,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "../../components/ui/alert-dialog";
+import { routes } from "../../config/pathnames.config";
 import { useSetupInterviewHelper } from "../../hooks/use-setup-interview-helper";
 import { cn } from "../../lib/utils";
 import Select from "../ui/select";
@@ -21,6 +23,8 @@ const SetupInterviewHelper = () => {
   const [fileName, setFileName] = useState("");
   const [selectedOption, setSelectedOption] = useState("");
   const [activePlatform, setActivePlatform] = useState("meet");
+
+  const navigate = useNavigate();
 
   // Handle file upload
   const handleFileUpload = (e) => {
@@ -185,6 +189,15 @@ const SetupInterviewHelper = () => {
                     />
                   </button>
                 </div>
+              </div>
+              <div>
+                <button
+                  onClick={() => navigate(routes.interviewMeetingLoaded)}
+                  type="button"
+                  className="w-full inline-flex justify-center bg-secondary-gradient hover:bg-hover-secondary-gradient text-white py-3 px-8 rounded-lg"
+                >
+                  Start Interview Helper
+                </button>
               </div>
             </div>
           </AlertDialogDescription>
