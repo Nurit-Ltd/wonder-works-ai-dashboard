@@ -10,6 +10,7 @@ import AddRolePage from "../pages/add-role";
 import DashboardMain from "../pages/dashboard";
 import FillManuallyPage from "../pages/fill-manually";
 import LoginPage from "../pages/login";
+import ReportReview from "../pages/report-interview";
 import RoleSelectionPage from "../pages/role-selection";
 import SingUpPage from "../pages/sign-up";
 import UploadResumePage from "../pages/upload-resume";
@@ -41,6 +42,7 @@ export const router = createBrowserRouter([
         path: routes.interviewHelper,
         element: <InterviewHelperPage />,
       },
+
       {
         path: routes.role,
         element: <YourRolePage />,
@@ -70,6 +72,10 @@ export const router = createBrowserRouter([
   {
     path: routes.interviewMeetingLoaded,
     element: <InterviewMeetingLoaded />,
+  },
+  {
+    path: routes.report,
+    element: <ReportReview />,
   },
   {
     path: "*",
