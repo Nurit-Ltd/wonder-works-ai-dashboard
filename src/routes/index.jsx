@@ -5,6 +5,7 @@ import DashboardMainPro from "../pages/(pro-plan)/home";
 import InterviewHelperPage from "../pages/(pro-plan)/interview-helper";
 import InterviewMeetingLoaded from "../pages/(pro-plan)/interview-meeting-loaded";
 import MeetingAssistantPage from "../pages/(pro-plan)/meeting-assistant";
+import YourRolePage from "../pages/(pro-plan)/your-role";
 import AddRolePage from "../pages/add-role";
 import DashboardMain from "../pages/dashboard";
 import FillManuallyPage from "../pages/fill-manually";
@@ -39,6 +40,10 @@ export const router = createBrowserRouter([
       {
         path: routes.interviewHelper,
         element: <InterviewHelperPage />,
+      },
+      {
+        path: routes.role,
+        element: <YourRolePage />,
       },
     ],
   },
