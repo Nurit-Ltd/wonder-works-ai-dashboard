@@ -4,6 +4,7 @@ import RootLayout from "../layouts";
 import DashboardMainPro from "../pages/(pro-plan)/home";
 import InterviewHelperPage from "../pages/(pro-plan)/interview-helper";
 import MeetingAssistantPage from "../pages/(pro-plan)/meeting-assistant";
+import AddRolePage from "../pages/add-role";
 import DashboardMain from "../pages/dashboard";
 import FillManuallyPage from "../pages/fill-manually";
 import LoginPage from "../pages/login";
@@ -20,6 +21,10 @@ export const router = createBrowserRouter([
       {
         path: routes.dashboard,
         element: <DashboardMain />,
+      },
+      {
+        path: routes.addRole,
+        element: <AddRolePage />,
       },
       // pro plan
       {

@@ -1,11 +1,13 @@
-import { ChevronDown } from "lucide-react"; // Import Lucide icons
+import { ChevronDown, Plus } from "lucide-react"; // Import Lucide icons
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Input } from "./input";
 
 const Select = ({ options = [], onChange, value }) => {
   const [search, setSearch] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState(value);
+  const navigate = useNavigate();
 
   const filteredOptions = options.filter((option) =>
     option.name.toLowerCase().includes(search.toLowerCase())
@@ -87,9 +89,17 @@ const Select = ({ options = [], onChange, value }) => {
                 </div>
               ))
             ) : (
-              <p className="text-center text-sm text-gray-600 py-3">
-                No results found!
-              </p>
+              <div className="bg-alabaster rounded-lg py-4 px-3 flex items-center justify-between gap-2">
+                <h5 className="text-primary text-sm font-medium leading-[120%] font-inter">
+                  Add New Role
+                </h5>
+                <button
+                  onClick={() => navigate("/add-role")}
+                  className="text-primary"
+                >
+                  <Plus size={17} />
+                </button>
+              </div>
             )}
           </div>
         </div>

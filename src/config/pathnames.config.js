@@ -17,4 +17,5 @@ export const routes = {
   settings: "/profile/settings",
   // pro
   subscriptions: "/pro",
+  addRole: "/add-role",
 };
