@@ -17,6 +17,6 @@ export const routes = {
   settings: "/profile/settings",
   // pro
   subscriptions: "/pro",
-  addRole: "/add-role",
+  addRoleInterviewHelper: "/add-role-interview-helper",
   interviewMeetingLoaded: "/interview-meeting-loaded",
 };
