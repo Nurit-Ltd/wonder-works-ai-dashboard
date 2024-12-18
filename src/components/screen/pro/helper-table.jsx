@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { helperMeeting } from "../../../data/helper-meeting.data";
+import { useReportHelper } from "../../../hooks/use-report-helper";
 import { parseCustomDate } from "../../../lib/parse-custom-date";
+import ReportHelper from "../../shared/report-helper";
 import { AscendingIcon, EyeIcon } from "../../ui/svgs";
 import {
   Table,
@@ -32,7 +34,7 @@ const StatusBadge = ({ status }) => {
 
 function HelperTable() {
   const [isAsc, setIsAsc] = useState(true);
-
+  const { openDialog } = useReportHelper();
   const handleSort = () => {
     setIsAsc(!isAsc);
   };
@@ -80,6 +82,7 @@ function HelperTable() {
               <TableCell>{meeting.schedule}</TableCell>
               <TableCell className="text-left flex gap-2.5">
                 <button
+                  onClick={openDialog}
                   title="Action"
                   className="h-8 px-4 py-2 rounded-lg bg-alabaster flex items-center justify-center gap-2 border border-alto text-dark text-xs font-medium font-inter"
                 >
@@ -90,6 +93,7 @@ function HelperTable() {
           ))}
         </TableBody>
       </Table>
+      <ReportHelper />
     </div>
   );
 }
