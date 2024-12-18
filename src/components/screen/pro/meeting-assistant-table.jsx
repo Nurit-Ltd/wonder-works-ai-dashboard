@@ -5,23 +5,43 @@ import {
   DropdownMenuTrigger,
 } from "../../../components/ui/dropdown-menu";
 import { DownArrow } from "../../../components/ui/svgs";
-
-import { TableTabs } from "../../shared/heading-tab";
 import { Button } from "../../ui/button";
 import AssistantTable from "./assistant-table";
 
 const MeetingAssistantTable = () => {
   const [selectedStatus, setSelectedStatus] = useState("Status");
-
+  const [activeTab, setActiveTab] = useState("completed");
   const handleStatusChange = (status) => {
     setSelectedStatus(status);
   };
+  
 
   return (
     <div className="bg-white rounded-2xl border">
       {/* heading */}
       <div className="flex items-center justify-between gap-4 py-4 px-6 border-b">
-        <TableTabs />
+        <div className="w-[195px] h-[39px] bg-wild-sand border border-[#F3F3F3] rounded-xl flex items-center p-1">
+          <button
+            className={`w-1/2 h-[30px] rounded-lg flex font-inter items-center justify-center text-xs font-medium  ${
+              activeTab === "upcoming"
+                ? "bg-[#FAFAFA] border border-[#CECECE] pt-[1px]"
+                : "bg-transparent pt-[1px]"
+            }`}
+            onClick={() => setActiveTab("upcoming")}
+          >
+            Upcoming
+          </button>
+          <button
+            className={`w-1/2 h-[30px] font-inter text-xs font-medium rounded-lg flex items-center justify-center ${
+              activeTab === "completed"
+                ? "bg-[#FAFAFA] border border-[#CECECE] pt-[1px]"
+                : "bg-transparent pt-[1px]"
+            }`}
+            onClick={() => setActiveTab("completed")}
+          >
+            Completed
+          </button>
+        </div>
         <div className="relative">
           <DropdownMenu>
             <DropdownMenuTrigger className="bg-transparent hover:bg-transparent text-cod-gray inline-flex gap-2.5 items-center px-4 py-2 rounded-lg border">
@@ -61,8 +81,11 @@ const MeetingAssistantTable = () => {
           </DropdownMenu>
         </div>
       </div>
-
-      <AssistantTable />
+      {/* Tab Content  */}
+      <div>
+        {activeTab === "upcoming" && <div>KAj chole</div>}
+        {activeTab === "completed" && <AssistantTable />}
+      </div>
     </div>
   );
 };
