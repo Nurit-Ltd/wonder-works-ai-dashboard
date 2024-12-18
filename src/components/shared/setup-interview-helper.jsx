@@ -17,6 +17,7 @@ import Select from "../ui/select";
 import { UploadIcon } from "../ui/svgs";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import Modal from "./modal";
+import ScheduleMeeting from "./schedule-meeting";
 
 const SetupInterviewHelper = () => {
   const { isDialogOpen, closeDialog } = useSetupInterviewHelper();
@@ -140,7 +141,7 @@ const SetupInterviewHelper = () => {
                     <p className="sr-only">Immediately</p>
                   </TabsContent>
                   <TabsContent value="schedule">
-                    Change your password here.
+                    <ScheduleMeeting />
                   </TabsContent>
                 </Tabs>
               </div>
