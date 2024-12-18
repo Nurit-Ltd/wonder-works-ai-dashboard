@@ -4,6 +4,7 @@ export const routes = {
   roleSelection: "/role-selection",
   home: "/",
   dashboard: "/",
+  interview: "/",
   uploadResume: "/upload-resume",
   fillManually: "/fill-manually",
   support: "/support",

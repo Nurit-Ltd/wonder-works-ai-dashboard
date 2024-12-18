@@ -1,6 +1,7 @@
 import { createBrowserRouter } from "react-router-dom";
 import { routes } from "../config/pathnames.config";
 import RootLayout from "../layouts";
+import InterviewLayout from "../layouts/interview";
 import DashboardMainPro from "../pages/(pro-plan)/home";
 import InterviewHelperPage from "../pages/(pro-plan)/interview-helper";
 import InterviewMeetingLoaded from "../pages/(pro-plan)/interview-meeting-loaded";
@@ -63,8 +64,14 @@ export const router = createBrowserRouter([
     element: <FillManuallyPage />,
   },
   {
-    path: routes.interviewMeetingLoaded,
-    element: <InterviewMeetingLoaded />,
+    path: routes.interview,
+    element: <InterviewLayout />,
+    children: [
+      {
+        path: routes.interviewMeetingLoaded,
+        element: <InterviewMeetingLoaded />,
+      },
+    ],
   },
   {
     path: "*",
