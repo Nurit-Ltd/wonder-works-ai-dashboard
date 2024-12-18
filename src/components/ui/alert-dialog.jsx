@@ -76,16 +76,19 @@ AlertDialogFooter.displayName = "AlertDialogFooter";
 const AlertDialogTitle = forwardRef(({ className, ...props }, ref) => (
   <h2
     ref={ref}
-    className={cn("text-2xl font-medium leading-7 text-dark mb-6 text-center pt-3", className)}
+    className={cn(
+      "text-2xl font-medium leading-7 text-dark mb-6 text-left pt-3",
+      className
+    )}
     {...props}
   />
 ));
 AlertDialogTitle.displayName = "AlertDialogTitle";
 
 const AlertDialogDescription = forwardRef(({ className, ...props }, ref) => (
-  <p
+  <div
     ref={ref}
-    className={cn("text-sm text-neutral-500 dark:text-neutral-400", className)}
+    className={cn("", className)}
     {...props}
   />
 ));

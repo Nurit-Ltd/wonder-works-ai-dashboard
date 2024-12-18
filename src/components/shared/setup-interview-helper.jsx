@@ -20,11 +20,11 @@ const SetupInterviewHelper = () => {
     >
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle className="text-dark text-2xl font-medium leading-[120%] !text-left">
+          <AlertDialogTitle className="text-dark text-2xl font-medium leading-[120%]">
             Setup Interview Helper
           </AlertDialogTitle>
           <AlertDialogDescription>
-            <div>resume</div>
+            <div className="">resume</div>
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

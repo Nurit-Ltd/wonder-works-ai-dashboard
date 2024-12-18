@@ -32,7 +32,7 @@ const SubscriptionModal = () => {
     >
       <AlertDialogContent className="max-w-[912px]">
         <AlertDialogHeader>
-          <AlertDialogTitle className="text-dark text-2xl font-medium leading-[120%]">
+          <AlertDialogTitle className="text-dark text-2xl font-medium leading-[120%] !text-center">
             Subscription plan
           </AlertDialogTitle>
           <AlertDialogDescription>
