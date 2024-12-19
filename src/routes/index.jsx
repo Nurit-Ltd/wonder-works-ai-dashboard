@@ -1,12 +1,13 @@
 import { createBrowserRouter } from "react-router-dom";
 import { routes } from "../config/pathnames.config";
 import RootLayout from "../layouts";
+import InterviewLayout from "../layouts/interview";
 import DashboardMainPro from "../pages/(pro-plan)/home";
 import InterviewHelperPage from "../pages/(pro-plan)/interview-helper";
 import InterviewMeetingLoaded from "../pages/(pro-plan)/interview-meeting-loaded";
 import MeetingAssistantPage from "../pages/(pro-plan)/meeting-assistant";
+import AddRoleInterviewHelperPage from "../pages/add-role-interview-helper";
 import YourRolePage from "../pages/(pro-plan)/your-role";
-import AddRolePage from "../pages/add-role";
 import DashboardMain from "../pages/dashboard";
 import FillManuallyPage from "../pages/fill-manually";
 import LoginPage from "../pages/login";
@@ -26,8 +27,8 @@ export const router = createBrowserRouter([
         element: <DashboardMain />,
       },
       {
-        path: routes.addRole,
-        element: <AddRolePage />,
+        path: routes.addRoleInterviewHelper,
+        element: <AddRoleInterviewHelperPage />,
       },
       // pro plan
       {
@@ -70,8 +71,14 @@ export const router = createBrowserRouter([
     element: <FillManuallyPage />,
   },
   {
-    path: routes.interviewMeetingLoaded,
-    element: <InterviewMeetingLoaded />,
+    path: routes.interview,
+    element: <InterviewLayout />,
+    children: [
+      {
+        path: routes.interviewMeetingLoaded,
+        element: <InterviewMeetingLoaded />,
+      },
+    ],
   },
   {
     path: routes.report,

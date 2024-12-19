@@ -3,7 +3,7 @@ import { Input } from "../../components/ui/input";
 import { LeftArrow } from "../../components/ui/svgs";
 import { cn } from "../../lib/utils";
 
-const AddRolePage = () => {
+const AddRoleInterviewHelperPage = () => {
   const navigate = useNavigate();
   return (
     <div
@@ -76,4 +76,4 @@ const AddRolePage = () => {
   );
 };
 
-export default AddRolePage;
+export default AddRoleInterviewHelperPage;

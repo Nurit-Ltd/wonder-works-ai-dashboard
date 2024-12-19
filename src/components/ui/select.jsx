@@ -1,6 +1,7 @@
 import { ChevronDown, Plus } from "lucide-react"; // Import Lucide icons
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { routes } from "../../config/pathnames.config";
 import { Input } from "./input";
 
 const Select = ({ options = [], onChange, value,placeholder }) => {
@@ -94,7 +95,7 @@ const Select = ({ options = [], onChange, value,placeholder }) => {
                   Add New Role
                 </h5>
                 <button
-                  onClick={() => navigate("/add-role")}
+                  onClick={() => navigate(routes.addRoleInterviewHelper)}
                   className="text-primary"
                 >
                   <Plus size={17} />

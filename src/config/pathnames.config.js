@@ -4,6 +4,7 @@ export const routes = {
   roleSelection: "/role-selection",
   home: "/",
   dashboard: "/",
+  interview: "/",
   uploadResume: "/upload-resume",
   fillManually: "/fill-manually",
   support: "/support",
@@ -17,7 +18,7 @@ export const routes = {
   settings: "/profile/settings",
   // pro
   subscriptions: "/pro",
-  addRole: "/add-role",
+  addRoleInterviewHelper: "/add-role-interview-helper",
   report: "/report",
   interviewMeetingLoaded: "/interview-meeting-loaded",
 };
