@@ -1,5 +1,6 @@
 import { yourRoleData } from "../../../data/your-role.data";
-import ReportHelper from "../../shared/report-helper";
+import { useEditRole } from "../../../hooks/use-edit-role";
+import EditRoleModal from "../../shared/edit-role-modal";
 
 import { EyeIcon, PencilIcon, TrashIcon } from "../../ui/svgs";
 import {
@@ -12,6 +13,8 @@ import {
 } from "../../ui/table";
 
 function YourRoleTable() {
+  const { openDialog } = useEditRole();
+
   return (
     <div className="p-4">
       <Table>
@@ -35,18 +38,22 @@ function YourRoleTable() {
                 <button className="w-8 h-8 rounded-complete flex items-center justify-center bg-alabaster cursor-pointer border border-[#D7D7D7]">
                   <EyeIcon />
                 </button>
-                <button className="w-8 h-8 rounded-complete flex items-center justify-center bg-alabaster cursor-pointer border border-[#D7D7D7]">
-                  <TrashIcon />
+
+                <button
+                  onClick={openDialog}
+                  className="w-8 h-8 rounded-complete flex items-center justify-center bg-alabaster cursor-pointer border border-[#D7D7D7]"
+                >
+                  <PencilIcon />
                 </button>
                 <button className="w-8 h-8 rounded-complete flex items-center justify-center bg-alabaster cursor-pointer border border-[#D7D7D7]">
-                  <PencilIcon />
+                  <TrashIcon />
                 </button>
               </TableCell>
             </TableRow>
           ))}
         </TableBody>
       </Table>
-      <ReportHelper />
+      <EditRoleModal />
     </div>
   );
 }
