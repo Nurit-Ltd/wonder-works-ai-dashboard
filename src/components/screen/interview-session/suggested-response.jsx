@@ -2,7 +2,7 @@ import { suggestedResponse } from "../../../data/suggested-response";
 import { cn } from "../../../lib/utils";
 import { InfoQuesIcon, LightBulbIcon } from "../../ui/svgs";
 
-const SuggestedResponse = (inAction = false) => {
+const SuggestedResponse = ({ inAction = false }) => {
   return (
     <div
       className={cn(
@@ -19,16 +19,8 @@ const SuggestedResponse = (inAction = false) => {
           <InfoQuesIcon />
         </button>
       </div>
-      {/* response */}
-      {!inAction && (
-        <div className="flex items-center justify-center h-[301px] rounded-lg">
-          <div className="max-w-[359px] w-full text-[#7B7B7B] text-sm font-inter text-center">
-            At WonderWorksAI, we provide simple and effective AI services to
-            help you in your professional journey.
-          </div>
-        </div>
-      )}
-      {inAction && (
+
+      {inAction ? (
         <div className="h-[430px] overflow-y-auto px-4 pb-4 scrollbar-hide space-y-3">
           {suggestedResponse.map((items) => (
             <div
@@ -43,6 +35,13 @@ const SuggestedResponse = (inAction = false) => {
               </p>
             </div>
           ))}
+        </div>
+      ) : (
+        <div className="flex items-center justify-center h-[301px] rounded-lg">
+          <div className="max-w-[359px] w-full text-[#7B7B7B] text-sm font-inter text-center">
+            At WonderWorksAI, we provide simple and effective AI services to
+            help you in your professional journey.
+          </div>
         </div>
       )}
     </div>

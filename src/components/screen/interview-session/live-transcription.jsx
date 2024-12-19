@@ -1,7 +1,7 @@
 import { transHistory } from "../../../data/trans-history.data";
 import { InfoQuesIcon } from "../../ui/svgs";
 
-const LiveTranscription = (inAction = false) => {
+const LiveTranscription = ({ inAction = false }) => {
   return (
     <div className="bg-white space-y-4 h-[369px] rounded-2xl border border-border-bon-jour overflow-hidden">
       {/* heading */}
@@ -14,15 +14,8 @@ const LiveTranscription = (inAction = false) => {
         </button>
       </div>
       {/* response */}
-      {!inAction && (
-        <div className="flex items-center justify-center h-[301px] rounded-lg">
-          <div className="max-w-[359px] w-full text-[#7B7B7B] text-sm font-inter text-center">
-            At WonderWorksAI, we provide simple and effective AI services to
-            help you in your professional journey.
-          </div>
-        </div>
-      )}
-      {inAction && (
+
+      {inAction ? (
         <div className="h-[280px] overflow-y-auto px-4 pb-4 scrollbar-hide space-y-3">
           {transHistory.map((items) => (
             <div
@@ -37,6 +30,13 @@ const LiveTranscription = (inAction = false) => {
               </p>
             </div>
           ))}
+        </div>
+      ) : (
+        <div className="flex items-center justify-center h-[301px] rounded-lg">
+          <div className="max-w-[359px] w-full text-[#7B7B7B] text-sm font-inter text-center">
+            At WonderWorksAI, we provide simple and effective AI services to
+            help you in your professional journey.
+          </div>
         </div>
       )}
     </div>

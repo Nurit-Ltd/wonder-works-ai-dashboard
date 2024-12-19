@@ -2,7 +2,7 @@ import { questionHistory } from "../../../data/question-history.data";
 import { cn } from "../../../lib/utils";
 import { InfoQuesIcon } from "../../ui/svgs";
 
-const CommonQuestion = (inAction = false) => {
+const CommonQuestion = ({ inAction = false }) => {
   return (
     <div
       className={cn(
@@ -19,16 +19,8 @@ const CommonQuestion = (inAction = false) => {
           <InfoQuesIcon />
         </button>
       </div>
-      {/* response */}
-      {!inAction && (
-        <div className="flex items-center justify-center h-[450px] rounded-lg">
-          <div className="max-w-[262px] w-full text-[#7B7B7B] text-sm font-inter text-center">
-            At WonderWorksAI, we provide simple and effective AI services to
-            help you in your professional journey.
-          </div>
-        </div>
-      )}
-      {inAction && (
+
+      {inAction ? (
         <div className="h-[280px] overflow-y-auto px-4 scrollbar-hide space-y-3">
           {questionHistory.map((items) => (
             <div
@@ -40,6 +32,13 @@ const CommonQuestion = (inAction = false) => {
               </p>
             </div>
           ))}
+        </div>
+      ) : (
+        <div className="flex items-center justify-center h-[450px] rounded-lg">
+          <div className="max-w-[262px] w-full text-[#7B7B7B] text-sm font-inter text-center">
+            At WonderWorksAI, we provide simple and effective AI services to
+            help you in your professional journey.
+          </div>
         </div>
       )}
     </div>
