@@ -21,7 +21,7 @@ const TranscriptionsHistory = () => {
             <p className="text-xs font-medium font-inter text-[#FA8A7B]">
               {items.time}
             </p>
-            <p className="text-xs text-[#111111] leading-[16.8px]">
+            <p className="text-xs font-inter text-[#111111] leading-[16.8px]">
               {items.des}
             </p>
           </div>
