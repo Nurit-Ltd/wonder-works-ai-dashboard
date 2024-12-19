@@ -1,3 +1,4 @@
+import MeetingSummary from "../../components/screen/report-interview/meeting-summary";
 import QuestionsHistory from "../../components/screen/report-interview/question-history";
 import TranscriptionsHistory from "../../components/screen/report-interview/transcription-history";
 import ReportNavbar from "../../layouts/report-navbar";
@@ -16,7 +17,9 @@ const ReportReview = () => {
           <div className="col-span-4">
             <QuestionsHistory />
           </div>
-          <div className=" col-span-3 border border-red-500"></div>
+          <div className="col-span-3">
+            <MeetingSummary />
+          </div>
         </div>
       </section>
     </div>

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -7,7 +7,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "../components/ui/dropdown-menu";
-import { DownArrow, UserIcon } from "../components/ui/svgs";
+import { DownArrow, LeftArrowIcon, UserIcon } from "../components/ui/svgs";
 
 const menuItems = [
   { label: "Profile", path: "/profile" },
@@ -19,11 +19,20 @@ const menuItems = [
 const user = { name: "James Harden" };
 
 const ReportNavbar = () => {
+  const navigate = useNavigate();
   return (
     <div className="bg-white py-3.2 border-b border-border-bon-jour">
       <div className="container_fluid !px-8 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <button>back</button>
+          <button
+            onClick={() => navigate(-1)}
+            className="w-[87px] h-[34px] rounded-lg flex items-center justify-center gap-2 bg-alabaster border border-alto"
+          >
+            <LeftArrowIcon />
+            <span className="text-xs font-medium font-inter text-[#111111]">
+              Back
+            </span>
+          </button>
           <Link
             to="/"
             className="inline-block text-black text-lg font-semibold leading-none"
