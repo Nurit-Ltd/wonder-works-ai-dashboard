@@ -1,6 +1,7 @@
+import { transHistory } from "../../../data/trans-history.data";
 import { InfoQuesIcon } from "../../ui/svgs";
 
-const LiveTranscription = () => {
+const LiveTranscription = (inAction = false) => {
   return (
     <div className="bg-white space-y-4 h-[369px] rounded-2xl border border-border-bon-jour overflow-hidden">
       {/* heading */}
@@ -13,12 +14,31 @@ const LiveTranscription = () => {
         </button>
       </div>
       {/* response */}
-      <div className="flex items-center justify-center h-[301px] rounded-lg">
-        <div className="max-w-[359px] w-full text-[#7B7B7B] text-sm font-inter text-center">
-          At WonderWorksAI, we provide simple and effective AI services to help
-          you in your professional journey.
+      {!inAction && (
+        <div className="flex items-center justify-center h-[301px] rounded-lg">
+          <div className="max-w-[359px] w-full text-[#7B7B7B] text-sm font-inter text-center">
+            At WonderWorksAI, we provide simple and effective AI services to
+            help you in your professional journey.
+          </div>
         </div>
-      </div>
+      )}
+      {inAction && (
+        <div className="h-[280px] overflow-y-auto px-4 pb-4 scrollbar-hide space-y-3">
+          {transHistory.map((items) => (
+            <div
+              key={items.id}
+              className="p-4 flex items-end gap-4 rounded-lg border border-[#DCDCDC] bg-white"
+            >
+              <p className="text-xs font-medium font-inter text-[#FA8A7B]">
+                {items.time}
+              </p>
+              <p className="text-xs font-inter flex-1 text-[#111111] leading-[16.8px]">
+                {items.des}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

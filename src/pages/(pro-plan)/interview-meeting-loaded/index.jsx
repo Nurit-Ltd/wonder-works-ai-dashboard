@@ -1,11 +1,14 @@
+import { useNavigate } from "react-router-dom";
 import CommonQuestion from "../../../components/screen/interview-session/common-question";
 import LiveTranscription from "../../../components/screen/interview-session/live-transcription";
 import SuggestedResponse from "../../../components/screen/interview-session/suggested-response";
 import Tips from "../../../components/screen/interview-session/tips";
 import { Button } from "../../../components/ui/button";
 import { InfoQuesIcon } from "../../../components/ui/svgs";
+import { routes } from "../../../config/pathnames.config";
 
 const InterviewMeetingLoaded = () => {
+  const navigate = useNavigate();
   return (
     <div className="flex gap-6  w-full">
       <div className="flex-1 space-y-6">
@@ -27,7 +30,10 @@ const InterviewMeetingLoaded = () => {
                 <p className="text-[#7B7B7B] text-sm text-center  font-inter">
                   At WonderWorksAI, we provide simple and effective{" "}
                 </p>
-                <Button className="bg-primary-gradient hover:bg-hover-primary-gradient text-white px-6 py-2 rounded-lg border border-primary shadow-primary-shadow font-inter">
+                <Button
+                  onClick={() => navigate(routes.interviewMeetingInAction)}
+                  className="bg-primary-gradient hover:bg-hover-primary-gradient text-white px-6 py-2 rounded-lg border border-primary shadow-primary-shadow font-inter"
+                >
                   Connect
                 </Button>
               </div>
