@@ -1,5 +1,7 @@
 import { yourRoleData } from "../../../data/your-role.data";
+import { useDeleteRole } from "../../../hooks/use-delete-role";
 import { useEditRole } from "../../../hooks/use-edit-role";
+import DeleteRoleModal from "../../shared/delete-role-modal";
 import EditRoleModal from "../../shared/edit-role-modal";
 
 import { EyeIcon, PencilIcon, TrashIcon } from "../../ui/svgs";
@@ -14,6 +16,7 @@ import {
 
 function YourRoleTable() {
   const { openDialog } = useEditRole();
+  const { openDeDialog } = useDeleteRole();
 
   return (
     <div className="p-4">
@@ -45,7 +48,10 @@ function YourRoleTable() {
                 >
                   <PencilIcon />
                 </button>
-                <button className="w-8 h-8 rounded-complete flex items-center justify-center bg-alabaster cursor-pointer border border-[#D7D7D7]">
+                <button
+                  onClick={openDeDialog}
+                  className="w-8 h-8 rounded-complete flex items-center justify-center bg-alabaster cursor-pointer border border-[#D7D7D7]"
+                >
                   <TrashIcon />
                 </button>
               </TableCell>
@@ -54,6 +60,7 @@ function YourRoleTable() {
         </TableBody>
       </Table>
       <EditRoleModal />
+      <DeleteRoleModal />
     </div>
   );
 }
