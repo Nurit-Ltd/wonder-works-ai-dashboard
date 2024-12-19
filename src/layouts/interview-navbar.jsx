@@ -1,4 +1,6 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import EndSessionModal from "../components/shared/end-session-modal";
+import SessionSettingsModal from "../components/shared/session-settings-modal";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,6 +16,8 @@ import {
   SettingIcon,
   VideoIcon,
 } from "../components/ui/svgs";
+import { useEndSession } from "../hooks/use-end-session";
+import { useInterviewSessionSettings } from "../hooks/use-interview-session-settings";
 
 const microphones = [
   { label: "Default Device Audio", path: "#" },
@@ -26,7 +30,9 @@ const videos = [
 ];
 
 const InterviewNavbar = () => {
-  const navigate = useNavigate();
+  const { openDialog } = useInterviewSessionSettings();
+  const { openDialog: openEndSession } = useEndSession();
+
   return (
     <div className="bg-white py-3.2 border-b border-border-bon-jour fixed top-0 max-w-[1920px] w-full z-50">
       <div className="container_fluid !px-8 flex items-center justify-between">
@@ -96,17 +102,22 @@ const InterviewNavbar = () => {
           </DropdownMenu>
           <div className="flex items-center gap-6">
             <button
-              onClick={() => navigate("/settings")}
+              onClick={openDialog}
               className="p-2 rounded-complete border border-border-bon-jour"
             >
               <SettingIcon />
             </button>
-            <button className="py-2 font-inter px-6 rounded-lg border border-[#D92D20] text-white bg-danger shadow-primary-shadow">
+            <button
+              onClick={openEndSession}
+              className="py-2 font-inter px-6 rounded-lg border border-[#D92D20] text-white bg-danger shadow-primary-shadow"
+            >
               End Session
             </button>
           </div>
         </div>
       </div>
+      <SessionSettingsModal />
+      <EndSessionModal />
     </div>
   );
 };

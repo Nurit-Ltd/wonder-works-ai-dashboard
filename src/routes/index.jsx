@@ -17,6 +17,7 @@ import ReportReview from "../pages/report-interview";
 import RoleSelectionPage from "../pages/role-selection";
 import SingUpPage from "../pages/sign-up";
 import UploadResumePage from "../pages/upload-resume";
+import InterviewMeetingInAction from "../pages/(pro-plan)/interview-meeing-in-action";
 
 export const router = createBrowserRouter([
   {
@@ -87,6 +88,10 @@ export const router = createBrowserRouter([
       {
         path: routes.interviewMeetingLoaded,
         element: <InterviewMeetingLoaded />,
+      },
+      {
+        path: routes.interviewMeetingInAction,
+        element: <InterviewMeetingInAction />,
       },
     ],
   },

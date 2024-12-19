@@ -21,4 +21,5 @@ export const routes = {
   addRoleInterviewHelper: "/add-role-interview-helper",
   report: "/report",
   interviewMeetingLoaded: "/interview-meeting-loaded",
+  interviewMeetingInAction: "/interview-meeting-in-action",
 };
