@@ -105,13 +105,13 @@ const GeneralSettings = () => {
         <Button
           onClick={closeDialog}
           variant="outline"
-          className="border  font-inter h-full !px-8 !py-3 text-dark w-full bg-transparent"
+          className="border  font-inter h-full rounded-lg !px-8 !py-3 text-dark w-full bg-transparent"
         >
           Cancel
         </Button>
         <Button
           onClick={closeDialog}
-          className="border font-inter h-full  !px-8 !py-3 text-white w-full bg-secondary-gradient hover:bg-hover-secondary-gradient"
+          className="border font-inter h-full rounded-lg  !px-8 !py-3 text-white w-full bg-secondary-gradient hover:bg-hover-secondary-gradient"
         >
           Confirm
         </Button>
