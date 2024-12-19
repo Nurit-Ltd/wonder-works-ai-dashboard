@@ -1,3 +1,4 @@
+import NameAndEmail from "../../../components/screen/pro/name-email";
 import ProfileSettings from "../../../components/screen/pro/profile-setting";
 
 const SettingPage = () => {
@@ -9,6 +10,7 @@ const SettingPage = () => {
         </h3>
         <div className="max-w-[920px] space-y-6">
           <ProfileSettings />
+          <NameAndEmail />
         </div>
       </div>
     </>
