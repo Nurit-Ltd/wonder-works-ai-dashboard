@@ -18,5 +18,6 @@ export const routes = {
   // pro
   subscriptions: "/pro",
   addRole: "/add-role",
+  report: "/report",
   interviewMeetingLoaded: "/interview-meeting-loaded",
 };
