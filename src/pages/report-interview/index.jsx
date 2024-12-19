@@ -9,7 +9,7 @@ const ReportReview = () => {
       </header>
       <section className="pt-24 lg:pt-[62px]">
         <div className="py-6 px-8  grid grid-cols-12 gap-6">
-          <div className="col-span-5 border border-red-500">
+          <div className="col-span-5">
             <TranscriptionsHistory />
           </div>
           <div className=" col-span-4 border border-red-500"></div>
