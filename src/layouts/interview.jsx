@@ -5,7 +5,7 @@ const InterviewLayout = () => {
   return (
     <>
       <InterviewNavbar />
-      <section className="container_fluid pt-24 lg:pt-[100px] bg-alabaster min-h-screen">
+      <section className="container_fluid pt-24 pb-6 lg:pt-[100px] bg-alabaster min-h-screen">
         <Outlet />
       </section>
     </>
