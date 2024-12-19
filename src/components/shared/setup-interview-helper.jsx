@@ -112,6 +112,7 @@ const SetupInterviewHelper = () => {
                 <Select
                   options={options}
                   value={selectedOption}
+                  placeholder="Select Role"
                   onChange={setSelectedOption}
                 />
               </div>

@@ -19,5 +19,6 @@ export const routes = {
   // pro
   subscriptions: "/pro",
   addRoleInterviewHelper: "/add-role-interview-helper",
+  report: "/report",
   interviewMeetingLoaded: "/interview-meeting-loaded",
 };

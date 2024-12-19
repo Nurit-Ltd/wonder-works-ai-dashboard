@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { routes } from "../../config/pathnames.config";
 import { Input } from "./input";
 
-const Select = ({ options = [], onChange, value }) => {
+const Select = ({ options = [], onChange, value,placeholder }) => {
   const [search, setSearch] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState(value);
@@ -54,8 +54,8 @@ const Select = ({ options = [], onChange, value }) => {
           value={search} // Bind input value to the search state
           onChange={(e) => setSearch(e.target.value)} // Update search state while typing
           onFocus={handleFocus}
-          placeholder="Select your role..."
-          className="w-full border border-gray-300 rounded-md p-4 focus:outline-none font-inter "
+          placeholder={placeholder}
+          className="w-full border border-gray-300 rounded-md p-4 focus:outline-none font-inter bg-alabaster"
         />
         {/* Lucide ChevronDown icon */}
         <ChevronDown

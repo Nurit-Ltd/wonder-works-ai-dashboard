@@ -7,9 +7,11 @@ import InterviewHelperPage from "../pages/(pro-plan)/interview-helper";
 import InterviewMeetingLoaded from "../pages/(pro-plan)/interview-meeting-loaded";
 import MeetingAssistantPage from "../pages/(pro-plan)/meeting-assistant";
 import AddRoleInterviewHelperPage from "../pages/add-role-interview-helper";
+import YourRolePage from "../pages/(pro-plan)/your-role";
 import DashboardMain from "../pages/dashboard";
 import FillManuallyPage from "../pages/fill-manually";
 import LoginPage from "../pages/login";
+import ReportReview from "../pages/report-interview";
 import RoleSelectionPage from "../pages/role-selection";
 import SingUpPage from "../pages/sign-up";
 import UploadResumePage from "../pages/upload-resume";
@@ -40,6 +42,11 @@ export const router = createBrowserRouter([
       {
         path: routes.interviewHelper,
         element: <InterviewHelperPage />,
+      },
+
+      {
+        path: routes.role,
+        element: <YourRolePage />,
       },
     ],
   },
@@ -72,6 +79,10 @@ export const router = createBrowserRouter([
         element: <InterviewMeetingLoaded />,
       },
     ],
+  },
+  {
+    path: routes.report,
+    element: <ReportReview />,
   },
   {
     path: "*",
