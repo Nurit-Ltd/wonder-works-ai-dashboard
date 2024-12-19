@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -7,21 +7,38 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "../components/ui/dropdown-menu";
-import { DownArrow, UserIcon } from "../components/ui/svgs";
+import {
+  DownArrow,
+  HomeIcon,
+  MicrophoneIcon,
+  SettingIcon,
+  VideoIcon,
+} from "../components/ui/svgs";
 
-const menuItems = [
-  { label: "Profile", path: "/profile" },
-  { label: "Billing", path: "/billing" },
-  { label: "Team", path: "/team" },
-  { label: "Logout", path: "/sign-up" },
+const microphones = [
+  { label: "Default Device Audio", path: "#" },
+  { label: "RealTech High Definition Audio", path: "#" },
 ];
 
-const user = { name: "James Harden" };
+const videos = [
+  { label: "Default Device Camera", path: "#" },
+  { label: "OBS High Definition Camera", path: "#" },
+];
 
 const InterviewNavbar = () => {
+  const navigate = useNavigate();
   return (
-    <div className="bg-white py-3.2 border-b border-border-bon-jour">
+    <div className="bg-white py-3.2 border-b border-border-bon-jour fixed top-0 max-w-[1920px] w-full z-50">
       <div className="container_fluid !px-8 flex items-center justify-between">
+        <div>
+          <Link
+            to="/"
+            className="inline-flex text-dark items-center gap-2 text-xs font-medium leading-none font-inter px-4 py-2 border border-[#D7D7D7] rounded-lg bg-alabaster hover:bg-white duration-300 transition-all ease-in-out"
+          >
+            <HomeIcon />
+            Home
+          </Link>
+        </div>{" "}
         <div>
           <Link
             to="/"
@@ -30,24 +47,44 @@ const InterviewNavbar = () => {
             WonderWorksAI
           </Link>
         </div>
-
-        <div className="relative">
+        <div className="relative flex items-center gap-2.5">
           <DropdownMenu>
-            <DropdownMenuTrigger className="bg-transparent hover:bg-transparent text-cod-gray inline-flex gap-2.5 items-center px-4">
-              <span className="p-2 rounded-complete border border-border-bon-jour">
-                <UserIcon />
+            <DropdownMenuTrigger className="bg-transparent hover:bg-transparent text-cod-gray inline-flex gap-2.5 items-center pr-2.5 border rounded-full">
+              <span className="p-2 text-white rounded-complete border border-primary bg-primary-gradient">
+                <MicrophoneIcon />
               </span>
-              <span className="text-sm font-medium font-inter leading-4">
-                {user?.name || "Guest"}
-              </span>
+
               <span className="text-black">
                 <DownArrow />
               </span>
             </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuLabel>My Account</DropdownMenuLabel>
+            <DropdownMenuContent className="!right-0 w-[305px] p-2 rounded-lg border border-[#D7D7D7] shadow-primary-shadow space-y-1">
+              <DropdownMenuLabel>Your Microphone</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              {menuItems?.map((item, index) => (
+              {microphones?.map((item, index) => (
+                <DropdownMenuItem
+                  key={index}
+                  to={item.path}
+                >
+                  {item.label}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>{" "}
+          <DropdownMenu>
+            <DropdownMenuTrigger className="bg-transparent hover:bg-transparent text-cod-gray inline-flex gap-2.5 items-center pr-2.5 border rounded-full">
+              <span className="p-2 text-white rounded-complete border border-primary bg-primary-gradient">
+                <VideoIcon />
+              </span>
+
+              <span className="text-black">
+                <DownArrow />
+              </span>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="!right-0 w-[305px] p-2 rounded-lg border border-[#D7D7D7] shadow-primary-shadow space-y-1">
+              <DropdownMenuLabel>Your Camera</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              {videos?.map((item, index) => (
                 <DropdownMenuItem
                   key={index}
                   to={item.path}
@@ -57,6 +94,17 @@ const InterviewNavbar = () => {
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
+          <div className="flex items-center gap-6">
+            <button
+              onClick={() => navigate("/settings")}
+              className="p-2 rounded-complete border border-border-bon-jour"
+            >
+              <SettingIcon />
+            </button>
+            <button className="py-2 font-inter px-6 rounded-lg border border-[#D92D20] text-white bg-danger shadow-primary-shadow">
+              End Session
+            </button>
+          </div>
         </div>
       </div>
     </div>

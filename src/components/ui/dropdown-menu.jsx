@@ -32,11 +32,12 @@ const DropdownMenuTrigger = ({ children, className = "" }) => {
 };
 
 const DropdownMenuContent = ({ children, className = "" }) => {
-  const { isOpen, closeMenu } = useContext(DropdownMenuContext);
+  const { isOpen, closeMenu, toggleMenu } = useContext(DropdownMenuContext);
 
   return (
     isOpen && (
       <div
+        onClick={toggleMenu}
         className={`absolute top-full right-4 mt-2 w-44 bg-white border  rounded-md shadow-lg z-50 ${className}`}
         onMouseLeave={closeMenu} // Optional: Close on mouse leave
       >
