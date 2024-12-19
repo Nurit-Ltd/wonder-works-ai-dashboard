@@ -1,4 +1,5 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import SessionSettingsModal from "../components/shared/session-settings-modal";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,6 +15,7 @@ import {
   SettingIcon,
   VideoIcon,
 } from "../components/ui/svgs";
+import { useInterviewSessionSettings } from "../hooks/use-interview-session-settings";
 
 const microphones = [
   { label: "Default Device Audio", path: "#" },
@@ -26,7 +28,8 @@ const videos = [
 ];
 
 const InterviewNavbar = () => {
-  const navigate = useNavigate();
+  const { openDialog } = useInterviewSessionSettings();
+
   return (
     <div className="bg-white py-3.2 border-b border-border-bon-jour fixed top-0 max-w-[1920px] w-full z-50">
       <div className="container_fluid !px-8 flex items-center justify-between">
@@ -96,7 +99,7 @@ const InterviewNavbar = () => {
           </DropdownMenu>
           <div className="flex items-center gap-6">
             <button
-              onClick={() => navigate("/settings")}
+              onClick={openDialog}
               className="p-2 rounded-complete border border-border-bon-jour"
             >
               <SettingIcon />
@@ -107,6 +110,7 @@ const InterviewNavbar = () => {
           </div>
         </div>
       </div>
+      <SessionSettingsModal />
     </div>
   );
 };
