@@ -6,6 +6,8 @@ import DashboardMainPro from "../pages/(pro-plan)/home";
 import InterviewHelperPage from "../pages/(pro-plan)/interview-helper";
 import InterviewMeetingLoaded from "../pages/(pro-plan)/interview-meeting-loaded";
 import MeetingAssistantPage from "../pages/(pro-plan)/meeting-assistant";
+import SettingPage from "../pages/(pro-plan)/setting-page";
+import YourResumePage from "../pages/(pro-plan)/your-resume";
 import YourRolePage from "../pages/(pro-plan)/your-role";
 import AddRoleInterviewHelperPage from "../pages/add-role-interview-helper";
 import DashboardMain from "../pages/dashboard";
@@ -48,6 +50,14 @@ export const router = createBrowserRouter([
       {
         path: routes.role,
         element: <YourRolePage />,
+      },
+      {
+        path: routes.resume,
+        element: <YourResumePage />,
+      },
+      {
+        path: routes.settings,
+        element: <SettingPage />,
       },
     ],
   },
