@@ -4,6 +4,7 @@ import RootLayout from "../layouts";
 import InterviewLayout from "../layouts/interview";
 import DashboardMainPro from "../pages/(pro-plan)/home";
 import InterviewHelperPage from "../pages/(pro-plan)/interview-helper";
+import InterviewMeetingInAction from "../pages/(pro-plan)/interview-meeing-in-action";
 import InterviewMeetingLoaded from "../pages/(pro-plan)/interview-meeting-loaded";
 import MeetingAssistantPage from "../pages/(pro-plan)/meeting-assistant";
 import SettingPage from "../pages/(pro-plan)/setting-page";
@@ -13,11 +14,11 @@ import AddRoleInterviewHelperPage from "../pages/add-role-interview-helper";
 import DashboardMain from "../pages/dashboard";
 import FillManuallyPage from "../pages/fill-manually";
 import LoginPage from "../pages/login";
+import ErrorPage from "../pages/not-found";
 import ReportReview from "../pages/report-interview";
 import RoleSelectionPage from "../pages/role-selection";
 import SingUpPage from "../pages/sign-up";
 import UploadResumePage from "../pages/upload-resume";
-import InterviewMeetingInAction from "../pages/(pro-plan)/interview-meeing-in-action";
 
 export const router = createBrowserRouter([
   {
@@ -101,6 +102,6 @@ export const router = createBrowserRouter([
   },
   {
     path: "*",
-    element: <div>404</div>,
+    element: <ErrorPage />,
   },
 ]);

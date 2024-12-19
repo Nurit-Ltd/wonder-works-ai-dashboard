@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "../components/ui/button";
 import {
   CrownIcon,
@@ -7,6 +7,7 @@ import {
   HomeIcon,
   UserIcon,
 } from "../components/ui/svgs";
+import { routes } from "../config/pathnames.config";
 import { profileItems, sidebarItems } from "../data/sidebar.data";
 import { useSubscriptionModal } from "../hooks/use-subscription-modal";
 
@@ -67,6 +68,7 @@ const Sidebar = () => {
   const { openDialog } = useSubscriptionModal();
   const location = useLocation();
   const pathname = location.pathname;
+  const navigate = useNavigate();
 
   const handleDropdownToggle = () => setOpenDropdown((prev) => !prev);
 
@@ -157,6 +159,7 @@ const Sidebar = () => {
               help you in your professional journey.
             </p>
             <Button
+              onClick={() => navigate(routes.settings)}
               variant="outline"
               className="w-full text-cod-gray text-xs leading-3 !px-8 !py-2 rounded-lg border border-border-shark shadow-primary-shadow"
             >
