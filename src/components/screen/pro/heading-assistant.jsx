@@ -1,10 +1,8 @@
-import {
-  DropdownMenu,
-  DropdownMenuTrigger
-} from "../../../components/ui/dropdown-menu";
+import { useReportHelper } from "../../../hooks/use-report-helper";
+import ReportHelper from "../../shared/report-helper";
 
 const HeadingAssistant = () => {
- 
+  const { openDialog } = useReportHelper();
 
   return (
     <div className=" flex items-center justify-between gap-4">
@@ -13,14 +11,17 @@ const HeadingAssistant = () => {
       </h2>
 
       <div className="relative">
-        <DropdownMenu>
-          <DropdownMenuTrigger className="bg-primary-gradient hover:bg-hover-primary-gradient text-white inline-flex gap-2.5 items-center px-6 py-3 rounded-lg border border-primary shadow-primary-shadow">
-            <span className="text-sm font-medium font-inter leading-4">
-              Start Meeting Asistant
-            </span>
-          </DropdownMenuTrigger>
-        </DropdownMenu>
+        <button
+          title="Action"
+          onClick={openDialog}
+          className="bg-primary-gradient hover:bg-hover-primary-gradient text-white inline-flex gap-2.5 items-center px-6 py-3 rounded-lg border border-primary shadow-primary-shadow"
+        >
+          <span className="text-sm font-medium font-inter leading-4">
+            Start Meeting Asistant
+          </span>
+        </button>
       </div>
+      <ReportHelper />
     </div>
   );
 };
