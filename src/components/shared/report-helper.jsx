@@ -15,6 +15,7 @@ import Select from "../ui/select";
 import { RedCrossIcon, UploadIcon } from "../ui/svgs";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import Modal from "./modal";
+import ScheduleMeeting from "./schedule-meeting";
 
 const ReportHelper = () => {
   const { isDialogOpen, closeDialog } = useReportHelper();
@@ -48,165 +49,202 @@ const ReportHelper = () => {
     { id: 4, name: "QA Engineer" },
   ];
   return (
-    <Modal isDialogOpen={isDialogOpen} closeDialog={closeDialog}>
+    <Modal
+      isDialogOpen={isDialogOpen}
+      closeDialog={closeDialog}
+    >
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle className="text-dark text-2xl font-medium leading-[120%]">
             Setup Interview Helper
           </AlertDialogTitle>
           <AlertDialogDescription>
-            <div className="space-y-8 h-[600px] overflow-y-auto scrollbar-hide">
-              <div className="space-y-3">
-                <label
-                  htmlFor="Meeting Title"
-                  className="font-inter font-medium text-cod-gray"
-                >
-                  Meeting Title
-                </label>
-                <input
-                  type="text"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  className="w-full px-3 flex items-center py-4 bg-white border border-alto text-sm font-medium text-dark rounded-lg outline-none font-inter"
-                />
-              </div>
-              <div className="space-y-3">
-                <label
-                  htmlFor="Agenda"
-                  className="font-inter font-medium text-cod-gray"
-                >
-                  Agenda
-                </label>
-                <textarea className="w-full h-[145px] px-3 flex items-center py-4 bg-white border border-alto text-sm font-medium text-dark rounded-lg outline-none font-inter resize-none">
-                  Lorem ipsum dolor sit amet consectetur. Commodo ultrices sit
-                  turpis diam curabitur risus nullam suspendisse tincidunt.
-                  Massa id in sed aenean ut vitae. Vestibulum aliquam dictumst
-                  tortor est ut. Mauris in ut vel nisl gravida enim. et.
-                  dictumst nisl gravida enim.
-                </textarea>
-              </div>
-              <div className="space-y-3">
-                <label
-                  htmlFor="Agenda"
-                  className="font-inter font-medium text-cod-gray"
-                >
-                  Objectives
-                </label>
-                <textarea className="w-full h-[145px] px-3 flex items-center py-4 bg-white border border-alto text-sm font-medium text-dark rounded-lg outline-none font-inter resize-none">
-                  Lorem ipsum dolor sit amet consectetur. Commodo ultrices sit
-                  turpis diam curabitur risus nullam suspendisse tincidunt.
-                  Massa id in sed aenean ut vitae. Vestibulum aliquam dictumst
-                  tortor est ut. Mauris in ut vel nisl gravida enim. et.
-                  dictumst nisl gravida enim.
-                </textarea>
-              </div>
-              <div className="space-y-3">
-                <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-inter">
-                  Participant
-                </h4>
-                <Select
-                  options={options}
-                  value={selectedOption}
-                  placeholder="Select participant"
-                  onChange={setSelectedOption}
-                />
-              </div>
-              <div className="space-y-3">
-                <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-inter">
-                  Attach file / notes
-                </h4>
-
-                <div
-                  onChange={handleFileUpload}
-                  className="relative w-full flex items-center justify-between bg-alabaster border border-[#D7D7D7] rounded-lg p-4"
-                >
-                  {/* Hidden file input */}
-                  <input type="file" id="file-upload" className="hidden" />
-
-                  {/* Label for custom styled input */}
+            <div className="h-[550px] overflow-hidden overflow-y-scroll scrollbar-hide">
+              <div className="space-y-8">
+                <div className="space-y-3">
                   <label
-                    htmlFor="file-upload"
-                    className={cn(
-                      "block w-full cursor-pointer text-sm font-inter text-[#A1A1A1]",
-                      fileName && "bg-transparent text-black"
-                    )}
+                    htmlFor="Meeting Title"
+                    className="font-inter font-medium text-cod-gray"
                   >
-                    <span className="flex items-center gap-2">
-                      {fileName || "My notes.pdf"}
-                      {fileName && (
-                        <RedCrossIcon size={18} onClick={handleFileRemove} />
-                      )}
-                    </span>
+                    Meeting Title
                   </label>
+                  <input
+                    type="text"
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    className="w-full px-3 flex items-center py-4 bg-white border border-alto text-sm font-medium text-dark rounded-lg outline-none font-inter"
+                  />
+                </div>
+                <div className="space-y-3">
+                  <label
+                    htmlFor="Agenda"
+                    className="font-inter font-medium text-cod-gray"
+                  >
+                    Agenda
+                  </label>
+                  <textarea className="w-full h-[145px] px-3 flex items-center py-4 bg-white border border-alto text-sm font-medium text-dark rounded-lg outline-none font-inter resize-none scrollbar-hide">
+                    Lorem ipsum dolor sit amet consectetur. Commodo ultrices sit
+                    turpis diam curabitur risus nullam suspendisse tincidunt.
+                    Massa id in sed aenean ut vitae. Vestibulum aliquam dictumst
+                    tortor est ut. Mauris in ut vel nisl gravida enim. et.
+                    dictumst nisl gravida enim.
+                  </textarea>
+                </div>
+                <div className="space-y-3">
+                  <label
+                    htmlFor="Agenda"
+                    className="font-inter font-medium text-cod-gray"
+                  >
+                    Objectives
+                  </label>
+                  <textarea className="w-full h-[145px] px-3 flex items-center py-4 bg-white border border-alto text-sm font-medium text-dark rounded-lg outline-none font-inter resize-none scrollbar-hide">
+                    Lorem ipsum dolor sit amet consectetur. Commodo ultrices sit
+                    turpis diam curabitur risus nullam suspendisse tincidunt.
+                    Massa id in sed aenean ut vitae. Vestibulum aliquam dictumst
+                    tortor est ut. Mauris in ut vel nisl gravida enim. et.
+                    dictumst nisl gravida enim.
+                  </textarea>
+                </div>
+                <div className="space-y-3">
+                  <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-inter">
+                    Participant
+                  </h4>
+                  <Select
+                    options={options}
+                    value={selectedOption}
+                    placeholder="Select participant"
+                    onChange={setSelectedOption}
+                  />
+                </div>
+                <div className="space-y-3">
+                  <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-inter">
+                    Attach file / notes
+                  </h4>
 
-                  <div onChange={handleFileUpload} className="cursor-pointer">
-                    <UploadIcon />
+                  <div
+                    onChange={handleFileUpload}
+                    className="relative w-full flex items-center justify-between bg-alabaster border border-[#D7D7D7] rounded-lg p-4"
+                  >
+                    {/* Hidden file input */}
+                    <input
+                      type="file"
+                      id="file-upload"
+                      className="hidden"
+                    />
+
+                    {/* Label for custom styled input */}
+                    <label
+                      htmlFor="file-upload"
+                      className={cn(
+                        "block w-full cursor-pointer text-sm font-inter text-[#A1A1A1]",
+                        fileName && "bg-transparent text-black"
+                      )}
+                    >
+                      <span className="flex items-center gap-2">
+                        {fileName || "My notes.pdf"}
+                        {fileName && (
+                          <RedCrossIcon
+                            size={18}
+                            onClick={handleFileRemove}
+                          />
+                        )}
+                      </span>
+                    </label>
+
+                    <div
+                      onChange={handleFileUpload}
+                      className="cursor-pointer"
+                    >
+                      <UploadIcon />
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div className="space-y-3">
-                <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-inter">
-                  Start at
-                </h4>
-                <Tabs defaultValue="immediately" className="w-full">
-                  <TabsList className="w-full">
-                    <TabsTrigger className="w-full" value="immediately">
-                      Immediately
-                    </TabsTrigger>
-                    <TabsTrigger className="w-full" value="schedule">
-                      Schedule
-                    </TabsTrigger>
-                  </TabsList>
-                  <TabsContent value="immediately">
-                    <p className="sr-only">Immediately</p>
-                  </TabsContent>
-                  <TabsContent value="schedule">
-                    Change your password here.
-                  </TabsContent>
-                </Tabs>
-              </div>
-              <div className="space-y-3">
-                <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-inter">
-                  Video Conference Platform
-                </h4>
-                <div className="grid grid-cols-3 gap-4">
-                  <button
-                    onClick={() => setActivePlatform("meet")}
-                    className={cn(
-                      "w-[119.3px] h-14 rounded-lg border-2 bg-alabaster border-[#d7d7d7] flex items-center justify-center",
-                      activePlatform === "meet" && "border-[#232323] bg-white"
-                    )}
+                <div className="space-y-3">
+                  <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-inter">
+                    Start at
+                  </h4>
+                  <Tabs
+                    defaultValue="immediately"
+                    className="w-full"
                   >
-                    <img className="w-8 h-8" src="/meet.svg" alt="meet" />
-                  </button>{" "}
+                    <TabsList className="w-full">
+                      <TabsTrigger
+                        className="w-full"
+                        value="immediately"
+                      >
+                        Immediately
+                      </TabsTrigger>
+                      <TabsTrigger
+                        className="w-full"
+                        value="schedule"
+                      >
+                        Schedule
+                      </TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="immediately">
+                      <p className="sr-only">Immediately</p>
+                    </TabsContent>
+                    <TabsContent value="schedule">
+                      <ScheduleMeeting />
+                    </TabsContent>
+                  </Tabs>
+                </div>
+                <div className="space-y-3">
+                  <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-inter">
+                    Video Conference Platform
+                  </h4>
+                  <div className="grid grid-cols-3 gap-4">
+                    <button
+                      onClick={() => setActivePlatform("meet")}
+                      className={cn(
+                        "w-[119.3px] h-14 rounded-lg border-2 bg-alabaster border-[#d7d7d7] flex items-center justify-center",
+                        activePlatform === "meet" && "border-[#232323] bg-white"
+                      )}
+                    >
+                      <img
+                        className="w-8 h-8"
+                        src="/meet.svg"
+                        alt="meet"
+                      />
+                    </button>{" "}
+                    <button
+                      onClick={() => setActivePlatform("zoom")}
+                      className={cn(
+                        "w-[119.3px] h-14 rounded-lg border-2 bg-alabaster border-[#d7d7d7] flex items-center justify-center",
+                        activePlatform === "zoom" && "border-[#232323] bg-white"
+                      )}
+                    >
+                      <img
+                        className="w-8 h-8"
+                        src="/zoom.svg"
+                        alt="zoom"
+                      />
+                    </button>{" "}
+                    <button
+                      onClick={() => setActivePlatform("teams")}
+                      className={cn(
+                        "w-[119.3px] h-14 rounded-lg border-2 bg-alabaster border-[#d7d7d7] flex items-center justify-center",
+                        activePlatform === "teams" &&
+                          "border-[#232323] bg-white"
+                      )}
+                    >
+                      <img
+                        className="w-8 h-8"
+                        src="/teams.svg"
+                        alt="teams"
+                      />
+                    </button>
+                  </div>
+                </div>
+                <div>
                   <button
-                    onClick={() => setActivePlatform("zoom")}
-                    className={cn(
-                      "w-[119.3px] h-14 rounded-lg border-2 bg-alabaster border-[#d7d7d7] flex items-center justify-center",
-                      activePlatform === "zoom" && "border-[#232323] bg-white"
-                    )}
+                    onClick={() => navigate(routes.interviewMeetingLoaded)}
+                    type="button"
+                    className="w-full inline-flex justify-center bg-secondary-gradient hover:bg-hover-secondary-gradient text-white py-3 px-8 rounded-lg font-inter"
                   >
-                    <img className="w-8 h-8" src="/zoom.svg" alt="zoom" />
-                  </button>{" "}
-                  <button
-                    onClick={() => setActivePlatform("teams")}
-                    className={cn(
-                      "w-[119.3px] h-14 rounded-lg border-2 bg-alabaster border-[#d7d7d7] flex items-center justify-center",
-                      activePlatform === "teams" && "border-[#232323] bg-white"
-                    )}
-                  >
-                    <img className="w-8 h-8" src="/teams.svg" alt="teams" />
+                    Start AI-Powered Meeting Support
                   </button>
                 </div>
-              </div>
-              <div>
-                <button
-                  onClick={() => navigate(routes.interviewMeetingLoaded)}
-                  type="button"
-                  className="w-full inline-flex justify-center bg-secondary-gradient hover:bg-hover-secondary-gradient text-white py-3 px-8 rounded-lg font-inter"
-                >
-                 Start AI-Powered Meeting Support
-                </button>
               </div>
             </div>
           </AlertDialogDescription>

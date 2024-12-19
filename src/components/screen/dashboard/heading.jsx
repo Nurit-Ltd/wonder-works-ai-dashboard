@@ -10,11 +10,14 @@ import {
   DownArrow,
   MeetingSystemIcon,
 } from "../../../components/ui/svgs";
+import { useReportHelper } from "../../../hooks/use-report-helper";
 import { useSetupInterviewHelper } from "../../../hooks/use-setup-interview-helper";
+import ReportHelper from "../../shared/report-helper";
 import SetupInterviewHelper from "../../shared/setup-interview-helper";
 
 const Heading = () => {
   const { openDialog } = useSetupInterviewHelper();
+  const { openDialog: openAIMeetingDialog } = useReportHelper();
   const user = { name: "James Harden" };
 
   return (
@@ -33,6 +36,7 @@ const Heading = () => {
           </DropdownMenuTrigger>
           <DropdownMenuContent className="!right-0 w-[305px] p-2 rounded-lg border border-[#D7D7D7] shadow-primary-shadow space-y-2">
             <Button
+              onClick={openAIMeetingDialog}
               className="w-full border-none text-dark text-xs flex items-center justify-between"
               variant="outline"
             >
@@ -65,6 +69,7 @@ const Heading = () => {
 
       {/* Setup Interview Helper */}
       <SetupInterviewHelper />
+      <ReportHelper />
     </div>
   );
 };
