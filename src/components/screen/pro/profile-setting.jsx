@@ -1,6 +1,9 @@
+import { useChangeProfile } from "../../../hooks/use-change-profile";
+import ChangeProfileModal from "../../shared/change-profile";
 import { UserProfileIcon } from "../../ui/svgs";
 
 const ProfileSettings = () => {
+  const { openDialog } = useChangeProfile();
   return (
     <div className="w-full py-4 pl-4 pr-6 bg-white border rounded-2xl flex items-center justify-between">
       <div className="flex items-center gap-3.5">
@@ -17,11 +20,12 @@ const ProfileSettings = () => {
         </div>
       </div>
       <button
-        type="button"
+        onClick={openDialog}
         className="justify-center bg-secondary-gradient hover:bg-hover-secondary-gradient font-inter text-white h-[30px] w-[116px] py-2 rounded-lg text-xs"
       >
         Change profile
       </button>
+      <ChangeProfileModal />
     </div>
   );
 };
