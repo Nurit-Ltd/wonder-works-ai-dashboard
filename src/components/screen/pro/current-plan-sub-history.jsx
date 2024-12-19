@@ -1,7 +1,10 @@
+import { useSubscriptionModal } from "../../../hooks/use-subscription-modal";
+import SubscriptionModal from "../../shared/subscription-modal";
 import { CrownPinkIcon } from "../../ui/svgs";
 import SubHistoryTable from "./sub-history-table";
 
 const CurrentPlanSubHistory = () => {
+  const { openDialog } = useSubscriptionModal();
   return (
     <div className="w-full p-6 bg-white border rounded-2xl space-y-6">
       <div className="space-y-6">
@@ -27,7 +30,7 @@ const CurrentPlanSubHistory = () => {
               Cancel Plan
             </button>
             <button
-              type="button"
+              onClick={openDialog}
               className="bg-secondary-gradient hover:bg-hover-secondary-gradient font-inter text-white h-[30px] w-[109px] rounded-lg text-xs flex items-center justify-center pt-0.5"
             >
               Upgrade Plan
@@ -36,6 +39,7 @@ const CurrentPlanSubHistory = () => {
         </div>
       </div>
       <SubHistoryTable />
+      <SubscriptionModal />
     </div>
   );
 };
