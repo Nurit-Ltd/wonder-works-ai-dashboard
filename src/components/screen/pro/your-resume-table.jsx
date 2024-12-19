@@ -1,4 +1,6 @@
 import { yourResumeData } from "../../../data/your-resume.data";
+import { useDeleteResume } from "../../../hooks/use-delete-resume";
+import DeleteResumeModal from "../../shared/delete-resume-modal";
 
 import { EyeIcon, TrashIcon } from "../../ui/svgs";
 import {
@@ -11,6 +13,7 @@ import {
 } from "../../ui/table";
 
 function YourResumeTable() {
+  const { openDialog } = useDeleteResume();
   return (
     <div className="p-4">
       <Table>
@@ -30,7 +33,10 @@ function YourResumeTable() {
                 <button className="w-8 h-8 rounded-complete flex items-center justify-center bg-alabaster cursor-pointer border border-[#D7D7D7]">
                   <EyeIcon />
                 </button>
-                <button className="w-8 h-8 rounded-complete flex items-center justify-center bg-alabaster cursor-pointer border border-[#D7D7D7]">
+                <button
+                  onClick={openDialog}
+                  className="w-8 h-8 rounded-complete flex items-center justify-center bg-alabaster cursor-pointer border border-[#D7D7D7]"
+                >
                   <TrashIcon />
                 </button>
               </TableCell>
@@ -38,6 +44,7 @@ function YourResumeTable() {
           ))}
         </TableBody>
       </Table>
+      <DeleteResumeModal />
     </div>
   );
 }
