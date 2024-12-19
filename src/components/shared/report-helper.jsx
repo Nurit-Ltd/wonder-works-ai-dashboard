@@ -59,7 +59,7 @@ const ReportHelper = () => {
             Setup Interview Helper
           </AlertDialogTitle>
           <AlertDialogDescription>
-            <div className="h-[550px] overflow-hidden overflow-y-scroll scrollbar-hide">
+            <div className="max-h-[580px] overflow-hidden overflow-y-scroll scrollbar-hide">
               <div className="space-y-8">
                 <div className="space-y-3">
                   <label
