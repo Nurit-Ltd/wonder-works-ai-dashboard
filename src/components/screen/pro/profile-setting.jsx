@@ -11,7 +11,7 @@ const ProfileSettings = () => {
           <p className="text-sm font-medium font-inter text-cod-gray">
             Profile Picture
           </p>
-          <p className="text-sm font-medium font-inter text-[#8F8F8F]">
+          <p className="text-xs font-medium font-inter text-[#8F8F8F]">
             JPG, PNG max 2 mb
           </p>
         </div>
