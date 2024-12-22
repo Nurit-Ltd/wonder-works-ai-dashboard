@@ -12,7 +12,7 @@ const CommonQuestion = ({ inAction = false }) => {
     >
       {/* heading */}
       <div className="flex items-center justify-between p-4 border-b">
-        <h2 className="text-cod-gray text-base font-semibold leading-[120%] font-inter">
+        <h2 className="text-cod-gray text-base font-semibold leading-[120%] font-dm-sans">
           Common Question
         </h2>
         <button title="common question info">
@@ -27,7 +27,7 @@ const CommonQuestion = ({ inAction = false }) => {
               key={items.id}
               className="p-4   rounded-lg border border-[#DCDCDC] bg-white"
             >
-              <p className="text-xs font-inter max-w-[451px] text-[#111111] leading-[16.8px]">
+              <p className="text-xs font-dm-sans max-w-[451px] text-[#111111] leading-[16.8px]">
                 {items.question}
               </p>
             </div>
@@ -35,7 +35,7 @@ const CommonQuestion = ({ inAction = false }) => {
         </div>
       ) : (
         <div className="flex items-center justify-center h-[450px] rounded-lg">
-          <div className="max-w-[262px] w-full text-[#7B7B7B] text-sm font-inter text-center">
+          <div className="max-w-[262px] w-full text-[#7B7B7B] text-sm font-dm-sans text-center">
             At WonderWorksAI, we provide simple and effective AI services to
             help you in your professional journey.
           </div>

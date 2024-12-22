@@ -37,7 +37,7 @@ const Navbar = () => {
               <span className="p-2 rounded-complete border border-border-bon-jour">
                 <UserIcon />
               </span>
-              <span className="text-sm font-medium font-inter leading-4">
+              <span className="text-sm font-medium font-dm-sans leading-4">
                 {user?.name || "Guest"}
               </span>
               <span className="text-black">

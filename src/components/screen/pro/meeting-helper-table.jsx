@@ -22,7 +22,7 @@ const MeetingHelperTable = () => {
       <div className="flex items-center justify-between gap-4 py-4 px-6 border-b">
         <div className="w-[195px] h-[39px] bg-wild-sand border border-[#F3F3F3] rounded-xl flex items-center p-1">
           <button
-            className={`w-1/2 h-[30px] rounded-lg flex font-inter items-center justify-center text-xs font-medium  ${
+            className={`w-1/2 h-[30px] rounded-lg flex font-dm-sans items-center justify-center text-xs font-medium  ${
               activeTab === "upcoming"
                 ? "bg-[#FAFAFA] border border-[#CECECE] pt-[1px]"
                 : "bg-transparent pt-[1px]"
@@ -32,7 +32,7 @@ const MeetingHelperTable = () => {
             Upcoming
           </button>
           <button
-            className={`w-1/2 h-[30px] font-inter text-xs font-medium rounded-lg flex items-center justify-center ${
+            className={`w-1/2 h-[30px] font-dm-sans text-xs font-medium rounded-lg flex items-center justify-center ${
               activeTab === "completed"
                 ? "bg-[#FAFAFA] border border-[#CECECE] pt-[1px]"
                 : "bg-transparent pt-[1px]"
@@ -45,7 +45,7 @@ const MeetingHelperTable = () => {
         <div className="relative">
           <DropdownMenu>
             <DropdownMenuTrigger className="bg-transparent hover:bg-transparent text-cod-gray inline-flex gap-2.5 items-center px-4 py-2 rounded-lg border">
-              <span className="text-sm font-medium font-inter leading-4">
+              <span className="text-sm font-medium font-dm-sans leading-4">
                 {selectedStatus}
               </span>
               <span className="text-black">
@@ -83,8 +83,8 @@ const MeetingHelperTable = () => {
       </div>
       {/* Tab Content  */}
       <div>
-        {activeTab === "upcoming" && (<HelperTableUpcoming /> )}
-        {activeTab === "completed" && (<HelperTable />)}
+        {activeTab === "upcoming" && <HelperTableUpcoming />}
+        {activeTab === "completed" && <HelperTable />}
       </div>
     </div>
   );

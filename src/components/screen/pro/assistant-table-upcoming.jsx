@@ -22,16 +22,16 @@ import {
 const StatusBadge = ({ status }) => {
   const statusColors = {
     "Ready to Start":
-      "bg-[#F3FFF1] border border-[#48B534] rounded-full px-3 py-1.5 text-[#48B534] font-inter text-xs",
+      "bg-[#F3FFF1] border border-[#48B534] rounded-full px-3 py-1.5 text-[#48B534] font-dm-sans text-xs",
     "In Progress":
-      "bg-[#FFFBF0] border border-[#E7B43B] rounded-full px-3 py-1.5 text-[#E7B43B] font-inter text-xs",
+      "bg-[#FFFBF0] border border-[#E7B43B] rounded-full px-3 py-1.5 text-[#E7B43B] font-dm-sans text-xs",
   };
 
   return (
     <span
       className={`px-3 py-1 rounded-full text-xs font-semibold ${
         statusColors[status] ||
-        "bg-[#FFFBF0] border border-[#E7B43B] rounded-full px-3 py-1.5 text-[#E7B43B] font-inter text-xs"
+        "bg-[#FFFBF0] border border-[#E7B43B] rounded-full px-3 py-1.5 text-[#E7B43B] font-dm-sans text-xs"
       }`}
     >
       {status}
@@ -39,9 +39,8 @@ const StatusBadge = ({ status }) => {
   );
 };
 
-
 function AssistantTableUpcoming() {
-  const [isAsc, setIsAsc] = useState(true); 
+  const [isAsc, setIsAsc] = useState(true);
 
   const handleSort = () => {
     setIsAsc(!isAsc);
@@ -62,7 +61,7 @@ function AssistantTableUpcoming() {
         { icon: <PencilIcon />, borderColor: "border-alto" },
         { icon: <TrashIcon />, borderColor: "border-alto" },
       ],
-      
+
       1: [
         { icon: <SignInIcon />, borderColor: "border-alto" },
         { icon: <PhoneSlashIcon />, borderColor: "border-danger" },
@@ -77,7 +76,7 @@ function AssistantTableUpcoming() {
       ],
     };
 
-    return actionsByIndex[index] || []; 
+    return actionsByIndex[index] || [];
   };
 
   return (
@@ -102,14 +101,20 @@ function AssistantTableUpcoming() {
         </TableHeader>
         <TableBody>
           {sortedMeetings.map((meeting, index) => (
-            <TableRow key={meeting.id} className="even:bg-[#FBFBFB] border-0">
+            <TableRow
+              key={meeting.id}
+              className="even:bg-[#FBFBFB] border-0"
+            >
               <TableCell className="font-medium">{meeting.role}</TableCell>
               <TableCell>
                 <StatusBadge status={meeting.status} />
               </TableCell>
               <TableCell>
                 <div className="flex items-center gap-2">
-                  <img src={meeting.meet_src} alt="meet-src" />{" "}
+                  <img
+                    src={meeting.meet_src}
+                    alt="meet-src"
+                  />{" "}
                   {meeting.conference}
                 </div>
               </TableCell>

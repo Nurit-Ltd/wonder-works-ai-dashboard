@@ -31,7 +31,7 @@ const Permission = () => {
           <div className="w-[42px] h-[42px] bg-alabaster border border-[#d7d7d7] rounded-complete flex items-center justify-center p-3">
             <UserSoundIcon />
           </div>
-          <div className="space-y-2 font-inter">
+          <div className="space-y-2 font-dm-sans">
             <h4 className="text-cod-gray text-base font-medium leading-[120%]">
               Audio
             </h4>
@@ -44,7 +44,7 @@ const Permission = () => {
           <button
             onClick={toggleAudio}
             className={cn(
-              "py-2 px-4 rounded-lg bg-white border border-border-bon-jour text-[#9d9d9d] text-xs font-inter leading-[120%]",
+              "py-2 px-4 rounded-lg bg-white border border-border-bon-jour text-[#9d9d9d] text-xs font-dm-sans leading-[120%]",
               audioLoading ? "bg-gray-50" : "shadow-primary-shadow",
               audioEnabled &&
                 "bg-[#fff5ee] shadow-primary-shadow border-primary text-primary"
@@ -65,7 +65,7 @@ const Permission = () => {
           <div className="w-[42px] h-[42px] bg-alabaster border border-[#d7d7d7] rounded-complete flex items-center justify-center p-3">
             <VideoCameraIcon />
           </div>
-          <div className="space-y-2 font-inter">
+          <div className="space-y-2 font-dm-sans">
             <h4 className="text-cod-gray text-base font-medium leading-[120%]">
               Video
             </h4>
@@ -78,7 +78,7 @@ const Permission = () => {
           <button
             onClick={toggleVideo}
             className={cn(
-              "py-2 px-4 rounded-lg bg-white border border-border-bon-jour text-[#9d9d9d] text-xs font-inter leading-[120%]",
+              "py-2 px-4 rounded-lg bg-white border border-border-bon-jour text-[#9d9d9d] text-xs font-dm-sans leading-[120%]",
               videoLoading ? "bg-gray-50" : "shadow-primary-shadow",
               videoEnabled &&
                 "bg-[#fff5ee] shadow-primary-shadow border-primary text-primary"

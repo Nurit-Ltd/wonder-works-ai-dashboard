@@ -25,7 +25,10 @@ const AddResumeModal = () => {
   };
 
   return (
-    <Modal isDialogOpen={isDialogOpen} closeDialog={closeDialog}>
+    <Modal
+      isDialogOpen={isDialogOpen}
+      closeDialog={closeDialog}
+    >
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle className="text-dark text-2xl !text-center font-medium leading-[120%]">
@@ -43,7 +46,7 @@ const AddResumeModal = () => {
                 <label
                   htmlFor="file-upload"
                   className={cn(
-                    "block w-full h-[180px] cursor-pointer text-sm font-inter",
+                    "block w-full h-[180px] cursor-pointer text-sm font-dm-sans",
                     fileName && "bg-transparent text-center"
                   )}
                 >
@@ -54,7 +57,10 @@ const AddResumeModal = () => {
                       </span>
                     ) : (
                       <span className="text-sm text-[#A1A1A1] font-medium text-center">
-                        Drag & Drop or <span className="text-black underline">Upload here</span>
+                        Drag & Drop or{" "}
+                        <span className="text-black underline">
+                          Upload here
+                        </span>
                       </span>
                     )}
                   </span>
@@ -62,7 +68,7 @@ const AddResumeModal = () => {
               </div>
               <button
                 type="button"
-                className="w-full inline-flex justify-center bg-secondary-gradient hover:bg-hover-secondary-gradient font-inter text-white py-3 px-8 rounded-lg"
+                className="w-full inline-flex justify-center bg-secondary-gradient hover:bg-hover-secondary-gradient font-dm-sans text-white py-3 px-8 rounded-lg"
               >
                 Add New Resume
               </button>

@@ -25,7 +25,10 @@ const EditRoleModal = () => {
   );
 
   return (
-    <Modal isDialogOpen={isDialogOpen} closeDialog={closeDialog}>
+    <Modal
+      isDialogOpen={isDialogOpen}
+      closeDialog={closeDialog}
+    >
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle className="text-dark text-2xl !text-center font-medium leading-[120%]">
@@ -69,7 +72,7 @@ const EditRoleModal = () => {
                   />
                   <button
                     type="submit"
-                    className="w-full inline-flex justify-center bg-secondary-gradient hover:bg-hover-secondary-gradient font-inter text-white py-3 px-8 rounded-lg"
+                    className="w-full inline-flex justify-center bg-secondary-gradient hover:bg-hover-secondary-gradient font-dm-sans text-white py-3 px-8 rounded-lg"
                   >
                     Add New Role
                   </button>

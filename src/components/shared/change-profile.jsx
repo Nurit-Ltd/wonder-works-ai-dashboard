@@ -20,7 +20,10 @@ const ChangeProfileModal = () => {
   };
 
   return (
-    <Modal isDialogOpen={isDialogOpen} closeDialog={closeDialog}>
+    <Modal
+      isDialogOpen={isDialogOpen}
+      closeDialog={closeDialog}
+    >
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle className="text-dark text-2xl !text-center font-medium leading-[120%]">
@@ -45,14 +48,14 @@ const ChangeProfileModal = () => {
                   onChange={handleRangeChange}
                   className="mt-7 w-[60%] h-1 bg-gray-300 rounded-lg cursor-pointer appearance-none"
                   style={{
-                    WebkitAppearance: 'none',
-                    appearance: 'none',
+                    WebkitAppearance: "none",
+                    appearance: "none",
                   }}
                 />
               </div>
               <button
                 type="button"
-                className="w-full inline-flex justify-center bg-secondary-gradient hover:bg-hover-secondary-gradient font-inter text-white py-3 px-8 rounded-lg"
+                className="w-full inline-flex justify-center bg-secondary-gradient hover:bg-hover-secondary-gradient font-dm-sans text-white py-3 px-8 rounded-lg"
               >
                 Save
               </button>

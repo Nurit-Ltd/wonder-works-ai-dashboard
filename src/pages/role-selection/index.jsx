@@ -32,7 +32,7 @@ const RoleSelectionPage = () => {
                 <h2 className="text-black  text-2xl font-semibold">
                   Select Your Role
                 </h2>
-                <p className="text-boulder font-inter text-base">
+                <p className="text-boulder font-dm-sans text-base">
                   At WonderWorksAI, we provide simple and effective AI services
                   to help you in your professional journey.
                 </p>

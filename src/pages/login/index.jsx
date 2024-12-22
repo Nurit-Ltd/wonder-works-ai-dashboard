@@ -34,7 +34,7 @@ const LoginPage = () => {
                 <h2 className="text-black text-2xl font-semibold">
                   WonderWorksAI
                 </h2>
-                <p className="text-boulder font-inter text-base">
+                <p className="text-boulder font-dm-sans text-base">
                   At WonderWorksAI, we provide simple and effective AI services
                   to help you in your professional journey.
                 </p>
@@ -92,7 +92,7 @@ const LoginPage = () => {
                 <div className="text-end">
                   <Link
                     to="/role-selection"
-                    className="text-cod-gray font-medium text-sm font-inter leading-4 inline-block hover:text-primary duration-300 transition-all ease-in-out"
+                    className="text-cod-gray font-medium text-sm font-dm-sans leading-4 inline-block hover:text-primary duration-300 transition-all ease-in-out"
                   >
                     Forgot Password?
                   </Link>
@@ -106,7 +106,7 @@ const LoginPage = () => {
               </form>
               <div className="flex items-center justify-between w-full gap-3">
                 <div className="w-[165px] h-[1px] rounded-[20px] bg-[#E7E7E7]" />
-                <p className="text-[#A1A1A1] w-[84px] font-inter text-sm leading-4">
+                <p className="text-[#A1A1A1] w-[84px] font-dm-sans text-sm leading-4">
                   Or login with
                 </p>
                 <div className="w-[165px] h-[1px] rounded-[20px] bg-[#E7E7E7]" />

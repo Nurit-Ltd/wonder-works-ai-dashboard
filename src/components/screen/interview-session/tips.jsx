@@ -15,7 +15,7 @@ const Tips = () => {
   return (
     <div className="absolute bottom-4 right-4 overflow-hidden">
       <div className="w-[223px] h-[76px] p-3 border border-[#ececec] bg-white rounded-lg flex flex-col justify-between gap-2">
-        <div className="flex items-center gap-2 w-[119px] h-6 p-1 bg-[#FFEEEC] text-primary text-[10px] font-inter font-medium leading-3 rounded">
+        <div className="flex items-center gap-2 w-[119px] h-6 p-1 bg-[#FFEEEC] text-primary text-[10px] font-dm-sans font-medium leading-3 rounded">
           <TipsIcon /> <p>AI Tips Generated</p>
         </div>
         <Swiper
@@ -29,7 +29,7 @@ const Tips = () => {
         >
           {tipsData.map((tip, index) => (
             <SwiperSlide key={index}>
-              <p className="text-dark text-xs font-inter px-1">{tip}</p>
+              <p className="text-dark text-xs font-dm-sans px-1">{tip}</p>
             </SwiperSlide>
           ))}
         </Swiper>

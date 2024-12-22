@@ -29,7 +29,7 @@ const ReportNavbar = () => {
             className="w-[87px] h-[34px] rounded-lg flex items-center justify-center gap-2 bg-alabaster border border-alto"
           >
             <LeftArrowIcon />
-            <span className="text-xs font-medium font-inter text-[#111111]">
+            <span className="text-xs font-medium font-dm-sans text-[#111111]">
               Back
             </span>
           </button>
@@ -47,7 +47,7 @@ const ReportNavbar = () => {
               <span className="p-2 rounded-complete border border-border-bon-jour">
                 <UserIcon />
               </span>
-              <span className="text-sm font-medium font-inter leading-4">
+              <span className="text-sm font-medium font-dm-sans leading-4">
                 {user?.name || "Guest"}
               </span>
               <span className="text-black">
@@ -58,7 +58,10 @@ const ReportNavbar = () => {
               <DropdownMenuLabel>My Account</DropdownMenuLabel>
               <DropdownMenuSeparator />
               {menuItems?.map((item, index) => (
-                <DropdownMenuItem key={index} to={item.path}>
+                <DropdownMenuItem
+                  key={index}
+                  to={item.path}
+                >
                   {item.label}
                 </DropdownMenuItem>
               ))}

@@ -35,6 +35,8 @@ export default {
       },
       backgroundImage: {
         "primary-linear": "linear-gradient(180deg, #FA8A7B 0%, #F9A845 100%)",
+        "secondary-linear": "linear-gradient(#fff8f2 0%, #ffe1d0 100%)",
+        "hover-secondary-linear": "linear-gradient(#ffe1d0 0%, #fff8f2 100%)",
         "primary-gradient":
           "linear-gradient(162deg, #FFA060 6.75%, #FF6903 87.65%)",
         "secondary-gradient":
@@ -59,7 +61,7 @@ export default {
           "FoundersGrotesk-Semibold",
           "FoundersGrotesk-Bold",
         ],
-        inter: ["Inter", "sans-serif"],
+        "dm-sans": ["DM Sans", "serif"],
       },
       padding: {
         3.2: "13.5px",

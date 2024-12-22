@@ -17,10 +17,10 @@ const GeneralSettings = () => {
     <div className="mt-8 space-y-8">
       <div className="space-y-3">
         <div className="space-y-2">
-          <h4 className="text-cod-gray text-base font-medium leading-[120%] font-inter">
+          <h4 className="text-cod-gray text-base font-medium leading-[120%] font-dm-sans">
             Copilot Settings
           </h4>
-          <p className="text-[#878787] font-inter text-xs leading-[140%]">
+          <p className="text-[#878787] font-dm-sans text-xs leading-[140%]">
             Try to smiley face
           </p>
         </div>
@@ -51,7 +51,7 @@ const GeneralSettings = () => {
         </Tabs>
       </div>
       <div className="space-y-3">
-        <h4 className="text-cod-gray text-base font-medium leading-[120%] font-inter">
+        <h4 className="text-cod-gray text-base font-medium leading-[120%] font-dm-sans">
           Language Response
         </h4>
         <Select
@@ -62,7 +62,7 @@ const GeneralSettings = () => {
         />
       </div>
       <div className="space-y-3">
-        <h4 className="text-cod-gray text-base font-medium leading-[120%] font-inter">
+        <h4 className="text-cod-gray text-base font-medium leading-[120%] font-dm-sans">
           Copilot Settings
         </h4>
 
@@ -105,13 +105,13 @@ const GeneralSettings = () => {
         <Button
           onClick={closeDialog}
           variant="outline"
-          className="border  font-inter h-full rounded-lg !px-8 !py-3 text-dark w-full bg-transparent"
+          className="border  font-dm-sans h-full rounded-lg !px-8 !py-3 text-dark w-full bg-transparent"
         >
           Cancel
         </Button>
         <Button
           onClick={closeDialog}
-          className="border font-inter h-full rounded-lg  !px-8 !py-3 text-white w-full bg-secondary-gradient hover:bg-hover-secondary-gradient"
+          className="border font-dm-sans h-full rounded-lg  !px-8 !py-3 text-white w-full bg-secondary-gradient hover:bg-hover-secondary-gradient"
         >
           Confirm
         </Button>

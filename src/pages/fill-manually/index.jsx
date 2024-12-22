@@ -20,7 +20,7 @@ const FillManuallyPage = () => {
               </button>{" "}
               <button
                 onClick={() => navigate("/")}
-                className="py-3 font-inter px-8 rounded-lg absolute top-3 right-3 bg-alabaster border inline-block border-border-bon-jour text-dark"
+                className="py-3 font-dm-sans px-8 rounded-lg absolute top-3 right-3 bg-alabaster border inline-block border-border-bon-jour text-dark"
               >
                 Skip Steps
               </button>
@@ -31,7 +31,7 @@ const FillManuallyPage = () => {
                 <h2 className="text-black  text-2xl font-semibold">
                   Select Your Role
                 </h2>
-                <p className="text-boulder font-inter text-base">
+                <p className="text-boulder font-dm-sans text-base">
                   At WonderWorksAI, we provide simple and effective AI services
                   to help you in your professional journey.
                 </p>

@@ -77,7 +77,7 @@ const AlertDialogTitle = forwardRef(({ className, ...props }, ref) => (
   <h2
     ref={ref}
     className={cn(
-      "text-2xl font-medium leading-7 text-dark mb-6 text-left pt-3",
+      "text-2xl !font-dm-sans font-medium leading-7 text-dark mb-6 text-left pt-3",
       className
     )}
     {...props}

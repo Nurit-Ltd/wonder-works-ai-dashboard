@@ -17,7 +17,7 @@ const ErrorPage = () => {
 
       <button
         onClick={() => navigate(routes.home)}
-        className="py-3 px-6 sm:px-8 font-inter text-sm rounded-full bg-white hover:bg-primary-gradient text-black hover:text-white mt-4 flex items-center gap-[10px] transition-all duration-500 ease-in-out border"
+        className="py-3 px-6 sm:px-8 font-dm-sans text-sm rounded-full bg-white hover:bg-primary-gradient text-black hover:text-white mt-4 flex items-center gap-[10px] transition-all duration-500 ease-in-out border"
       >
         <LeftArrow /> Back to home
       </button>

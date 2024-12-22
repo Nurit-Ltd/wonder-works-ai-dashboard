@@ -13,10 +13,10 @@ const InterviewMeetingInAction = () => {
         <div className=" bg-white pb-4 space-y-4 max-h-[519px] rounded-2xl border border-border-bon-jour">
           {/* heading */}
           <div className="flex items-center justify-between p-4 border-b">
-            <h2 className="text-cod-gray text-base font-semibold leading-[120%] font-inter">
+            <h2 className="text-cod-gray text-base font-semibold leading-[120%] font-dm-sans">
               Window Conference
             </h2>
-            <p className="px-1.5 py-[2px] rounded-[5px] border border-[#FFD3CE] bg-[#FFFCFB] text-primary text-xs font-medium leading-[120%] font-inter">
+            <p className="px-1.5 py-[2px] rounded-[5px] border border-[#FFD3CE] bg-[#FFFCFB] text-primary text-xs font-medium leading-[120%] font-dm-sans">
               00:00:00
             </p>
           </div>
@@ -53,7 +53,7 @@ const InterviewMeetingInAction = () => {
         <div className="bg-white space-y-4 h-[369px] rounded-2xl border border-border-bon-jour overflow-hidden">
           {/* heading */}
           <div className="flex items-center justify-between p-4 border-b">
-            <h2 className="text-cod-gray text-base font-semibold leading-[120%] font-inter">
+            <h2 className="text-cod-gray text-base font-semibold leading-[120%] font-dm-sans">
               Notes
             </h2>
             <button title="notes info">
@@ -63,7 +63,7 @@ const InterviewMeetingInAction = () => {
           {/* response */}
           <div className="text-center">
             <textarea
-              className="w-[298px] border h-[286px] resize-none py-4 px-3 text-[#7B7B7B] placeholder:text-[#a1a1a1] text-sm font-inter bg-alabaster border-[#d7d7d7] rounded-lg outline-none"
+              className="w-[298px] border h-[286px] resize-none py-4 px-3 text-[#7B7B7B] placeholder:text-[#a1a1a1] text-sm font-dm-sans bg-alabaster border-[#d7d7d7] rounded-lg outline-none"
               placeholder="add notes here..."
             />
           </div>

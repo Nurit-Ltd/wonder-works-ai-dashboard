@@ -1,6 +1,8 @@
+import { subscription_plan_names } from "../config/subscription.config";
+
 export const subscriptions = [
   {
-    name: "Basic",
+    name: subscription_plan_names.smartInterviewHelper,
     price: 24,
     frequency: "month",
     description:
@@ -15,7 +17,7 @@ export const subscriptions = [
     discount: 10,
   },
   {
-    name: "Pro",
+    name: subscription_plan_names.bothPlan,
     price: 49,
     frequency: "month",
     description:
@@ -33,7 +35,7 @@ export const subscriptions = [
     discount: 25,
   },
   {
-    name: "Enterprise",
+    name: subscription_plan_names.aiMeetingSupport,
     price: 99,
     frequency: "month",
     description:

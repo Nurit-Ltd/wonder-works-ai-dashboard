@@ -5,7 +5,7 @@ const TranscriptionsHistory = () => {
   return (
     <div className="border border-[#EBEBEB] bg-white rounded-2xl">
       <div className="p-4 border-b border-[#EBEBEB] flex items-center justify-between">
-        <p className="text-base font-semibold font-inter text-cod-gray">
+        <p className="text-base font-semibold font-dm-sans text-cod-gray">
           Transcription History
         </p>
         <button>
@@ -18,10 +18,10 @@ const TranscriptionsHistory = () => {
             key={items.id}
             className="p-3 flex items-end gap-4 rounded-lg border border-[#DCDCDC] bg-white"
           >
-            <p className="text-xs font-medium font-inter text-[#FA8A7B]">
+            <p className="text-xs font-medium font-dm-sans text-[#FA8A7B]">
               {items.time}
             </p>
-            <p className="text-xs font-inter text-[#111111] leading-[16.8px]">
+            <p className="text-xs font-dm-sans text-[#111111] leading-[16.8px]">
               {items.des}
             </p>
           </div>

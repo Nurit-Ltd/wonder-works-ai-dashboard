@@ -40,7 +40,7 @@ const UploadResumePage = () => {
                 <h2 className="text-black text-2xl font-semibold">
                   Upload your Resume
                 </h2>
-                <p className="text-boulder font-inter text-base">
+                <p className="text-boulder font-dm-sans text-base">
                   At WonderWorksAI, we provide simple and effective AI services
                   to help you in your professional journey.
                 </p>
@@ -63,7 +63,7 @@ const UploadResumePage = () => {
                   <label
                     htmlFor="file-upload"
                     className={cn(
-                      "block w-full cursor-pointer bg-alabaster border border-[#D7D7D7] rounded-lg p-4 text-sm font-inter text-[#A1A1A1]",
+                      "block w-full cursor-pointer bg-alabaster border border-[#D7D7D7] rounded-lg p-4 text-sm font-dm-sans text-[#A1A1A1]",
                       fileName && "bg-white text-black/85"
                     )}
                   >
