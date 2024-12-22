@@ -78,7 +78,7 @@ const Sidebar = () => {
         {pathname === "/pro" && (
           <li>
             <Link
-              to="/pro"
+              to="/"
               className={`inline-flex gap-1 items-center justify-between p-3 border rounded-lg w-full bg-secondary-gradient text-white
             }`}
             >
