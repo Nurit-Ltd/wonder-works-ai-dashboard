@@ -5,7 +5,7 @@ const QuestionsHistory = () => {
   return (
     <div className="border border-[#EBEBEB] bg-white rounded-2xl h-full">
       <div className="p-4 border-b border-[#EBEBEB] flex items-center justify-between">
-        <p className="text-base font-semibold font-inter text-cod-gray">
+        <p className="text-base font-semibold font-dm-sans text-cod-gray">
           Question history
         </p>
         <button>
@@ -18,7 +18,7 @@ const QuestionsHistory = () => {
             key={items.id}
             className="p-3  rounded-lg border border-[#DCDCDC] bg-white"
           >
-            <p className="text-xs font-inter text-[#111111] leading-[16.8px]">
+            <p className="text-xs font-dm-sans text-[#111111] leading-[16.8px]">
               {items.id} .{items.question}
             </p>
           </div>

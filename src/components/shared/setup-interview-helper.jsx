@@ -62,7 +62,7 @@ const SetupInterviewHelper = () => {
             <div className="space-y-8">
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-1">
-                  <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-inter">
+                  <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-dm-sans">
                     Resume
                   </h4>
                   <UploadIcon className="text-primary" />
@@ -80,7 +80,7 @@ const SetupInterviewHelper = () => {
                   <label
                     htmlFor="file-upload"
                     className={cn(
-                      "block w-full cursor-pointer bg-alabaster border border-[#D7D7D7] rounded-lg p-4 text-sm font-inter text-[#A1A1A1]",
+                      "block w-full cursor-pointer bg-alabaster border border-[#D7D7D7] rounded-lg p-4 text-sm font-dm-sans text-[#A1A1A1]",
                       fileName && "bg-white text-black/85"
                     )}
                   >
@@ -106,7 +106,7 @@ const SetupInterviewHelper = () => {
                 </div>
               </div>
               <div className="space-y-3">
-                <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-inter">
+                <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-dm-sans">
                   Select Role
                 </h4>
                 <Select
@@ -117,7 +117,7 @@ const SetupInterviewHelper = () => {
                 />
               </div>
               <div className="space-y-3">
-                <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-inter">
+                <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-dm-sans">
                   Start at
                 </h4>
                 <Tabs
@@ -147,7 +147,7 @@ const SetupInterviewHelper = () => {
                 </Tabs>
               </div>
               <div className="space-y-3">
-                <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-inter">
+                <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-dm-sans">
                   Video Conference Platform
                 </h4>
                 <div className="grid grid-cols-3 gap-4">

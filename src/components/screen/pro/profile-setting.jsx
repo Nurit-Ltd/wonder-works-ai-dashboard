@@ -11,17 +11,17 @@ const ProfileSettings = () => {
           <UserProfileIcon />
         </div>
         <div className="space-y-1">
-          <p className="text-sm font-medium font-inter text-cod-gray">
+          <p className="text-sm font-medium font-dm-sans text-cod-gray">
             Profile Picture
           </p>
-          <p className="text-xs font-medium font-inter text-[#8F8F8F]">
+          <p className="text-xs font-medium font-dm-sans text-[#8F8F8F]">
             JPG, PNG max 2 mb
           </p>
         </div>
       </div>
       <button
         onClick={openDialog}
-        className="justify-center bg-secondary-gradient hover:bg-hover-secondary-gradient font-inter text-white h-[30px] w-[116px] py-2 rounded-lg text-xs"
+        className="justify-center bg-secondary-gradient hover:bg-hover-secondary-gradient font-dm-sans text-white h-[30px] w-[116px] py-2 rounded-lg text-xs"
       >
         Change profile
       </button>

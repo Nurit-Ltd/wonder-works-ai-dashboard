@@ -73,12 +73,12 @@ const Sidebar = () => {
   const handleDropdownToggle = () => setOpenDropdown((prev) => !prev);
 
   return (
-    <aside className="fixed top-0 w-[236px] px-6 pb-6 pt-24 border-r h-screen overflow-hidden hidden xl:block font-inter">
+    <aside className="fixed top-0 w-[236px] px-6 pb-6 pt-24 border-r h-screen overflow-hidden hidden xl:block font-dm-sans">
       <ul className="space-y-3  h-[62%] 2xl:h-[37%] 3xl:h-[55%] overflow-y-scroll scrollbar-hide">
         {pathname === "/pro" && (
           <li>
             <Link
-              to="/pro"
+              to="/"
               className={`inline-flex gap-1 items-center justify-between p-3 border rounded-lg w-full bg-secondary-gradient text-white
             }`}
             >

@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   AlertDialogCancel,
@@ -9,6 +8,7 @@ import {
   AlertDialogTitle,
 } from "../../components/ui/alert-dialog";
 import { routes } from "../../config/pathnames.config";
+import { useSubscription } from "../../context/subscriptions-context";
 import { subscriptions } from "../../data/subscriptions.data";
 import { useSubscriptionModal } from "../../hooks/use-subscription-modal";
 import { CheckIcon } from "../ui/svgs";
@@ -16,11 +16,13 @@ import { Switch } from "../ui/switch";
 import Modal from "./modal";
 
 const SubscriptionModal = () => {
-  const { isDialogOpen, closeDialog } = useSubscriptionModal();
-  const [isYearly, setIsYearly] = useState(false);
+  const { isDialogOpen, closeDialog } = useSubscriptionModal(); // Assuming this manages the modal state
+  const { selectedPlan, billingCycle, selectPlan, toggleBillingCycle } =
+    useSubscription();
   const navigate = useNavigate();
 
-  const handleSubscribe = () => {
+  const handleSubscribe = (planName) => {
+    selectPlan(planName); // Update the selected plan in context
     closeDialog();
     navigate(routes.subscriptions);
   };
@@ -41,35 +43,35 @@ const SubscriptionModal = () => {
                 <div className="max-w-[192px] mx-auto flex items-center gap-6">
                   <p className="text-dark text-base leading-none">Monthly</p>
                   <Switch
-                    checked={isYearly}
-                    onCheckedChange={setIsYearly}
+                    checked={billingCycle === "Yearly"}
+                    onCheckedChange={toggleBillingCycle}
                   />
                   <p className="text-dark text-base leading-none">Yearly</p>
                 </div>
               </div>
-              {/* pricing cards */}
+              {/* Pricing Cards */}
               <div className="grid grid-cols-3 gap-6">
                 {subscriptions.map((plan, index) => (
                   <div
                     key={index}
                     className={`group rounded-lg border border-[#d7d7d7] transition-all duration-300 ease-in-out p-4 space-y-6 flex flex-col justify-between ${
-                      plan.name === "Pro"
-                        ? "bg-primary-light hover:border-primary"
-                        : "bg-white hover:bg-primary-light hover:border-primary"
+                      selectedPlan === plan.name
+                        ? "bg-secondary-linear border-primary"
+                        : "bg-white hover:bg-secondary-linear hover:border-primary"
                     }`}
                   >
                     <div className="space-y-4">
-                      <div className="flex items-center justify-between gap-1">
-                        <h3 className="text-dark text-2xl font-bold leading-[120%]">
-                          {plan.name}
-                        </h3>
+                      <div className="inline-flex flex-col gap-3">
                         {plan.label && (
                           <div
-                            className={`text-xs ${plan.labelColor} text-white rounded-[33px] py-1.5 px-6 text-center font-inter border border-[#f2f2f2]`}
+                            className={`text-xs ${plan.labelColor} text-white rounded-[33px] py-1.5 px-6 text-center font-dm-sans border border-[#f2f2f2]`}
                           >
                             {plan.label}
                           </div>
                         )}
+                        <h3 className="text-dark text-2xl font-bold leading-[120%]">
+                          {plan.name}
+                        </h3>
                       </div>
                       <p className="text-boulder text-base leading-none">
                         {plan.description}
@@ -77,11 +79,12 @@ const SubscriptionModal = () => {
                     </div>
                     <div>
                       <h5 className="text-dark text-[40px] font-bold leading-[120%]">
-                        {isYearly
+                        {billingCycle === "Yearly"
                           ? plan.price * 12 * (1 - (plan?.discount ?? 0) / 100)
                           : plan.price}{" "}
                         <sub className="text-boulder text-base leading-none">
-                          / {isYearly ? "year" : plan.frequency}
+                          /{" "}
+                          {billingCycle === "Yearly" ? "year" : plan.frequency}
                         </sub>
                       </h5>
                     </div>
@@ -95,7 +98,7 @@ const SubscriptionModal = () => {
                           <div className="w-9 h-9 border border-[#D7D7D7] bg-alabaster rounded-complete flex items-center justify-center">
                             <CheckIcon />
                           </div>
-                          <p className="text-cod-gray text-xs font-inter font-medium leading-[120%] flex-1">
+                          <p className="text-cod-gray text-xs font-dm-sans font-medium leading-[120%] flex-1">
                             {feature}
                           </p>
                         </div>
@@ -103,14 +106,16 @@ const SubscriptionModal = () => {
                     </div>
                     <div className="h-[1px] bg-[#e6e6e6] w-full" />
                     <button
-                      onClick={handleSubscribe}
-                      className={`w-full text-sm font-inter leading-[120%] !px-8 !py-3 shadow-primary-shadow border border-[#cdcdcd] rounded-lg group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all duration-300 ease-in-out ${
-                        plan.name === "Pro"
-                          ? "bg-primary text-white"
+                      onClick={() => handleSubscribe(plan.name)}
+                      className={`w-full text-sm font-dm-sans leading-[120%] !px-8 !py-3 shadow-primary-shadow border border-[#cdcdcd] rounded-lg group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all duration-300 ease-in-out ${
+                        selectedPlan === plan.name
+                          ? "bg-primary text-white border-primary"
                           : "text-[#6B6B6B]"
                       }`}
                     >
-                      {plan.name === "Pro" ? "Upgrade Now" : "Your Plan"}
+                      {selectedPlan === plan.name
+                        ? "Your Plan"
+                        : "Upgrade Plan"}
                     </button>
                   </div>
                 ))}

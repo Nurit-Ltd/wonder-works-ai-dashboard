@@ -2,15 +2,16 @@ import Heading from "../../../components/screen/dashboard/heading";
 import InterviewMeetings from "../../../components/screen/dashboard/interview-meetings";
 import InterViewProcessSliderText from "../../../components/screen/dashboard/interview-slider-text";
 import Notification from "../../../components/screen/dashboard/notification";
+import MeetingAssistantTable from "../../../components/screen/pro/meeting-assistant-table";
+import { subscription_plan_names } from "../../../config/subscription.config";
+import { useSubscription } from "../../../context/subscriptions-context";
 
 const DashboardMainPro = () => {
+  const { selectedPlan } = useSubscription();
   return (
     <>
       {/* dashboard header part */}
       <Heading />
-
-
-
 
       {/* slider and notification */}
       <section className="py-6">
@@ -25,7 +26,15 @@ const DashboardMainPro = () => {
       </section>
       {/* interview meetings */}
       <section className="py-6">
-        <InterviewMeetings />
+        {selectedPlan === subscription_plan_names.smartInterviewHelper && (
+          <InterviewMeetings />
+        )}
+        {selectedPlan === subscription_plan_names.aiMeetingSupport && (
+          <MeetingAssistantTable />
+        )}
+        {selectedPlan === subscription_plan_names.bothPlan && (
+          <InterviewMeetings />
+        )}
       </section>
     </>
   );

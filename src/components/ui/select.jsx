@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { routes } from "../../config/pathnames.config";
 import { Input } from "./input";
 
-const Select = ({ options = [], onChange, value,placeholder }) => {
+const Select = ({ options = [], onChange, value, placeholder }) => {
   const [search, setSearch] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState(value);
@@ -55,7 +55,7 @@ const Select = ({ options = [], onChange, value,placeholder }) => {
           onChange={(e) => setSearch(e.target.value)} // Update search state while typing
           onFocus={handleFocus}
           placeholder={placeholder}
-          className="w-full border border-gray-300 rounded-md p-4 focus:outline-none font-inter bg-alabaster"
+          className="w-full border border-gray-300 rounded-md p-4 focus:outline-none font-dm-sans bg-alabaster"
         />
         {/* Lucide ChevronDown icon */}
         <ChevronDown
@@ -68,7 +68,7 @@ const Select = ({ options = [], onChange, value,placeholder }) => {
 
       {/* Dropdown */}
       {isOpen && (
-        <div className="absolute left-0 w-full mt-1 border border-gray-200 rounded-md bg-white shadow-lg z-20 font-inter">
+        <div className="absolute left-0 w-full mt-1 border border-gray-200 rounded-md bg-white shadow-lg z-20 font-dm-sans">
           <div className="max-h-60 overflow-auto">
             {/* Filtered options */}
             {filteredOptions.length > 0 ? (
@@ -91,7 +91,7 @@ const Select = ({ options = [], onChange, value,placeholder }) => {
               ))
             ) : (
               <div className="bg-alabaster rounded-lg py-4 px-3 flex items-center justify-between gap-2">
-                <h5 className="text-primary text-sm font-medium leading-[120%] font-inter">
+                <h5 className="text-primary text-sm font-medium leading-[120%] font-dm-sans">
                   Add New Role
                 </h5>
                 <button

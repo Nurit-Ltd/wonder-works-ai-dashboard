@@ -51,7 +51,7 @@ const ScheduleMeeting = () => {
             <Button
               variant={"outline"}
               className={cn(
-                "w-full h-[49px] p-4 text-left font-normal font-inter rounded-lg text-cod-gray text-sm",
+                "w-full h-[49px] p-4 text-left font-normal font-dm-sans rounded-lg text-cod-gray text-sm",
                 date && "text-muted-foreground"
               )}
             >
@@ -67,7 +67,7 @@ const ScheduleMeeting = () => {
               mode="single"
               selected={date}
               onSelect={setDate}
-              className="font-inter"
+              className="font-dm-sans"
               disabled={(day) =>
                 day < new Date(new Date().setDate(new Date().getDate() - 1))
               }
@@ -80,7 +80,7 @@ const ScheduleMeeting = () => {
           <PopoverTrigger asChild>
             <Button
               variant={"outline"}
-              className="w-full h-[49px] p-4 text-left rounded-lg text-cod-gray opacity-80 text-sm font-inter"
+              className="w-full h-[49px] p-4 text-left rounded-lg text-cod-gray opacity-80 text-sm font-dm-sans"
             >
               {time ? time : <span>Select Time</span>}
               <DownArrow className="ml-auto h-4 w-4 opacity-50" />
@@ -110,7 +110,7 @@ const ScheduleMeeting = () => {
         <PopoverTrigger asChild>
           <Button
             variant={"outline"}
-            className="w-full h-[49px] p-4 text-left rounded-lg font-inter text-cod-gray opacity-80 text-sm"
+            className="w-full h-[49px] p-4 text-left rounded-lg font-dm-sans text-cod-gray opacity-80 text-sm"
           >
             {timezone ? timezone : <span>Select Timezone</span>}
             <DownArrow className="ml-auto h-4 w-4 opacity-50" />

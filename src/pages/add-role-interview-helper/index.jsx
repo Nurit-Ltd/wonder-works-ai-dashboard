@@ -67,7 +67,7 @@ const AddRoleInterviewHelperPage = () => {
             Save
           </button>
         </form>
-        <p className="text-center text-boulder font-inter text-sm">
+        <p className="text-center text-boulder font-dm-sans text-sm">
           You can view your role details in your profile after submitting this
           form.
         </p>

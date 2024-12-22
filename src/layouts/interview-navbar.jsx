@@ -39,7 +39,7 @@ const InterviewNavbar = () => {
         <div>
           <Link
             to="/"
-            className="inline-flex text-dark items-center gap-2 text-xs font-medium leading-none font-inter px-4 py-2 border border-[#D7D7D7] rounded-lg bg-alabaster hover:bg-white duration-300 transition-all ease-in-out"
+            className="inline-flex text-dark items-center gap-2 text-xs font-medium leading-none font-dm-sans px-4 py-2 border border-[#D7D7D7] rounded-lg bg-alabaster hover:bg-white duration-300 transition-all ease-in-out"
           >
             <HomeIcon />
             Home
@@ -109,7 +109,7 @@ const InterviewNavbar = () => {
             </button>
             <button
               onClick={openEndSession}
-              className="py-2 font-inter px-6 rounded-lg border border-[#D92D20] text-white bg-danger shadow-primary-shadow"
+              className="py-2 font-dm-sans px-6 rounded-lg border border-[#D92D20] text-white bg-danger shadow-primary-shadow"
             >
               End Session
             </button>

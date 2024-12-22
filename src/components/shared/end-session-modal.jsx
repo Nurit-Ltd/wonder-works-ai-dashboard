@@ -32,7 +32,7 @@ const EndSessionModal = () => {
                 <h2 className="text-dark text-[28px] font-bold leading-[120%] ">
                   Are you sure want to end session of meeting?
                 </h2>
-                <p className="font-inter text-[#7b7b7b] text-base">
+                <p className="font-dm-sans text-[#7b7b7b] text-base">
                   After you end session you the service will be stopped.
                 </p>
               </div>
@@ -40,13 +40,13 @@ const EndSessionModal = () => {
                 <Button
                   onClick={closeDialog}
                   variant="outline"
-                  className="border  font-inter h-full rounded-lg !px-8 !py-3 text-dark w-full bg-transparent"
+                  className="border  font-dm-sans h-full rounded-lg !px-8 !py-3 text-dark w-full bg-transparent"
                 >
                   Cancel
                 </Button>
                 <Button
                   onClick={() => navigate(routes.subscriptions)}
-                  className="border border-danger rounded-lg font-inter h-full  !px-8 !py-3 text-white w-full bg-danger hover:bg-red-500"
+                  className="border border-danger rounded-lg font-dm-sans h-full  !px-8 !py-3 text-white w-full bg-danger hover:bg-red-500"
                 >
                   End Now
                 </Button>

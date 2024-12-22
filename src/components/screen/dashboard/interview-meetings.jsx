@@ -34,13 +34,13 @@ const InterviewMeetings = () => {
           pathname === "/pro" && "border-b"
         )}
       >
-        <h2 className="text-cod-gray text-base font-semibold leading-[120%] font-inter">
+        <h2 className="text-cod-gray text-base font-semibold leading-[120%] font-dm-sans">
           Interviews
         </h2>
         <div className="relative">
           <DropdownMenu>
             <DropdownMenuTrigger className="bg-transparent hover:bg-transparent text-cod-gray inline-flex gap-2.5 items-center px-4 py-2 rounded-lg border">
-              <span className="text-sm font-medium font-inter leading-4">
+              <span className="text-sm font-medium font-dm-sans leading-4">
                 {selectedStatus}
               </span>
               <span className="text-black">
@@ -83,13 +83,13 @@ const InterviewMeetings = () => {
           <div className="w-[70px] h-[70px] rounded-complete bg-primary-light flex items-center justify-center mx-auto">
             <ChatIcon className="text-primary" />
           </div>
-          <p className="text-center text-boulder text-sm font-inter">
+          <p className="text-center text-boulder text-sm font-dm-sans">
             At WonderWorksAI, we provide simple and effective
           </p>
           <div className="text-center">
             <Button
               onClick={openDialog}
-              className="border border-primary bg-primary-gradient text-white hover:bg-hover-primary-gradient !px-6 h-[30px] font-inter rounded-lg text-xs"
+              className="border border-primary bg-primary-gradient text-white hover:bg-hover-primary-gradient !px-6 h-[30px] font-dm-sans rounded-lg text-xs"
             >
               Upgrade Now
             </Button>

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useNotificationModal } from "../../../hooks/use-notification-modal";
+import NotificationModal from "../../shared/notifications-modal";
 import { NotificationIcon } from "../../ui/svgs";
 
 // Generate Fake Data (with unique IDs)
@@ -10,49 +11,44 @@ const notifications = Array.from({ length: 10 }, (_, index) => ({
 }));
 
 const Notification = () => {
-  const [showAll, setShowAll] = useState(false);
-
-  const toggleShowAll = () => {
-    setShowAll((prev) => !prev); // Toggle between true and false
-  };
+  const { openDialog } = useNotificationModal();
 
   return (
     <div className="border rounded-2xl bg-white space-y-2 p-2">
       <div className="flex items-center justify-between gap-4 p-4">
-        <h2 className="text-cod-gray text-base font-inter leading-5 font-semibold">
+        <h2 className="text-cod-gray text-base font-dm-sans leading-5 font-semibold">
           Notification
         </h2>
         <button
-          className="text-primary font-medium text-sm font-inter leading-4"
-          onClick={toggleShowAll}
+          className="text-primary font-medium text-sm font-dm-sans leading-4"
+          onClick={openDialog}
         >
-          {showAll ? "Show Less" : "Show All"}
+          Show All
         </button>
       </div>
       <div
         className={`h-[296px] overflow-y-scroll scrollbar-hide space-y-2 2xl:space-y-0.5 2xl:h-[275px]`}
       >
-        {notifications
-          .slice(0, showAll ? notifications.length : 4) // Show all when showAll is true, else only the latest one
-          .map((notification) => (
-            <div
-              key={notification.id}
-              className="px-4 py-3 bg-white hover:bg-gray-50 cursor-pointer duration-300 transition-all ease-in-out flex items-center gap-3"
-            >
-              <div className="w-[42px] h-[42px] rounded-complete border border-border-bon-jour bg-alabaster inline-flex justify-center items-center">
-                <NotificationIcon />
-              </div>
-              <div className="flex-1 space-y-1">
-                <h4 className="text-cod-gray text-sm font-inter leading-4 font-medium text-ellipsis line-clamp-1">
-                  {notification.title}
-                </h4>
-                <button className="text-mountain-mist font-inter text-xs leading-4 underline underline-offset-2">
-                  Details
-                </button>
-              </div>
+        {notifications.slice(0, 4).map((notification) => (
+          <div
+            key={notification.id}
+            className="px-4 py-3 bg-white hover:bg-gray-50 cursor-pointer duration-300 transition-all ease-in-out flex items-center gap-3 rounded-lg"
+          >
+            <div className="w-[42px] h-[42px] rounded-complete border border-border-bon-jour bg-alabaster inline-flex justify-center items-center">
+              <NotificationIcon />
             </div>
-          ))}
+            <div className="flex-1 space-y-1">
+              <h4 className="text-cod-gray text-sm font-dm-sans leading-4 font-medium text-ellipsis line-clamp-1">
+                {notification.title}
+              </h4>
+              <button className="text-primary font-dm-sans text-xs leading-4">
+                Details
+              </button>
+            </div>
+          </div>
+        ))}
       </div>
+      <NotificationModal />
     </div>
   );
 };

@@ -15,7 +15,7 @@ const HeadingYourRole = () => {
           title="Action"
           className="bg-primary-gradient hover:bg-hover-primary-gradient text-white inline-flex gap-2.5 items-center px-6 py-3 rounded-lg border border-primary shadow-primary-shadow"
         >
-          <span className="text-sm font-medium font-inter leading-4">
+          <span className="text-sm font-medium font-dm-sans leading-4">
             Add New Role
           </span>
         </button>

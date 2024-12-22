@@ -64,7 +64,7 @@ const ReportHelper = () => {
                 <div className="space-y-3">
                   <label
                     htmlFor="Meeting Title"
-                    className="font-inter font-medium text-cod-gray"
+                    className="font-dm-sans font-medium text-cod-gray"
                   >
                     Meeting Title
                   </label>
@@ -72,17 +72,17 @@ const ReportHelper = () => {
                     type="text"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    className="w-full px-3 flex items-center py-4 bg-white border border-alto text-sm font-medium text-dark rounded-lg outline-none font-inter"
+                    className="w-full px-3 flex items-center py-4 bg-white border border-alto text-sm font-medium text-dark rounded-lg outline-none font-dm-sans"
                   />
                 </div>
                 <div className="space-y-3">
                   <label
                     htmlFor="Agenda"
-                    className="font-inter font-medium text-cod-gray"
+                    className="font-dm-sans font-medium text-cod-gray"
                   >
                     Agenda
                   </label>
-                  <textarea className="w-full h-[145px] px-3 flex items-center py-4 bg-white border border-alto text-sm font-medium text-dark rounded-lg outline-none font-inter resize-none scrollbar-hide">
+                  <textarea className="w-full h-[145px] px-3 flex items-center py-4 bg-white border border-alto text-sm font-medium text-dark rounded-lg outline-none font-dm-sans resize-none scrollbar-hide">
                     Lorem ipsum dolor sit amet consectetur. Commodo ultrices sit
                     turpis diam curabitur risus nullam suspendisse tincidunt.
                     Massa id in sed aenean ut vitae. Vestibulum aliquam dictumst
@@ -93,11 +93,11 @@ const ReportHelper = () => {
                 <div className="space-y-3">
                   <label
                     htmlFor="Agenda"
-                    className="font-inter font-medium text-cod-gray"
+                    className="font-dm-sans font-medium text-cod-gray"
                   >
                     Objectives
                   </label>
-                  <textarea className="w-full h-[145px] px-3 flex items-center py-4 bg-white border border-alto text-sm font-medium text-dark rounded-lg outline-none font-inter resize-none scrollbar-hide">
+                  <textarea className="w-full h-[145px] px-3 flex items-center py-4 bg-white border border-alto text-sm font-medium text-dark rounded-lg outline-none font-dm-sans resize-none scrollbar-hide">
                     Lorem ipsum dolor sit amet consectetur. Commodo ultrices sit
                     turpis diam curabitur risus nullam suspendisse tincidunt.
                     Massa id in sed aenean ut vitae. Vestibulum aliquam dictumst
@@ -106,7 +106,7 @@ const ReportHelper = () => {
                   </textarea>
                 </div>
                 <div className="space-y-3">
-                  <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-inter">
+                  <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-dm-sans">
                     Participant
                   </h4>
                   <Select
@@ -117,7 +117,7 @@ const ReportHelper = () => {
                   />
                 </div>
                 <div className="space-y-3">
-                  <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-inter">
+                  <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-dm-sans">
                     Attach file / notes
                   </h4>
 
@@ -136,7 +136,7 @@ const ReportHelper = () => {
                     <label
                       htmlFor="file-upload"
                       className={cn(
-                        "block w-full cursor-pointer text-sm font-inter text-[#A1A1A1]",
+                        "block w-full cursor-pointer text-sm font-dm-sans text-[#A1A1A1]",
                         fileName && "bg-transparent text-black"
                       )}
                     >
@@ -160,7 +160,7 @@ const ReportHelper = () => {
                   </div>
                 </div>
                 <div className="space-y-3">
-                  <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-inter">
+                  <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-dm-sans">
                     Start at
                   </h4>
                   <Tabs
@@ -190,7 +190,7 @@ const ReportHelper = () => {
                   </Tabs>
                 </div>
                 <div className="space-y-3">
-                  <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-inter">
+                  <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-dm-sans">
                     Video Conference Platform
                   </h4>
                   <div className="grid grid-cols-3 gap-4">
@@ -240,7 +240,7 @@ const ReportHelper = () => {
                   <button
                     onClick={() => navigate(routes.interviewMeetingLoaded)}
                     type="button"
-                    className="w-full inline-flex justify-center bg-secondary-gradient hover:bg-hover-secondary-gradient text-white py-3 px-8 rounded-lg font-inter"
+                    className="w-full inline-flex justify-center bg-secondary-gradient hover:bg-hover-secondary-gradient text-white py-3 px-8 rounded-lg font-dm-sans"
                   >
                     Start AI-Powered Meeting Support
                   </button>
