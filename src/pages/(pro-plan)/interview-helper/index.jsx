@@ -16,7 +16,7 @@ const InterviewHelperPage = () => {
           )}
 
           {selectedPlan === subscription_plan_names.bothPlan && (
-            <div>Both plan</div>
+            <div>Both plans</div>
           )}
           {selectedPlan === subscription_plan_names.aiMeetingSupport && (
             <MeetingHelperTable />

@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { SmartHelperUpcoming } from "../../../data/smart-helper-upcoming.data";
+import { useDeleteInterviewUpcoming } from "../../../hooks/use-delete-interview-upcoming";
 import { useSmartInterviewEdit } from "../../../hooks/use-smart-upcoming-edit";
 import { parseCustomDate } from "../../../lib/parse-custom-date";
+import DeleteInterviewUpcomingModal from "../../shared/delete-interview-upcoming";
 import SmartInterviewUpcomingModal from "../../shared/smart-edit-interview";
 import { AscendingIcon, PencilIcon, TrashIcon } from "../../ui/svgs";
 import {
@@ -37,6 +39,7 @@ const StatusBadge = ({ status }) => {
 function SmartHelperTableUpcoming() {
   const [isAsc, setIsAsc] = useState(true);
   const { openDialog } = useSmartInterviewEdit();
+  const { openDeUpDialog } = useDeleteInterviewUpcoming();
   const handleSort = () => {
     setIsAsc(!isAsc);
   };
@@ -92,6 +95,7 @@ function SmartHelperTableUpcoming() {
                 </button>
                 <button
                   title="Action"
+                  onClick={openDeUpDialog}
                   className="w-8 h-8 rounded-complete flex items-center justify-center bg-alabaster cursor-pointer border border-alto"
                 >
                   <TrashIcon />
@@ -103,6 +107,7 @@ function SmartHelperTableUpcoming() {
       </Table>
       {/* modal here */}
       <SmartInterviewUpcomingModal />
+      <DeleteInterviewUpcomingModal />
     </div>
   );
 }
