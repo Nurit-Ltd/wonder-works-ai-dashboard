@@ -26,7 +26,7 @@ const DeleteRoleModal = () => {
           <AlertDialogDescription>
             <div className="space-y-8">
               <div className="space-y-4">
-                <h3 className="text-[28px] leading-[33.6px] font-medium font-FoundersGrotesk text-[#111111] text-center">
+                <h3 className="text-[28px] leading-[33.6px] font-medium font-foundersGroteskMedium text-[#111111] text-center">
                   Are you sure want to delete your role?
                 </h3>
                 <p className="text-base leading-5 text-center text-[#7B7B7B] max-w-[310px] mx-auto">

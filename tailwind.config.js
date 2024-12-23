@@ -61,6 +61,7 @@ export default {
           "FoundersGrotesk-Semibold",
           "FoundersGrotesk-Bold",
         ],
+        foundersGroteskMedium: ["FoundersGrotesk-Medium", "sans-serif"],
         "dm-sans": ["DM Sans", "serif"],
         inter: ["Inter", "serif"],
       },
