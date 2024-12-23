@@ -21,7 +21,7 @@ const user = { name: "James Harden" };
 const ReportNavbar = () => {
   const navigate = useNavigate();
   return (
-    <div className="bg-white py-3.2 border-b border-border-bon-jour">
+    <div className="bg-white h-[62px] py-3.2 border-b border-border-bon-jour">
       <div className="container_fluid !px-8 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button

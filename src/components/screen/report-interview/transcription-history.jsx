@@ -1,5 +1,4 @@
 import { transHistory } from "../../../data/trans-history.data";
-import { QuestionIcon } from "../../ui/svgs";
 
 const TranscriptionsHistory = () => {
   return (
@@ -8,11 +7,9 @@ const TranscriptionsHistory = () => {
         <p className="text-base font-semibold font-dm-sans text-cod-gray">
           Transcription History
         </p>
-        <button>
-          <QuestionIcon />
-        </button>
+        
       </div>
-      <div className="p-4 space-y-3">
+      <div className="p-3 space-y-3 max-h-[880px] overflow-y-auto scrollbar-hide">
         {transHistory.map((items) => (
           <div
             key={items.id}

@@ -12,17 +12,17 @@ const QuestionsHistory = () => {
           <QuestionIcon />
         </button>
       </div>
-      <div className="p-4 space-y-3">
-        {questionHistory.map((items) => (
-          <div
-            key={items.id}
-            className="p-3  rounded-lg border border-[#DCDCDC] bg-white"
-          >
-            <p className="text-xs font-dm-sans text-[#111111] leading-[16.8px]">
-              {items.id} .{items.question}
-            </p>
-          </div>
-        ))}
+      <div className="">
+        <ul className="p-3 space-y-3 bg-white">
+          {questionHistory.map((items) => (
+            <li
+              key={items.id}
+              className="text-xs font-dm-sans text-[#111111] leading-[16.8px] rounded-lg border border-[#DCDCDC] p-3 flex gap-[1px]"
+            >
+             <span>{items.id}.</span>{items.question}
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
