@@ -9,7 +9,7 @@ const TranscriptionsHistory = () => {
         </p>
         
       </div>
-      <div className="p-3 space-y-3 max-h-[880px] overflow-y-auto scrollbar-hide">
+      <div className="p-4 space-y-3 max-h-[880px] overflow-y-auto scrollbar-hide">
         {transHistory.map((items) => (
           <div
             key={items.id}

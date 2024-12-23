@@ -1,3 +1,4 @@
+import copyIcon from "../../../assets/images/copy-icon.svg";
 import { QuestionIcon } from "../../ui/svgs";
 
 const YourNotes = () => {
@@ -13,11 +14,24 @@ const YourNotes = () => {
       </div>
       <div className="p-4">
         <div className="p-4 bg-[#FAFAFA] rounded-lg border border-[#D7D7D7] min-h-[286px] flex flex-col justify-between">
-          <div>
-
+          <div className="space-y-4">
+            <p className="text-sm font-medium font-inter text-[#111111]">
+              WonderWorksAI, we provide simple and effective AI services to help
+              you in your professional journey.
+            </p>
+            <p className="text-sm font-medium font-inter text-[#111111]">
+              At WonderWorksAI, we provide simple and effective AI services to
+              help you in your professional journey
+            </p>
+            <p className="text-sm font-medium font-inter text-[#111111]">
+              WonderWorksAI, we provide simple and effective AI services to help
+              you in your professional journey
+            </p>
           </div>
-          <div>
-            
+          <div className="flex items-center justify-end">
+            <button>
+              <img src={copyIcon} alt="copyIcon" />
+            </button>
           </div>
         </div>
       </div>

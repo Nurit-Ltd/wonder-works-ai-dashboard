@@ -12,8 +12,8 @@ const QuestionsHistory = () => {
           <QuestionIcon />
         </button>
       </div>
-      <div className="">
-        <ul className="p-3 space-y-3 bg-white">
+      
+        <ul className="p-4 space-y-3 bg-white">
           {questionHistory.map((items) => (
             <li
               key={items.id}
@@ -23,7 +23,7 @@ const QuestionsHistory = () => {
             </li>
           ))}
         </ul>
-      </div>
+      
     </div>
   );
 };
