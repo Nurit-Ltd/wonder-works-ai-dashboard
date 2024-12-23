@@ -6,7 +6,7 @@ import {
 } from "../../../components/ui/dropdown-menu";
 import { DownArrow } from "../../../components/ui/svgs";
 import { Button } from "../../ui/button";
-import HelperTable from "./helper-table";
+import SmartHelperTableComplete from "./smart-helper-table-complete";
 import SmartHelperTableUpcoming from "./smart-helper-table-upcoming";
 
 const SmartInterviewHelperTable = () => {
@@ -84,7 +84,7 @@ const SmartInterviewHelperTable = () => {
       {/* Tab Content  */}
       <div>
         {activeTab === "upcoming" && <SmartHelperTableUpcoming />}
-        {activeTab === "completed" && <HelperTable />}
+        {activeTab === "completed" && <SmartHelperTableComplete /> }
       </div>
     </div>
   );
