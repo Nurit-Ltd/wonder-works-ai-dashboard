@@ -17,7 +17,7 @@ const QuestionsHistory = () => {
           {questionHistory.map((items) => (
             <li
               key={items.id}
-              className="text-xs font-dm-sans text-[#111111] leading-[16.8px] rounded-lg border border-[#DCDCDC] p-3 flex gap-[1px]"
+              className="text-xs font-dm-sans text-[#111111] leading-[16.8px] rounded-lg border border-[#DCDCDC] p-3 flex gap-[2px]"
             >
              <span>{items.id}.</span>{items.question}
             </li>
