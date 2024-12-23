@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { SmartHelperUpcoming } from "../../../data/smart-helper-upcoming.data";
+import { useSmartInterviewEdit } from "../../../hooks/use-smart-upcoming-edit";
 import { parseCustomDate } from "../../../lib/parse-custom-date";
+import SmartInterviewUpcomingModal from "../../shared/smart-edit-interview";
 import { AscendingIcon, PencilIcon, TrashIcon } from "../../ui/svgs";
 import {
   Table,
@@ -34,7 +36,7 @@ const StatusBadge = ({ status }) => {
 
 function SmartHelperTableUpcoming() {
   const [isAsc, setIsAsc] = useState(true);
-
+  const { openDialog } = useSmartInterviewEdit();
   const handleSort = () => {
     setIsAsc(!isAsc);
   };
@@ -83,6 +85,7 @@ function SmartHelperTableUpcoming() {
               <TableCell className="text-left flex gap-2.5">
                 <button
                   title="Action"
+                  onClick={openDialog}
                   className="w-8 h-8 rounded-complete flex items-center justify-center bg-alabaster cursor-pointer border border-alto"
                 >
                   <PencilIcon />
@@ -98,6 +101,8 @@ function SmartHelperTableUpcoming() {
           ))}
         </TableBody>
       </Table>
+      {/* modal here */}
+      <SmartInterviewUpcomingModal />
     </div>
   );
 }
