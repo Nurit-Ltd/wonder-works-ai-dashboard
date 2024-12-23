@@ -62,6 +62,7 @@ export default {
           "FoundersGrotesk-Bold",
         ],
         "dm-sans": ["DM Sans", "serif"],
+        inter: ["Inter", "serif"],
       },
       padding: {
         3.2: "13.5px",
