@@ -63,7 +63,7 @@ const Heading = () => {
                 AI-Powered Meeting Support
               </span>
               {!isMeetingSupportSubscribed && (
-                <span className="rounded-md border border-primary inline-flex gap-1 items-center justify-between shadow-primary-shadow px-2 py-1 gradient-bg text-xs">
+                <span className="rounded-md border border-primary inline-flex gap-1 items-center justify-between shadow-primary-shadow px-2 py-1 gradient-bg text-xs uppercase font-dm-sans">
                   <CrownIcon />
                   Pro
                 </span>
@@ -85,7 +85,7 @@ const Heading = () => {
                 Smart Interview Helper
               </span>
               {!isInterviewHelperSubscribed && (
-                <span className="rounded-md border border-primary inline-flex gap-1 items-center justify-between shadow-primary-shadow px-2 py-1 gradient-bg text-xs">
+                <span className="rounded-md border border-primary inline-flex gap-1 items-center justify-between shadow-primary-shadow px-2 py-1 gradient-bg text-xs uppercase font-dm-sans">
                   <CrownIcon />
                   Pro
                 </span>
