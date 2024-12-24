@@ -8,12 +8,11 @@ import {
   DropdownMenuTrigger,
 } from "../components/ui/dropdown-menu";
 import { DownArrow, UserIcon } from "../components/ui/svgs";
+import { routes } from "../constants/pathnames.constant";
 
 const menuItems = [
-  { label: "Profile", path: "/profile" },
-  { label: "Billing", path: "/billing" },
-  { label: "Team", path: "/team" },
-  { label: "Logout", path: "/sign-up" },
+  { label: "Settings", path: routes.settings },
+  { label: "Logout", path: routes.signup },
 ];
 
 const user = { name: "James Harden" };
@@ -47,7 +46,7 @@ const Navbar = () => {
             <DropdownMenuContent>
               <DropdownMenuLabel>My Account</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              {menuItems?.map((item, index) => (
+              {menuItems?.slice(0, 1).map((item, index) => (
                 <DropdownMenuItem
                   key={index}
                   to={item.path}
@@ -55,6 +54,16 @@ const Navbar = () => {
                   {item.label}
                 </DropdownMenuItem>
               ))}
+              <DropdownMenuItem
+                className="inline-flex items-center gap-2.5 text-danger"
+                to={menuItems[1].path}
+              >
+                <img
+                  src="/sign-out.svg"
+                  alt="sign-out"
+                />{" "}
+                {menuItems[1].label}
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>

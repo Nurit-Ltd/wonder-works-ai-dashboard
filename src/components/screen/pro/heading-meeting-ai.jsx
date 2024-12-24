@@ -1,8 +1,8 @@
-import { useReportHelper } from "../../../hooks/use-report-helper";
-import ReportHelper from "../../shared/report-helper";
+import { useAiPoweredMeetingSupport } from "../../../hooks/use-ai-powered-meeting-support";
+import AiPoweredMeetingSupport from "../../shared/ai-powered-meeting-support";
 
 const HeadingMeetingAssistant = () => {
-  const { openDialog } = useReportHelper();
+  const { openDialog } = useAiPoweredMeetingSupport();
   return (
     <div className=" flex items-center justify-between gap-4">
       <h2 className="text-dark text-[28px] font-medium leading-[120%]">
@@ -20,7 +20,7 @@ const HeadingMeetingAssistant = () => {
           </span>
         </button>
       </div>
-      <ReportHelper />
+      <AiPoweredMeetingSupport />
     </div>
   );
 };

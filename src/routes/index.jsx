@@ -2,7 +2,6 @@ import { createBrowserRouter } from "react-router-dom";
 import { routes } from "../constants/pathnames.constant";
 import RootLayout from "../layouts";
 import InterviewLayout from "../layouts/interview";
-import DashboardMainPro from "../pages/(pro-plan)/home";
 import InterviewHelperPage from "../pages/(pro-plan)/interview-helper";
 import InterviewMeetingInAction from "../pages/(pro-plan)/interview-meeing-in-action";
 import InterviewMeetingLoaded from "../pages/(pro-plan)/interview-meeting-loaded";
@@ -34,11 +33,7 @@ export const router = createBrowserRouter([
         path: routes.addRoleInterviewHelper,
         element: <AddRoleInterviewHelperPage />,
       },
-      // pro plan
-      {
-        path: routes.subscriptions,
-        element: <DashboardMainPro />,
-      },
+
       {
         path: routes.meetingAssistant,
         element: <MeetingAssistantPage />,

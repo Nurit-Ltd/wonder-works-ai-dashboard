@@ -6,13 +6,13 @@ const InterviewHelperPage = () => {
   const { selectedPlan } = useSubscription();
   return (
     <>
-      <section className="py-6">
+      <section>
         {selectedPlan === subscription_plan_names.smartInterviewHelper && (
           <SmartInterviewHelperTable />
         )}
 
         {selectedPlan === subscription_plan_names.bothPlan && (
-          <div>Both plans</div>
+          <SmartInterviewHelperTable />
         )}
         {selectedPlan === subscription_plan_names.aiMeetingSupport && (
           <MeetingHelperTable />

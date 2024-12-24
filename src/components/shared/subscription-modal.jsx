@@ -24,7 +24,7 @@ const SubscriptionModal = () => {
   const handleSubscribe = (planName) => {
     selectPlan(planName); // Update the selected plan in context
     closeDialog();
-    navigate(routes.subscriptions);
+    navigate(routes.home);
   };
 
   return (

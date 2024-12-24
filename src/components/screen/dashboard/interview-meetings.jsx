@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { useLocation } from "react-router-dom";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "../../../components/ui/dropdown-menu";
 import { ChatIcon, DownArrow } from "../../../components/ui/svgs";
+import { subscription_plan_names } from "../../../constants/subscription.constant";
+import { useSubscription } from "../../../context/subscriptions-context";
 import { useSubscriptionModal } from "../../../hooks/use-subscription-modal";
 import { cn } from "../../../lib/utils";
 import { Button } from "../../ui/button";
@@ -14,7 +15,7 @@ import InterviewMeetingsTable from "../pro/interview-meeting-table";
 const InterviewMeetings = () => {
   const [selectedStatus, setSelectedStatus] = useState("Status");
   const { openDialog } = useSubscriptionModal();
-  const pathname = useLocation().pathname;
+  const { selectedPlan } = useSubscription();
 
   const handleStatusChange = (status) => {
     setSelectedStatus(status);
@@ -24,14 +25,16 @@ const InterviewMeetings = () => {
     <div
       className={cn(
         "bg-white rounded-2xl border space-y-[84px] pb-[83px]",
-        pathname === "/pro" && "space-y-0 pb-0"
+        selectedPlan === subscription_plan_names.smartInterviewHelper &&
+          "space-y-0 pb-0"
       )}
     >
       {/* heading */}
       <div
         className={cn(
           "flex items-center justify-between gap-4 py-4 px-6",
-          pathname === "/pro" && "border-b"
+          selectedPlan === subscription_plan_names.smartInterviewHelper &&
+            "border-b"
         )}
       >
         <h2 className="text-cod-gray text-base font-semibold leading-[120%] font-dm-sans">
@@ -78,7 +81,7 @@ const InterviewMeetings = () => {
       </div>
 
       {/* pre upgrade plan showing this button */}
-      {pathname !== "/pro" && (
+      {selectedPlan === "" && (
         <div className="space-y-5 max-w-[262px] mx-auto">
           <div className="w-[70px] h-[70px] rounded-complete bg-primary-light flex items-center justify-center mx-auto">
             <ChatIcon className="text-primary" />
@@ -98,7 +101,9 @@ const InterviewMeetings = () => {
       )}
 
       {/* interviews meetings lists */}
-      {pathname === "/pro" && <InterviewMeetingsTable />}
+      {selectedPlan === subscription_plan_names.smartInterviewHelper && (
+        <InterviewMeetingsTable />
+      )}
     </div>
   );
 };

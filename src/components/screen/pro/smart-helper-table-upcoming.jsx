@@ -3,8 +3,6 @@ import { SmartHelperUpcoming } from "../../../data/smart-helper-upcoming.data";
 import { useDeleteInterviewUpcoming } from "../../../hooks/use-delete-interview-upcoming";
 import { useSmartInterviewEdit } from "../../../hooks/use-smart-upcoming-edit";
 import { parseCustomDate } from "../../../lib/parse-custom-date";
-import DeleteInterviewUpcomingModal from "../../shared/delete-interview-upcoming";
-import SmartInterviewUpcomingModal from "../../shared/smart-edit-interview";
 import { AscendingIcon, PencilIcon, TrashIcon } from "../../ui/svgs";
 import {
   Table,
@@ -73,14 +71,20 @@ function SmartHelperTableUpcoming() {
         </TableHeader>
         <TableBody>
           {sortedMeetings.map((meeting) => (
-            <TableRow key={meeting.id} className="even:bg-[#FBFBFB] border-0">
+            <TableRow
+              key={meeting.id}
+              className="even:bg-[#FBFBFB] border-0"
+            >
               <TableCell className="font-medium">{meeting.role}</TableCell>
               <TableCell>
                 <StatusBadge status={meeting.status} />
               </TableCell>
               <TableCell>
                 <div className="flex items-center gap-2">
-                  <img src={meeting.meet_src} alt="meet-src" />{" "}
+                  <img
+                    src={meeting.meet_src}
+                    alt="meet-src"
+                  />{" "}
                   {meeting.conference}
                 </div>
               </TableCell>
@@ -105,9 +109,6 @@ function SmartHelperTableUpcoming() {
           ))}
         </TableBody>
       </Table>
-      {/* modal here */}
-      <SmartInterviewUpcomingModal />
-      <DeleteInterviewUpcomingModal />
     </div>
   );
 }

@@ -1,5 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { routes } from "../../constants/pathnames.constant";
+import { useAiPoweredMeetingSupport } from "../../hooks/use-ai-powered-meeting-support";
+import { cn } from "../../lib/utils";
 import {
   AlertDialogCancel,
   AlertDialogContent,
@@ -7,19 +10,16 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "../../components/ui/alert-dialog";
-import { routes } from "../../constants/pathnames.constant";
-import { useReportHelper } from "../../hooks/use-report-helper";
-import { cn } from "../../lib/utils";
+} from "../ui/alert-dialog";
 import Select from "../ui/select";
 import { RedCrossIcon, UploadIcon } from "../ui/svgs";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import Modal from "./modal";
 import ScheduleMeeting from "./schedule-meeting";
 
-const ReportHelper = () => {
-  const { isDialogOpen, closeDialog } = useReportHelper();
-  const [title, setTitle] = useState("Meeting with XYZ Company");
+const AiPoweredMeetingSupport = () => {
+  const { isDialogOpen, closeDialog } = useAiPoweredMeetingSupport();
+  const [title, setTitle] = useState("");
   const [selectedOption, setSelectedOption] = useState("");
 
   const [activePlatform, setActivePlatform] = useState("meet");
@@ -56,7 +56,7 @@ const ReportHelper = () => {
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle className="text-dark text-2xl font-medium leading-[120%]">
-            Setup Interview Helper
+            AI-Powered Meeting Support
           </AlertDialogTitle>
           <AlertDialogDescription>
             <div className="max-h-[580px] overflow-hidden overflow-y-scroll scrollbar-hide">
@@ -72,7 +72,7 @@ const ReportHelper = () => {
                     type="text"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    className="w-full px-3 flex items-center py-4 bg-white border border-alto text-sm font-medium text-dark rounded-lg outline-none font-dm-sans"
+                    className="w-full px-3 flex items-center py-4 bg-alabaster border border-alto text-sm font-medium text-dark rounded-lg outline-none font-dm-sans"
                   />
                 </div>
                 <div className="space-y-3">
@@ -82,13 +82,7 @@ const ReportHelper = () => {
                   >
                     Agenda
                   </label>
-                  <textarea className="w-full h-[145px] px-3 flex items-center py-4 bg-white border border-alto text-sm font-medium text-dark rounded-lg outline-none font-dm-sans resize-none scrollbar-hide">
-                    Lorem ipsum dolor sit amet consectetur. Commodo ultrices sit
-                    turpis diam curabitur risus nullam suspendisse tincidunt.
-                    Massa id in sed aenean ut vitae. Vestibulum aliquam dictumst
-                    tortor est ut. Mauris in ut vel nisl gravida enim. et.
-                    dictumst nisl gravida enim.
-                  </textarea>
+                  <textarea className="w-full h-[145px] px-3 flex items-center py-4 bg-alabaster border border-alto text-sm font-medium text-dark rounded-lg outline-none font-dm-sans resize-none scrollbar-hide" />
                 </div>
                 <div className="space-y-3">
                   <label
@@ -97,13 +91,7 @@ const ReportHelper = () => {
                   >
                     Objectives
                   </label>
-                  <textarea className="w-full h-[145px] px-3 flex items-center py-4 bg-white border border-alto text-sm font-medium text-dark rounded-lg outline-none font-dm-sans resize-none scrollbar-hide">
-                    Lorem ipsum dolor sit amet consectetur. Commodo ultrices sit
-                    turpis diam curabitur risus nullam suspendisse tincidunt.
-                    Massa id in sed aenean ut vitae. Vestibulum aliquam dictumst
-                    tortor est ut. Mauris in ut vel nisl gravida enim. et.
-                    dictumst nisl gravida enim.
-                  </textarea>
+                  <textarea className="w-full h-[145px] px-3 flex items-center py-4 bg-alabaster border border-alto text-sm font-medium text-dark rounded-lg outline-none font-dm-sans resize-none scrollbar-hide" />
                 </div>
                 <div className="space-y-3">
                   <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-dm-sans">
@@ -257,4 +245,4 @@ const ReportHelper = () => {
   );
 };
 
-export default ReportHelper;
+export default AiPoweredMeetingSupport;

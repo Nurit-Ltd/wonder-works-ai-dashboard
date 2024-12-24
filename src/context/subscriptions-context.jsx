@@ -1,18 +1,13 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useState } from "react";
-import {
-  billingCycles,
-  subscription_plan_names,
-} from "../constants/subscription.constant";
+import { billingCycles } from "../constants/subscription.constant";
 
 // Create the context
 const SubscriptionContext = createContext();
 
 // Context Provider
 export const SubscriptionProvider = ({ children }) => {
-  const [selectedPlan, setSelectedPlan] = useState(
-    subscription_plan_names.bothPlan
-  );
+  const [selectedPlan, setSelectedPlan] = useState("");
   const [billingCycle, setBillingCycle] = useState(billingCycles.monthly);
 
   // Function to handle plan selection

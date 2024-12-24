@@ -12,15 +12,15 @@ import {
 } from "../../../components/ui/svgs";
 import { subscription_plan_names } from "../../../constants/subscription.constant";
 import { useSubscription } from "../../../context/subscriptions-context";
-import { useReportHelper } from "../../../hooks/use-report-helper";
+import { useAiPoweredMeetingSupport } from "../../../hooks/use-ai-powered-meeting-support";
 import { useSetupInterviewHelper } from "../../../hooks/use-setup-interview-helper";
 import { useSubscriptionModal } from "../../../hooks/use-subscription-modal";
-import ReportHelper from "../../shared/report-helper";
+import AiPoweredMeetingSupport from "../../shared/ai-powered-meeting-support";
 import SetupInterviewHelper from "../../shared/setup-interview-helper";
 
 const Heading = () => {
   const { openDialog } = useSetupInterviewHelper();
-  const { openDialog: openAIMeetingDialog } = useReportHelper();
+  const { openDialog: openAIMeetingDialog } = useAiPoweredMeetingSupport();
   const { openDialog: openSubscriptionDialog } = useSubscriptionModal();
   const { selectedPlan } = useSubscription();
   const user = { name: "James Harden" };
@@ -63,7 +63,7 @@ const Heading = () => {
                 AI-Powered Meeting Support
               </span>
               {!isMeetingSupportSubscribed && (
-                <span className="rounded-md border border-primary inline-flex gap-1 items-center justify-between shadow-primary-shadow px-2 py-1 gradient-bg text-xs">
+                <span className="rounded-md border border-primary inline-flex gap-1 items-center justify-between shadow-primary-shadow px-2 py-1 gradient-bg text-xs uppercase font-dm-sans">
                   <CrownIcon />
                   Pro
                 </span>
@@ -85,7 +85,7 @@ const Heading = () => {
                 Smart Interview Helper
               </span>
               {!isInterviewHelperSubscribed && (
-                <span className="rounded-md border border-primary inline-flex gap-1 items-center justify-between shadow-primary-shadow px-2 py-1 gradient-bg text-xs">
+                <span className="rounded-md border border-primary inline-flex gap-1 items-center justify-between shadow-primary-shadow px-2 py-1 gradient-bg text-xs uppercase font-dm-sans">
                   <CrownIcon />
                   Pro
                 </span>
@@ -97,7 +97,7 @@ const Heading = () => {
 
       {/* Setup Interview Helper */}
       <SetupInterviewHelper />
-      <ReportHelper />
+      <AiPoweredMeetingSupport />
     </div>
   );
 };
