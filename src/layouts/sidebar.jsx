@@ -7,8 +7,8 @@ import {
   HomeIcon,
   UserIcon,
 } from "../components/ui/svgs";
-import { routes } from "../config/pathnames.config";
-import { subscription_plan_names } from "../config/subscription.config";
+import { routes } from "../constants/pathnames.constant";
+import { subscription_plan_names } from "../constants/subscription.constant";
 import { useSubscription } from "../context/subscriptions-context";
 import { profileItems, sidebarItems } from "../data/sidebar.data";
 import { useSubscriptionModal } from "../hooks/use-subscription-modal";

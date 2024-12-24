@@ -1,4 +1,4 @@
-import { subscription_plan_names } from "../config/subscription.config";
+import { subscription_plan_names } from "../constants/subscription.constant";
 
 export const subscriptions = [
   {

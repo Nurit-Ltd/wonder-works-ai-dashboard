@@ -4,7 +4,7 @@ import {
   MeetingIcon,
   SupportIcon,
 } from "../components/ui/svgs";
-import { routes } from "../config/pathnames.config";
+import { routes } from "../constants/pathnames.constant";
 
 export const profileItems = [
   { to: routes.role, label: "Your Role" },

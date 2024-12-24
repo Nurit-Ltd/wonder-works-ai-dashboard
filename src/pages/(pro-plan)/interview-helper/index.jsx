@@ -1,6 +1,6 @@
 import MeetingHelperTable from "../../../components/screen/pro/meeting-helper-table";
 import SmartInterviewHelperTable from "../../../components/screen/pro/smart-interview-helper";
-import { subscription_plan_names } from "../../../config/subscription.config";
+import { subscription_plan_names } from "../../../constants/subscription.constant";
 import { useSubscription } from "../../../context/subscriptions-context";
 const InterviewHelperPage = () => {
   const { selectedPlan } = useSubscription();

@@ -10,7 +10,7 @@ import {
   DownArrow,
   MeetingSystemIcon,
 } from "../../../components/ui/svgs";
-import { subscription_plan_names } from "../../../config/subscription.config";
+import { subscription_plan_names } from "../../../constants/subscription.constant";
 import { useSubscription } from "../../../context/subscriptions-context";
 import { useReportHelper } from "../../../hooks/use-report-helper";
 import { useSetupInterviewHelper } from "../../../hooks/use-setup-interview-helper";

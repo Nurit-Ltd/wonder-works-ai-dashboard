@@ -7,7 +7,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "../../components/ui/alert-dialog";
-import { routes } from "../../config/pathnames.config";
+import { routes } from "../../constants/pathnames.constant";
 import { useEndSession } from "../../hooks/use-end-session";
 import { Button } from "../ui/button";
 import Modal from "./modal";
