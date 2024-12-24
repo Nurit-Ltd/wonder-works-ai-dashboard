@@ -45,7 +45,7 @@ const EndSessionModal = () => {
                   Cancel
                 </Button>
                 <Button
-                  onClick={() => navigate(routes.subscriptions)}
+                  onClick={() => navigate(routes.home)}
                   className="border border-danger rounded-lg font-dm-sans h-full  !px-8 !py-3 text-white w-full bg-danger hover:bg-red-500"
                 >
                   End Now
