@@ -55,7 +55,7 @@ const Navbar = () => {
                 </DropdownMenuItem>
               ))}
               <DropdownMenuItem
-                className="inline-flex items-center gap-2.5 text-danger"
+                className="inline-flex items-center gap-2.5 !text-danger"
                 to={menuItems[1].path}
               >
                 <img
