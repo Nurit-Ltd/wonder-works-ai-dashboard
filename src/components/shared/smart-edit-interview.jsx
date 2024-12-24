@@ -9,7 +9,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "../../components/ui/alert-dialog";
-import { routes } from "../../config/pathnames.config";
+import { routes } from "../../constants/pathnames.constant";
 import { useSmartInterviewEdit } from "../../hooks/use-smart-upcoming-edit";
 import { cn } from "../../lib/utils";
 import Select from "../ui/select";
@@ -23,7 +23,7 @@ const SmartInterviewUpcomingModal = () => {
   const [selectedOption, setSelectedOption] = useState("");
   const [activePlatform, setActivePlatform] = useState("meet");
   const navigate = useNavigate();
- 
+
   const options = [
     { id: 1, name: "Developer" },
     { id: 2, name: "Designer" },
@@ -38,7 +38,10 @@ const SmartInterviewUpcomingModal = () => {
   ];
 
   return (
-    <Modal isDialogOpen={isDialogOpen} closeDialog={closeDialog}>
+    <Modal
+      isDialogOpen={isDialogOpen}
+      closeDialog={closeDialog}
+    >
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle className="text-dark text-2xl font-medium leading-[120%]">
@@ -75,12 +78,21 @@ const SmartInterviewUpcomingModal = () => {
                 <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-dm-sans">
                   Start at
                 </h4>
-                <Tabs defaultValue="immediately" className="w-full">
+                <Tabs
+                  defaultValue="immediately"
+                  className="w-full"
+                >
                   <TabsList className="w-full">
-                    <TabsTrigger className="w-full" value="immediately">
+                    <TabsTrigger
+                      className="w-full"
+                      value="immediately"
+                    >
                       Immediately
                     </TabsTrigger>
-                    <TabsTrigger className="w-full" value="schedule">
+                    <TabsTrigger
+                      className="w-full"
+                      value="schedule"
+                    >
                       Schedule
                     </TabsTrigger>
                   </TabsList>
@@ -104,7 +116,11 @@ const SmartInterviewUpcomingModal = () => {
                       activePlatform === "meet" && "border-[#232323] bg-white"
                     )}
                   >
-                    <img className="w-8 h-8" src="/meet.svg" alt="meet" />
+                    <img
+                      className="w-8 h-8"
+                      src="/meet.svg"
+                      alt="meet"
+                    />
                   </button>{" "}
                   <button
                     onClick={() => setActivePlatform("zoom")}
@@ -113,7 +129,11 @@ const SmartInterviewUpcomingModal = () => {
                       activePlatform === "zoom" && "border-[#232323] bg-white"
                     )}
                   >
-                    <img className="w-8 h-8" src="/zoom.svg" alt="zoom" />
+                    <img
+                      className="w-8 h-8"
+                      src="/zoom.svg"
+                      alt="zoom"
+                    />
                   </button>{" "}
                   <button
                     onClick={() => setActivePlatform("teams")}
@@ -122,7 +142,11 @@ const SmartInterviewUpcomingModal = () => {
                       activePlatform === "teams" && "border-[#232323] bg-white"
                     )}
                   >
-                    <img className="w-8 h-8" src="/teams.svg" alt="teams" />
+                    <img
+                      className="w-8 h-8"
+                      src="/teams.svg"
+                      alt="teams"
+                    />
                   </button>
                 </div>
               </div>

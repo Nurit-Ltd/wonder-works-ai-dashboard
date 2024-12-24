@@ -1,5 +1,5 @@
 import { createBrowserRouter } from "react-router-dom";
-import { routes } from "../config/pathnames.config";
+import { routes } from "../constants/pathnames.constant";
 import RootLayout from "../layouts";
 import InterviewLayout from "../layouts/interview";
 import DashboardMainPro from "../pages/(pro-plan)/home";

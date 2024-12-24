@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { LeftArrow } from "../../components/ui/svgs";
-import { routes } from "../../config/pathnames.config";
+import { routes } from "../../constants/pathnames.constant";
 
 const ErrorPage = () => {
   const navigate = useNavigate();

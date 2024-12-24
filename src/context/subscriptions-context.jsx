@@ -3,7 +3,7 @@ import { createContext, useContext, useState } from "react";
 import {
   billingCycles,
   subscription_plan_names,
-} from "../config/subscription.config";
+} from "../constants/subscription.constant";
 
 // Create the context
 const SubscriptionContext = createContext();

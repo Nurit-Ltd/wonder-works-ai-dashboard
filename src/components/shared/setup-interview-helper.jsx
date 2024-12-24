@@ -10,7 +10,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "../../components/ui/alert-dialog";
-import { routes } from "../../config/pathnames.config";
+import { routes } from "../../constants/pathnames.constant";
 import { useSetupInterviewHelper } from "../../hooks/use-setup-interview-helper";
 import { cn } from "../../lib/utils";
 import Select from "../ui/select";

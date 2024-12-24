@@ -3,7 +3,7 @@ import InterviewMeetings from "../../../components/screen/dashboard/interview-me
 import InterViewProcessSliderText from "../../../components/screen/dashboard/interview-slider-text";
 import Notification from "../../../components/screen/dashboard/notification";
 import MeetingAssistantTable from "../../../components/screen/pro/meeting-assistant-table";
-import { subscription_plan_names } from "../../../config/subscription.config";
+import { subscription_plan_names } from "../../../constants/subscription.constant";
 import { useSubscription } from "../../../context/subscriptions-context";
 
 const DashboardMainPro = () => {

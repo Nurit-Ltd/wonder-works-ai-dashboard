@@ -7,7 +7,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "../../components/ui/alert-dialog";
-import { routes } from "../../config/pathnames.config";
+import { routes } from "../../constants/pathnames.constant";
 import { useSubscription } from "../../context/subscriptions-context";
 import { subscriptions } from "../../data/subscriptions.data";
 import { useSubscriptionModal } from "../../hooks/use-subscription-modal";

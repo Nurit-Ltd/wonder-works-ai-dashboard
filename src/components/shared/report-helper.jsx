@@ -8,7 +8,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "../../components/ui/alert-dialog";
-import { routes } from "../../config/pathnames.config";
+import { routes } from "../../constants/pathnames.constant";
 import { useReportHelper } from "../../hooks/use-report-helper";
 import { cn } from "../../lib/utils";
 import Select from "../ui/select";

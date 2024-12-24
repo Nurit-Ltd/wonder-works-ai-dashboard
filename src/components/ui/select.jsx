@@ -1,7 +1,7 @@
 import { ChevronDown, Plus } from "lucide-react"; // Import Lucide icons
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { routes } from "../../config/pathnames.config";
+import { routes } from "../../constants/pathnames.constant";
 import { Input } from "./input";
 
 const Select = ({ options = [], onChange, value, placeholder }) => {

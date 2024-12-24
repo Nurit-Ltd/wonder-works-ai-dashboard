@@ -5,7 +5,7 @@ import SuggestedResponse from "../../../components/screen/interview-session/sugg
 import Tips from "../../../components/screen/interview-session/tips";
 import { Button } from "../../../components/ui/button";
 import { InfoQuesIcon } from "../../../components/ui/svgs";
-import { routes } from "../../../config/pathnames.config";
+import { routes } from "../../../constants/pathnames.constant";
 
 const InterviewMeetingLoaded = () => {
   const navigate = useNavigate();
