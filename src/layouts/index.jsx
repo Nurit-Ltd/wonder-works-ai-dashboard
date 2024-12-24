@@ -1,4 +1,5 @@
 import { Outlet } from "react-router-dom";
+import SubscriptionModal from "../components/shared/subscription-modal";
 import Navbar from "./navbar";
 import Sidebar from "./sidebar";
 
@@ -14,6 +15,7 @@ const RootLayout = () => {
           <Outlet />
         </section>
       </div>
+      <SubscriptionModal />
     </>
   );
 };
