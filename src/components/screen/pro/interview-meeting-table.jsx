@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { meetings } from "../../../data/meetings.data";
+import { useDeleteInterviewUpcoming } from "../../../hooks/use-delete-interview-upcoming";
+import { useSmartInterviewEdit } from "../../../hooks/use-smart-upcoming-edit";
 import { parseCustomDate } from "../../../lib/parse-custom-date";
 import { AscendingIcon, PencilIcon, TrashIcon } from "../../ui/svgs";
 import {
@@ -36,6 +38,8 @@ const StatusBadge = ({ status }) => {
 
 function InterviewMeetingsTable() {
   const [isAsc, setIsAsc] = useState(true); // State to toggle between asc and desc
+  const { openDialog } = useSmartInterviewEdit();
+  const { openDeUpDialog } = useDeleteInterviewUpcoming();
 
   // Function to handle sorting of schedule
   const handleSort = () => {
@@ -91,12 +95,14 @@ function InterviewMeetingsTable() {
               <TableCell>{meeting.schedule}</TableCell>
               <TableCell className="text-right flex justify-end gap-2.5">
                 <button
+                  onClick={openDialog}
                   title="Edit"
                   className="w-8 h-8 rounded-complete flex items-center justify-center border border-[#D7D7D7] bg-alabaster cursor-pointer"
                 >
                   <PencilIcon />
                 </button>
                 <button
+                  onClick={openDeUpDialog}
                   title="Delete"
                   className="w-8 h-8 rounded-complete flex items-center justify-center border border-[#D7D7D7] bg-alabaster cursor-pointer"
                 >

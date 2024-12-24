@@ -2,6 +2,9 @@ import { Outlet } from "react-router-dom";
 import SubscriptionModal from "../components/shared/subscription-modal";
 import Navbar from "./navbar";
 import Sidebar from "./sidebar";
+import SetupInterviewHelper from "../components/shared/setup-interview-helper";
+import SmartInterviewUpcomingModal from "../components/shared/smart-edit-interview";
+import DeleteInterviewUpcomingModal from "../components/shared/delete-interview-upcoming";
 
 const RootLayout = () => {
   return (
@@ -16,6 +19,9 @@ const RootLayout = () => {
         </section>
       </div>
       <SubscriptionModal />
+      <SetupInterviewHelper />
+      <SmartInterviewUpcomingModal />
+      <DeleteInterviewUpcomingModal />
     </>
   );
 };

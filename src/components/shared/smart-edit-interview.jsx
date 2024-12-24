@@ -45,7 +45,7 @@ const SmartInterviewUpcomingModal = () => {
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle className="text-dark text-2xl font-medium leading-[120%]">
-            Edit Interview
+            Edit Interview Helper
           </AlertDialogTitle>
           <AlertDialogDescription>
             <div className="space-y-8">
