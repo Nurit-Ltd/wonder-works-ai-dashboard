@@ -10,18 +10,30 @@ import {
   DownArrow,
   MeetingSystemIcon,
 } from "../../../components/ui/svgs";
+import { subscription_plan_names } from "../../../config/subscription.config";
+import { useSubscription } from "../../../context/subscriptions-context";
 import { useReportHelper } from "../../../hooks/use-report-helper";
 import { useSetupInterviewHelper } from "../../../hooks/use-setup-interview-helper";
+import { useSubscriptionModal } from "../../../hooks/use-subscription-modal";
 import ReportHelper from "../../shared/report-helper";
 import SetupInterviewHelper from "../../shared/setup-interview-helper";
 
 const Heading = () => {
   const { openDialog } = useSetupInterviewHelper();
   const { openDialog: openAIMeetingDialog } = useReportHelper();
+  const { openDialog: openSubscriptionDialog } = useSubscriptionModal();
+  const { selectedPlan } = useSubscription();
   const user = { name: "James Harden" };
 
+  const isMeetingSupportSubscribed =
+    selectedPlan === subscription_plan_names.aiMeetingSupport ||
+    selectedPlan === subscription_plan_names.bothPlan;
+  const isInterviewHelperSubscribed =
+    selectedPlan === subscription_plan_names.smartInterviewHelper ||
+    selectedPlan === subscription_plan_names.bothPlan;
+
   return (
-    <div className=" flex items-center justify-between gap-4">
+    <div className="flex items-center justify-between gap-4">
       <h2 className="text-dark text-[28px] font-medium leading-[120%]">
         Hello, {user?.name || "Guest"}
       </h2>
@@ -36,32 +48,48 @@ const Heading = () => {
           </DropdownMenuTrigger>
           <DropdownMenuContent className="!right-0 w-[305px] p-2 rounded-lg border border-[#D7D7D7] shadow-primary-shadow space-y-2">
             <Button
-              onClick={openAIMeetingDialog}
-              className="w-full border-none text-dark text-xs flex items-center justify-between"
+              onClick={
+                !isMeetingSupportSubscribed
+                  ? openSubscriptionDialog
+                  : openAIMeetingDialog
+              }
+              className={`w-full border-none text-dark text-xs flex items-center justify-between ${
+                isMeetingSupportSubscribed ? "" : "cursor-pointer"
+              }`}
               variant="outline"
             >
               <span className="inline-flex items-center gap-2">
                 <MeetingSystemIcon className="-mt-1" />
                 AI-Powered Meeting Support
               </span>
-              <span className="rounded-md border border-primary inline-flex gap-1 items-center justify-between shadow-primary-shadow px-2 py-1 gradient-bg text-xs">
-                <CrownIcon />
-                Pro
-              </span>
-            </Button>{" "}
+              {!isMeetingSupportSubscribed && (
+                <span className="rounded-md border border-primary inline-flex gap-1 items-center justify-between shadow-primary-shadow px-2 py-1 gradient-bg text-xs">
+                  <CrownIcon />
+                  Pro
+                </span>
+              )}
+            </Button>
             <Button
-              onClick={openDialog}
-              className="w-full border-none text-dark text-xs flex items-center justify-between"
+              onClick={
+                !isInterviewHelperSubscribed
+                  ? openSubscriptionDialog
+                  : openDialog
+              }
+              className={`w-full border-none text-dark text-xs flex items-center justify-between ${
+                isInterviewHelperSubscribed ? "" : "cursor-pointer"
+              }`}
               variant="outline"
             >
               <span className="inline-flex items-center gap-2">
                 <ChatIcon className="-mt-1" />
                 Smart Interview Helper
               </span>
-              <span className="rounded-md border border-primary inline-flex gap-1 items-center justify-between shadow-primary-shadow px-2 py-1 gradient-bg text-xs">
-                <CrownIcon />
-                Pro
-              </span>
+              {!isInterviewHelperSubscribed && (
+                <span className="rounded-md border border-primary inline-flex gap-1 items-center justify-between shadow-primary-shadow px-2 py-1 gradient-bg text-xs">
+                  <CrownIcon />
+                  Pro
+                </span>
+              )}
             </Button>
           </DropdownMenuContent>
         </DropdownMenu>

@@ -1,5 +1,4 @@
 import { useNotificationModal } from "../../../hooks/use-notification-modal";
-import NotificationModal from "../../shared/notifications-modal";
 import { NotificationIcon } from "../../ui/svgs";
 
 // Generate Fake Data (with unique IDs)
@@ -48,7 +47,6 @@ const Notification = () => {
           </div>
         ))}
       </div>
-      <NotificationModal />
     </div>
   );
 };
