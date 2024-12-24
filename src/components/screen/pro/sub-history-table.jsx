@@ -12,16 +12,16 @@ import {
 const StatusBadge = ({ status }) => {
   const statusColors = {
     Active:
-      "bg-[#F1F6FF] border border-[#3E80FB] rounded-full px-3 py-1.5 text-[#3E80FB] font-dm-sans text-xs",
+      "bg-[#F1F6FF] border border-[#3E80FB] rounded-full px-3 py-1.5 text-[#3E80FB] font-inter text-xs",
     Expired:
-      "bg-[#FFFBF0] border border-[#E7B43B] rounded-full px-3 py-1.5 text-[#E7B43B] font-dm-sans text-xs",
+      "bg-[#FFFBF0] border border-[#E7B43B] rounded-full px-3 py-1.5 text-[#E7B43B] font-inter text-xs",
   };
 
   return (
     <span
-      className={`px-3 py-1 rounded-full text-xs font-semibold ${
+      className={`px-3 py-1 rounded-full text-xs font-inter ${
         statusColors[status] ||
-        "bg-[#FFFBF0] border border-[#E7B43B] rounded-full px-3 py-1.5 text-[#E7B43B] font-dm-sans text-xs"
+        "bg-[#FFFBF0] border border-[#E7B43B] rounded-full px-3 py-1.5 text-[#E7B43B] font-inter text-xs"
       }`}
     >
       {status}

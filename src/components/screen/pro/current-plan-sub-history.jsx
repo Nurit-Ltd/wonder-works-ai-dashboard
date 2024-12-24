@@ -17,7 +17,7 @@ const CurrentPlanSubHistory = () => {
               <CrownPinkIcon />
             </div>
             <div className="space-y-1">
-              <p className="text-sm font-medium font-dm-sans text-cod-gray">
+              <p className="text-sm font-dm-sans text-cod-gray">
                 Pro Plan
               </p>
               <p className="text-xs font-medium font-dm-sans text-[#8F8F8F]">
