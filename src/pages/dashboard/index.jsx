@@ -1,3 +1,4 @@
+import BothPlanTables from "../../components/screen/dashboard/both-plan-tables";
 import Heading from "../../components/screen/dashboard/heading";
 import InterviewMeetings from "../../components/screen/dashboard/interview-meetings";
 import InterViewProcessSliderText from "../../components/screen/dashboard/interview-slider-text";
@@ -36,9 +37,9 @@ const DashboardMain = () => {
         {selectedPlan === subscription_plan_names.aiMeetingSupport && (
           <MeetingAssistantTable title="Meeting Agenda" />
         )}
-       {/*  {selectedPlan === subscription_plan_names.bothPlan && (
-          <InterviewMeetings />
-        )} */}
+        {selectedPlan === subscription_plan_names.bothPlan && (
+          <BothPlanTables />
+        )}
 
         {/* modal subscription plan */}
         <SubscriptionModal />
