@@ -2,6 +2,7 @@ import Heading from "../../components/screen/dashboard/heading";
 import InterviewMeetings from "../../components/screen/dashboard/interview-meetings";
 import InterViewProcessSliderText from "../../components/screen/dashboard/interview-slider-text";
 import Notification from "../../components/screen/dashboard/notification";
+import NotificationModal from "../../components/shared/notifications-modal";
 import SubscriptionModal from "../../components/shared/subscription-modal";
 
 const DashboardMain = () => {
@@ -17,6 +18,7 @@ const DashboardMain = () => {
           </div>
           <div className="hidden lg:block max-w-[330px] w-full">
             <Notification />
+            <NotificationModal />
           </div>
         </div>
       </section>
