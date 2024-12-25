@@ -14,7 +14,10 @@ const AddRoleModal = () => {
   const { isDialogOpen, closeDialog } = useAddRole();
 
   return (
-    <Modal isDialogOpen={isDialogOpen} closeDialog={closeDialog}>
+    <Modal
+      isDialogOpen={isDialogOpen}
+      closeDialog={closeDialog}
+    >
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle className="text-dark text-2xl !text-center font-medium leading-[120%]">
@@ -54,6 +57,7 @@ const AddRoleModal = () => {
                   className="bg-alabaster border p-4 focus:outline-none placeholder:text-[#A1A1A1] border-alto rounded-lg w-full resize-none"
                 />
                 <button
+                  onClick={closeDialog}
                   type="button"
                   className="w-full inline-flex justify-center bg-secondary-gradient hover:bg-hover-secondary-gradient text-white py-3 px-8 rounded-lg"
                 >

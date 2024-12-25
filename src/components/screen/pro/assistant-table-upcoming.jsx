@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { assistantUpcoming } from "../../../data/assistant-upcoming.data";
+import { useAiPoweredMeetingSupportEdit } from "../../../hooks/use-ai-powered-meeting-edit";
+import { useDeleteAiPoweredMeeting } from "../../../hooks/use-delete-ai-powered-meeting";
 import { parseCustomDate } from "../../../lib/parse-custom-date";
 import {
   AscendingIcon,
@@ -40,6 +42,8 @@ const StatusBadge = ({ status }) => {
 };
 
 function AssistantTableUpcoming() {
+  const { openDialog } = useAiPoweredMeetingSupportEdit();
+  const { openDeUpDialog } = useDeleteAiPoweredMeeting();
   const [isAsc, setIsAsc] = useState(true);
 
   const handleSort = () => {
@@ -57,26 +61,71 @@ function AssistantTableUpcoming() {
   const getActions = (index) => {
     const actionsByIndex = {
       0: [
-        { icon: <RocketIcon />, borderColor: "border-alto" },
-        { icon: <PencilIcon />, borderColor: "border-alto" },
-        { icon: <TrashIcon />, borderColor: "border-alto" },
+        {
+          icon: <RocketIcon />,
+          borderColor: "border-alto",
+          actionType: "other",
+        },
+        {
+          icon: <PencilIcon />,
+          borderColor: "border-alto",
+          actionType: "edit",
+        },
+        {
+          icon: <TrashIcon />,
+          borderColor: "border-alto",
+          actionType: "delete",
+        },
       ],
-
       1: [
-        { icon: <SignInIcon />, borderColor: "border-alto" },
-        { icon: <PhoneSlashIcon />, borderColor: "border-danger" },
+        {
+          icon: <SignInIcon />,
+          borderColor: "border-alto",
+          actionType: "other",
+        },
+        {
+          icon: <PhoneSlashIcon />,
+          borderColor: "border-danger",
+          actionType: "other",
+        },
       ],
       2: [
-        { icon: <SignInIcon />, borderColor: "border-alto" },
-        { icon: <PhoneSlashIcon />, borderColor: "border-danger" },
+        {
+          icon: <SignInIcon />,
+          borderColor: "border-alto",
+          actionType: "other",
+        },
+        {
+          icon: <PhoneSlashIcon />,
+          borderColor: "border-danger",
+          actionType: "other",
+        },
       ],
       3: [
-        { icon: <SignInIcon />, borderColor: "border-alto" },
-        { icon: <PhoneSlashIcon />, borderColor: "border-danger" },
+        {
+          icon: <SignInIcon />,
+          borderColor: "border-alto",
+          actionType: "other",
+        },
+        {
+          icon: <PhoneSlashIcon />,
+          borderColor: "border-danger",
+          actionType: "other",
+        },
       ],
     };
 
     return actionsByIndex[index] || [];
+  };
+
+  // Dynamic handler for actions
+  const handleActionClick = (actionType) => {
+    if (actionType === "edit") {
+      openDialog();
+    }
+    if (actionType === "delete") {
+      openDeUpDialog();
+    }
   };
 
   return (
@@ -124,6 +173,7 @@ function AssistantTableUpcoming() {
                   <button
                     key={idx}
                     title="Action"
+                    onClick={() => handleActionClick(action.actionType)} // Dynamically handle onClick
                     className={`w-8 h-8 rounded-complete flex items-center justify-center bg-alabaster cursor-pointer border ${action.borderColor}`}
                   >
                     {action.icon}

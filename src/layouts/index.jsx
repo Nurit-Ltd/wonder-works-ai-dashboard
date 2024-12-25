@@ -1,10 +1,12 @@
 import { Outlet } from "react-router-dom";
+import AiPoweredMeetingSupportEditModal from "../components/shared/ai-powered-meeting-edit";
+import DeleteAiPoweredMeetingModal from "../components/shared/delete-ai-powered-meeting";
+import DeleteInterviewUpcomingModal from "../components/shared/delete-interview-upcoming";
+import SetupInterviewHelper from "../components/shared/setup-interview-helper";
+import SmartInterviewUpcomingModal from "../components/shared/smart-edit-interview";
 import SubscriptionModal from "../components/shared/subscription-modal";
 import Navbar from "./navbar";
 import Sidebar from "./sidebar";
-import SetupInterviewHelper from "../components/shared/setup-interview-helper";
-import SmartInterviewUpcomingModal from "../components/shared/smart-edit-interview";
-import DeleteInterviewUpcomingModal from "../components/shared/delete-interview-upcoming";
 
 const RootLayout = () => {
   return (
@@ -22,6 +24,8 @@ const RootLayout = () => {
       <SetupInterviewHelper />
       <SmartInterviewUpcomingModal />
       <DeleteInterviewUpcomingModal />
+      <AiPoweredMeetingSupportEditModal />
+      <DeleteAiPoweredMeetingModal />
     </>
   );
 };

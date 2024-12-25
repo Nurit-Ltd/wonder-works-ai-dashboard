@@ -9,12 +9,15 @@ import {
 import { useInterviewSessionSettings } from "../../hooks/use-interview-session-settings";
 import Modal from "./modal";
 
+import { subscription_plan_names } from "../../constants/subscription.constant";
+import { useSubscription } from "../../context/subscriptions-context";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import GeneralSettings from "./general-settings";
-import Permission from "./Permission";
+import Permission from "./permission";
 
 const SessionSettingsModal = () => {
   const { isDialogOpen, closeDialog } = useInterviewSessionSettings();
+  const { selectedPlan } = useSubscription();
 
   return (
     <Modal
@@ -28,17 +31,38 @@ const SessionSettingsModal = () => {
           </AlertDialogTitle>
           <AlertDialogDescription>
             <div className="space-y-8">
-              <Tabs defaultValue="general-settings">
-                <TabsList>
-                  <TabsTrigger value="general-settings">
-                    General Settings
-                  </TabsTrigger>
-                  <TabsTrigger value="Permission">Permission</TabsTrigger>
-                </TabsList>
-                <TabsContent value="general-settings">
-                  <GeneralSettings />
-                </TabsContent>
-                <TabsContent value="Permission">
+              <Tabs
+                defaultValue={
+                  selectedPlan === subscription_plan_names.aiMeetingSupport ||
+                  selectedPlan === subscription_plan_names.bothPlan
+                    ? "general-settings"
+                    : "permission"
+                }
+              >
+                {selectedPlan === subscription_plan_names.aiMeetingSupport ||
+                selectedPlan === subscription_plan_names.bothPlan ? (
+                  <TabsList className="w-full">
+                    <TabsTrigger
+                      className="w-full"
+                      value="general-settings"
+                    >
+                      General Settings
+                    </TabsTrigger>
+                    <TabsTrigger
+                      className="w-full"
+                      value="permission"
+                    >
+                      Permission
+                    </TabsTrigger>
+                  </TabsList>
+                ) : null}
+                {selectedPlan === subscription_plan_names.aiMeetingSupport ||
+                selectedPlan === subscription_plan_names.bothPlan ? (
+                  <TabsContent value="general-settings">
+                    <GeneralSettings />
+                  </TabsContent>
+                ) : null}
+                <TabsContent value="permission">
                   <Permission />
                 </TabsContent>{" "}
               </Tabs>

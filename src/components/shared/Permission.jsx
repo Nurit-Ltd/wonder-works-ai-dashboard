@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { cn } from "../../lib/utils";
-import { UserSoundIcon, VideoCameraIcon } from "../ui/svgs";
+import { UserSoundIcon } from "../ui/svgs";
+// VideoCameraIcon
 
 const Permission = () => {
   const [audioEnabled, setAudioEnabled] = useState(false);
-  const [videoEnabled, setVideoEnabled] = useState(true);
+  // const [videoEnabled, setVideoEnabled] = useState(true);
   const [audioLoading, setAudioLoading] = useState(false);
-  const [videoLoading, setVideoLoading] = useState(false);
+  // const [videoLoading, setVideoLoading] = useState(false);
 
   const toggleAudio = () => {
     setAudioLoading(true);
@@ -16,13 +17,13 @@ const Permission = () => {
     }, 1500);
   };
 
-  const toggleVideo = () => {
+  /*   const toggleVideo = () => {
     setVideoLoading(true);
     setTimeout(() => {
       setVideoEnabled(!videoEnabled);
       setVideoLoading(false);
     }, 1500);
-  };
+  }; */
 
   return (
     <div className="mt-8 space-y-4">
@@ -60,7 +61,7 @@ const Permission = () => {
         </div>
       </div>
 
-      <div className="p-3 border border-[#EBEBEB] rounded-lg flex items-center justify-between gap-2">
+      {/*  <div className="p-3 border border-[#EBEBEB] rounded-lg flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <div className="w-[42px] h-[42px] bg-alabaster border border-[#d7d7d7] rounded-complete flex items-center justify-center p-3">
             <VideoCameraIcon />
@@ -92,7 +93,7 @@ const Permission = () => {
               : "Enabled"}
           </button>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 };
