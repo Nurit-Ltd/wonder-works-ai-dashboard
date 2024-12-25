@@ -4,8 +4,8 @@ import LiveTranscription from "../../../components/screen/interview-session/live
 import SuggestedResponse from "../../../components/screen/interview-session/suggested-response";
 import Tips from "../../../components/screen/interview-session/tips";
 import InterviewNotes from "../../../components/screen/pro/interview-notes";
-import MeetingSummary from "../../../components/screen/pro/meeting-summary";
 import { Button } from "../../../components/ui/button";
+import { InfoQuesIcon } from "../../../components/ui/svgs";
 import { routes } from "../../../constants/pathnames.constant";
 import { subscription_plan_names } from "../../../constants/subscription.constant";
 import { useSubscription } from "../../../context/subscriptions-context";
@@ -61,7 +61,18 @@ const InterviewMeetingLoaded = () => {
           <InterviewNotes />
         )}{" "}
         {selectedPlan === subscription_plan_names.aiMeetingSupport && (
-          <MeetingSummary />
+          <div className="bg-white space-y-4 h-[369px] rounded-2xl border border-border-bon-jour overflow-hidden">
+            {/* heading */}
+            <div className="flex items-center justify-between p-4 border-b">
+              <h2 className="text-cod-gray text-base font-semibold leading-[120%] font-dm-sans">
+                Meeting Summary
+              </h2>
+              <button title="meeting summary info">
+                <InfoQuesIcon />
+              </button>
+            </div>
+            {/* response */}
+          </div>
         )}{" "}
         {selectedPlan === subscription_plan_names.bothPlan && (
           <InterviewNotes />

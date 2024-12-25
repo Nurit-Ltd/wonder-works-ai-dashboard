@@ -13,8 +13,8 @@ const MeetingSummary = () => {
         </button>
       </div>
       {/* response */}
-      <div className="text-center space-y-3">
-        <div className="w-[298px] h-[286px] resize-none py-4 px-3 text-dark text-xs font-dm-sans">
+      <div className="">
+        <div className="space-y-3 py-4 px-4 text-dark text-sm font-dm-sans">
           <p>
             WonderWorksAI, we provide simple and effective AI services to help
             you in your professional journey. At WonderWorksAI, we provide

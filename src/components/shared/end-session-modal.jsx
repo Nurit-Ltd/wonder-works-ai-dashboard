@@ -1,4 +1,3 @@
-import { useNavigate } from "react-router-dom";
 import {
   AlertDialogCancel,
   AlertDialogContent,
@@ -7,14 +6,12 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "../../components/ui/alert-dialog";
-import { routes } from "../../constants/pathnames.constant";
 import { useEndSession } from "../../hooks/use-end-session";
 import { Button } from "../ui/button";
 import Modal from "./modal";
 
 const EndSessionModal = () => {
   const { isDialogOpen, closeDialog } = useEndSession();
-  const navigate = useNavigate();
 
   return (
     <Modal
@@ -45,7 +42,7 @@ const EndSessionModal = () => {
                   Cancel
                 </Button>
                 <Button
-                  onClick={() => navigate(routes.home)}
+                  onClick={closeDialog}
                   className="border border-danger rounded-lg font-dm-sans h-full  !px-8 !py-3 text-white w-full bg-danger hover:bg-red-500"
                 >
                   End Now

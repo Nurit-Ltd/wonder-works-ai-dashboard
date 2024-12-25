@@ -3,9 +3,13 @@ import CommonQuestion from "../../../components/screen/interview-session/common-
 import LiveTranscription from "../../../components/screen/interview-session/live-transcription";
 import SuggestedResponse from "../../../components/screen/interview-session/suggested-response";
 import Tips from "../../../components/screen/interview-session/tips";
-import { InfoQuesIcon } from "../../../components/ui/svgs";
+import InterviewNotes from "../../../components/screen/pro/interview-notes";
+import MeetingSummary from "../../../components/screen/pro/meeting-summary";
+import { subscription_plan_names } from "../../../constants/subscription.constant";
+import { useSubscription } from "../../../context/subscriptions-context";
 
 const InterviewMeetingInAction = () => {
+  const { selectedPlan } = useSubscription();
   return (
     <div className="flex gap-6  w-full">
       <div className="flex-1 space-y-6">
@@ -46,28 +50,17 @@ const InterviewMeetingInAction = () => {
       </div>
       <div className="max-w-[330px] w-full space-y-6">
         {/* question section */}
-
         <SuggestedResponse inAction={true} />
-
         {/* notes section */}
-        <div className="bg-white space-y-4 h-[369px] rounded-2xl border border-border-bon-jour overflow-hidden">
-          {/* heading */}
-          <div className="flex items-center justify-between p-4 border-b">
-            <h2 className="text-cod-gray text-base font-semibold leading-[120%] font-dm-sans">
-              Notes
-            </h2>
-            <button title="notes info">
-              <InfoQuesIcon />
-            </button>
-          </div>
-          {/* response */}
-          <div className="text-center">
-            <textarea
-              className="w-[298px] border h-[286px] resize-none py-4 px-3 text-[#7B7B7B] placeholder:text-[#a1a1a1] text-sm font-dm-sans bg-alabaster border-[#d7d7d7] rounded-lg outline-none"
-              placeholder="add notes here..."
-            />
-          </div>
-        </div>
+        {selectedPlan === subscription_plan_names.smartInterviewHelper && (
+          <InterviewNotes />
+        )}{" "}
+        {selectedPlan === subscription_plan_names.aiMeetingSupport && (
+          <MeetingSummary />
+        )}{" "}
+        {selectedPlan === subscription_plan_names.bothPlan && (
+          <InterviewNotes />
+        )}
       </div>
     </div>
   );
