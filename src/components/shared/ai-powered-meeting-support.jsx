@@ -73,6 +73,7 @@ const AiPoweredMeetingSupport = () => {
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     className="w-full px-3 flex items-center py-4 bg-alabaster border border-alto text-sm font-medium text-dark rounded-lg outline-none font-dm-sans"
+                    placeholder="Meeting title"
                   />
                 </div>
                 <div className="space-y-3">
@@ -82,7 +83,10 @@ const AiPoweredMeetingSupport = () => {
                   >
                     Agenda
                   </label>
-                  <textarea className="w-full h-[145px] px-3 flex items-center py-4 bg-alabaster border border-alto text-sm font-medium text-dark rounded-lg outline-none font-dm-sans resize-none scrollbar-hide" />
+                  <textarea
+                    className="w-full h-[145px] px-3 flex items-center py-4 bg-alabaster border border-alto text-sm font-medium text-dark rounded-lg outline-none font-dm-sans resize-none scrollbar-hide"
+                    placeholder="Write agenda here"
+                  />
                 </div>
                 <div className="space-y-3">
                   <label
@@ -91,7 +95,10 @@ const AiPoweredMeetingSupport = () => {
                   >
                     Objectives
                   </label>
-                  <textarea className="w-full h-[145px] px-3 flex items-center py-4 bg-alabaster border border-alto text-sm font-medium text-dark rounded-lg outline-none font-dm-sans resize-none scrollbar-hide" />
+                  <textarea
+                    className="w-full h-[145px] px-3 flex items-center py-4 bg-alabaster border border-alto text-sm font-medium text-dark rounded-lg outline-none font-dm-sans resize-none scrollbar-hide"
+                    placeholder="Write goals here"
+                  />
                 </div>
                 <div className="space-y-3">
                   <h4 className="text text-cod-gray text-base font-medium leading-[120%] font-dm-sans">

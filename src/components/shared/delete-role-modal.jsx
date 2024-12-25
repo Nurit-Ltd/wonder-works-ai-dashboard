@@ -34,10 +34,16 @@ const DeleteRoleModal = () => {
                 </p>
               </div>
               <div className="w-full flex items-center gap-4">
-                <button className="w-full h-[41px] rounded-lg flex items-center justify-center border border-[#DEDEDE] cancel-shadow bg-white text-sm text-[#111111] font-dm-sans">
+                <button
+                  onClick={closeDialog}
+                  className="w-full h-[41px] rounded-lg flex items-center justify-center border border-[#DEDEDE] cancel-shadow bg-white text-sm text-[#111111] font-dm-sans"
+                >
                   Cancel
                 </button>
-                <button className="w-full h-[41px] rounded-lg flex items-center justify-center border border-[#F97066] cancel-shadow bg-[#F04438] text-sm text-white font-dm-sans">
+                <button
+                  onClick={closeDialog}
+                  className="w-full h-[41px] rounded-lg flex items-center justify-center border border-[#F97066] cancel-shadow bg-[#F04438] text-sm text-white font-dm-sans"
+                >
                   Delete Now
                 </button>
               </div>

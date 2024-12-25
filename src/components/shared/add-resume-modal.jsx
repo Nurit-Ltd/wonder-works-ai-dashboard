@@ -67,6 +67,7 @@ const AddResumeModal = () => {
                 </label>
               </div>
               <button
+                onClick={closeDialog}
                 type="button"
                 className="w-full inline-flex justify-center bg-secondary-gradient hover:bg-hover-secondary-gradient font-dm-sans text-white py-3 px-8 rounded-lg"
               >
