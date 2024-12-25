@@ -13,7 +13,7 @@ import { subscription_plan_names } from "../../constants/subscription.constant";
 import { useSubscription } from "../../context/subscriptions-context";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import GeneralSettings from "./general-settings";
-import Permission from "./permission";
+import Permissions from "./permissions";
 
 const SessionSettingsModal = () => {
   const { isDialogOpen, closeDialog } = useInterviewSessionSettings();
@@ -63,7 +63,7 @@ const SessionSettingsModal = () => {
                   </TabsContent>
                 ) : null}
                 <TabsContent value="permission">
-                  <Permission />
+                  <Permissions />
                 </TabsContent>{" "}
               </Tabs>
             </div>

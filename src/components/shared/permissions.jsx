@@ -3,7 +3,7 @@ import { cn } from "../../lib/utils";
 import { UserSoundIcon } from "../ui/svgs";
 // VideoCameraIcon
 
-const Permission = () => {
+const Permissions = () => {
   const [audioEnabled, setAudioEnabled] = useState(false);
   // const [videoEnabled, setVideoEnabled] = useState(true);
   const [audioLoading, setAudioLoading] = useState(false);
@@ -98,4 +98,4 @@ const Permission = () => {
   );
 };
 
-export default Permission;
+export default Permissions;
