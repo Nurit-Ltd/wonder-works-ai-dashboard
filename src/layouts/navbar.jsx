@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,15 +9,21 @@ import {
 } from "../components/ui/dropdown-menu";
 import { DownArrow, UserIcon } from "../components/ui/svgs";
 import { routes } from "../constants/pathnames.constant";
+import { useSubscription } from "../context/subscriptions-context";
 
-const menuItems = [
-  { label: "Settings", path: routes.settings },
-  { label: "Logout", path: routes.signup },
-];
+const menuItems = [{ label: "Settings", path: routes.settings }];
 
 const user = { email: "info@wonderworks.ai" };
 
 const Navbar = () => {
+  const { setSelectedPlan } = useSubscription();
+
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    setSelectedPlan("");
+    navigate(routes.home);
+  };
   return (
     <div className="bg-white py-3.2 border-b border-border-bon-jour">
       <div className="container_fluid !px-8 flex items-center justify-between">
@@ -54,16 +60,16 @@ const Navbar = () => {
                   {item.label}
                 </DropdownMenuItem>
               ))}
-              <DropdownMenuItem
-                className="inline-flex items-center gap-2.5 !text-danger"
-                to={menuItems[1].path}
+              <button
+                className="inline-flex gap-2 w-full px-4 py-2 text-left text-sm  hover:bg-gray-100 focus:outline-none items-center text-danger"
+                onClick={handleLogout}
               >
                 <img
                   src="/sign-out.svg"
                   alt="sign-out"
                 />{" "}
-                {menuItems[1].label}
-              </DropdownMenuItem>
+                <span>Logout</span>
+              </button>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>

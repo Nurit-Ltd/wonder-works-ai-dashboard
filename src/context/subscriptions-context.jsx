@@ -26,7 +26,13 @@ export const SubscriptionProvider = ({ children }) => {
 
   return (
     <SubscriptionContext.Provider
-      value={{ selectedPlan, billingCycle, selectPlan, toggleBillingCycle }}
+      value={{
+        selectedPlan,
+        setSelectedPlan,
+        billingCycle,
+        selectPlan,
+        toggleBillingCycle,
+      }}
     >
       {children}
     </SubscriptionContext.Provider>
