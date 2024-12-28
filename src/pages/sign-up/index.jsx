@@ -65,13 +65,13 @@ const SingUpPage = () => {
                 className="w-full space-y-6"
               >
                 <Input
+                  placeholder="Full Name"
+                  type="text"
+                  className="bg-alabaster border border-alto rounded-lg"
+                />{" "}
+                <Input
                   placeholder="Email"
                   type="email"
-                  className="bg-alabaster border border-alto rounded-lg"
-                />
-                <Input
-                  placeholder="Company"
-                  type="text"
                   className="bg-alabaster border border-alto rounded-lg"
                 />
                 <div className="relative">
@@ -86,12 +86,12 @@ const SingUpPage = () => {
                     className="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
                   >
                     {showPassword ? (
-                      <EyeOff className="text-base" />
+                      <EyeOff className="w-5" />
                     ) : (
-                      <Eye className="text-base" />
+                      <Eye className="w-5" />
                     )}
                   </button>
-                </div>
+                </div>{" "}
                 <div className="text-end">
                   <Link
                     to="/login"
