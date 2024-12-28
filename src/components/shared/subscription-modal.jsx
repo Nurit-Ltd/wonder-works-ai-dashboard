@@ -43,10 +43,10 @@ const SubscriptionModal = () => {
                 <div className="max-w-[192px] mx-auto flex items-center gap-6">
                   <p className="text-dark text-base leading-none">Monthly</p>
                   <Switch
-                    checked={billingCycle === "Yearly"}
+                    checked={billingCycle === "Quarterly"}
                     onCheckedChange={toggleBillingCycle}
                   />
-                  <p className="text-dark text-base leading-none">Yearly</p>
+                  <p className="text-dark text-base leading-none">Quarterly</p>
                 </div>
               </div>
               {/* Pricing Cards */}
@@ -79,12 +79,15 @@ const SubscriptionModal = () => {
                     </div>
                     <div>
                       <h5 className="text-dark text-[40px] font-bold leading-[120%]">
-                        {billingCycle === "Yearly"
-                          ? plan.price * 12 * (1 - (plan?.discount ?? 0) / 100)
-                          : plan.price}{" "}
+                        $
+                        {billingCycle === "Quarterly"
+                          ? plan.price.quarterly
+                          : plan.price.monthly}
                         <sub className="text-boulder text-base leading-none">
                           /{" "}
-                          {billingCycle === "Yearly" ? "year" : plan.frequency}
+                          {billingCycle === "Quarterly"
+                            ? "quarterly"
+                            : plan.frequency}
                         </sub>
                       </h5>
                     </div>

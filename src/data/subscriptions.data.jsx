@@ -3,8 +3,11 @@ import { subscription_plan_names } from "../constants/subscription.constant";
 export const subscriptions = [
   {
     name: subscription_plan_names.smartInterviewHelper,
-    price: 24,
-    frequency: "month",
+    price: {
+      monthly: 59.99,
+      quarterly: 149,
+    },
+    frequency: "monthly",
     description:
       "At WonderWorksAI, we provide simple and effective AI services to help you in your professional journey.",
     features: [
@@ -14,12 +17,14 @@ export const subscriptions = [
       "Access to community resources.",
       "Regular updates.",
     ],
-    discount: 10,
   },
   {
     name: subscription_plan_names.bothPlan,
-    price: 49,
-    frequency: "month",
+    price: {
+      monthly: 79.99,
+      quarterly: 179,
+    },
+    frequency: "monthly",
     description:
       "For professionals seeking advanced tools and personalized support.",
     features: [
@@ -32,12 +37,14 @@ export const subscriptions = [
     label: "Best Value",
     labelColor: "bg-primary-linear",
     textColor: "text-white",
-    discount: 25,
   },
   {
     name: subscription_plan_names.aiMeetingSupport,
-    price: 99,
-    frequency: "month",
+    price: {
+      monthly: 69.99,
+      quarterly: 159,
+    },
+    frequency: "monthly",
     description:
       "Comprehensive AI services with premium features for enterprises.",
     features: [
@@ -47,6 +54,5 @@ export const subscriptions = [
       "Dedicated account manager.",
       "Custom integrations.",
     ],
-    discount: 49,
   },
 ];
