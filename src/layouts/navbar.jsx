@@ -15,7 +15,7 @@ const menuItems = [
   { label: "Logout", path: routes.signup },
 ];
 
-const user = { name: "James Harden" };
+const user = { email: "info@wonderworks.ai" };
 
 const Navbar = () => {
   return (
@@ -37,7 +37,7 @@ const Navbar = () => {
                 <UserIcon />
               </span>
               <span className="text-sm font-medium font-dm-sans leading-4">
-                {user?.name || "Guest"}
+                {user?.email || "info@wonderworks.ai"}
               </span>
               <span className="text-black">
                 <DownArrow />

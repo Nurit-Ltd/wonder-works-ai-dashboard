@@ -19,7 +19,7 @@ export const SubscriptionProvider = ({ children }) => {
   const toggleBillingCycle = () => {
     setBillingCycle((prev) =>
       prev === billingCycles.monthly
-        ? billingCycles.yearly
+        ? billingCycles.quarterly
         : billingCycles.monthly
     );
   };

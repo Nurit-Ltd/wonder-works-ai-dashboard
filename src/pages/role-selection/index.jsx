@@ -1,18 +1,17 @@
-import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import role_selection_img from "../../assets/images/auth/select-role.svg";
-import Select from "../../components/ui/select";
+import { Input } from "../../components/ui/input";
 import { LeftArrow } from "../../components/ui/svgs";
 
-const options = [
+/* const options = [
   { id: 1, name: "Developer" },
   { id: 2, name: "Designer" },
   { id: 3, name: "Product Manager" },
   { id: 4, name: "QA Engineer" },
-];
+]; */
 
 const RoleSelectionPage = () => {
-  const [selectedOption, setSelectedOption] = useState("");
+  // const [selectedOption, setSelectedOption] = useState("");
   const navigate = useNavigate();
 
   return (
@@ -42,12 +41,16 @@ const RoleSelectionPage = () => {
                 action="#"
                 className="w-full space-y-6"
               >
-                <Select
+                {/*  <Select
                   options={options}
                   value={selectedOption}
                   onChange={setSelectedOption}
-                />
-
+                /> */}
+                <Input
+                  placeholder="What is your role:"
+                  type="text"
+                  className="bg-alabaster border border-alto rounded-lg"
+                />{" "}
                 <Link
                   to={"/upload-resume"}
                   type="submit"

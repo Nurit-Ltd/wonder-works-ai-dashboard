@@ -23,7 +23,6 @@ const Heading = () => {
   const { openDialog: openAIMeetingDialog } = useAiPoweredMeetingSupport();
   const { openDialog: openSubscriptionDialog } = useSubscriptionModal();
   const { selectedPlan } = useSubscription();
-  const user = { name: "James Harden" };
 
   const isMeetingSupportSubscribed =
     selectedPlan === subscription_plan_names.aiMeetingSupport ||
@@ -35,7 +34,7 @@ const Heading = () => {
   return (
     <div className="flex items-center justify-between gap-4">
       <h2 className="text-dark text-[28px] font-medium leading-[120%]">
-        Hello, {user?.name || "Guest"}
+        Hello,
       </h2>
 
       <div className="relative">

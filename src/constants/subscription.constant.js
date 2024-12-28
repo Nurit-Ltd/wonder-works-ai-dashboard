@@ -6,5 +6,5 @@ export const subscription_plan_names = {
 
 export const billingCycles = {
   monthly: "Monthly",
-  yearly: "Yearly",
+  quarterly: "Quarterly",
 };
